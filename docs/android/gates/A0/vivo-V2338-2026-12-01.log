@@ -1,0 +1,20 @@
+# vivo V2338, Android 16 (API 36), build PD2353OF_EX_A_16.2.17.0.W30. LIGOWSKY 1.0.0+1 release (R8 on, signed with the device-day TEST key, SHA-256 1C:9C:09:4D:...:43:29:25). 1 Dec 2026, Mac Session 6.
+# Filtered from the day's logcat: the app's trap_audio and flutter lines, and the audio service's lines for the USB receiver. Nothing else from the phone.
+12-01 07:43:49.680 14192 14234 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_vk_impeller.cc(74)] Using the Impeller rendering backend (Vulkan).
+12-01 07:48:07.660 14192 14192 I flutter : [network] weather fill failed error=Could not find your location.
+12-01 07:48:33.300 14192 14192 I flutter : [network] weather fill failed error=Could not find your location.
+12-01 07:49:25.248 14192 14305 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-01 07:49:25.250 14192 14305 I AudioStreamBuilder: rate   =      0, channels  = 0, channelMask = 0, format   = 5, sharing = SH, dir = INPUT
+12-01 07:49:25.250 14192 14305 I AudioStreamBuilder: devices = 2375, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-01 07:49:25.250 14192 14305 I AudioStreamBuilder: usage  =      0, contentType = 0, inputPreset = 9, allowedCapturePolicy = 0
+12-01 07:49:25.250 14192 14305 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-01 07:49:25.250 14192 14305 D AudioStreamBuilder: build, global mmap policy is 0
+12-01 07:49:25.252 14192 14305 D AudioStreamBuilder: build, system mmap policy is 2
+12-01 07:49:25.252 14192 14305 D AudioStreamBuilder: build, final mmap policy is 2
+12-01 07:49:25.252 14192 14305 D AudioStreamBuilder: build, system mmap exclusive policy is 2
+12-01 07:49:25.252 14192 14305 D AudioStreamBuilder: build, final mmap exclusive policy is 2
+12-01 07:49:25.295 14192 14305 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-01 07:49:25.368 14192 14305 I trap_audio: started: miniaudio 0.11.26, requested device 2375 preset 9; stream device 2375, rate 48000 (internal 48000), channels 2 (internal 2), internal format 5, granted preset 9, burst 96, resampler 0, passthrough 1
+12-01 07:53:00.382 14192 20491 I trap_audio: stopped: frames 10317824, lost 0, disconnects 0
+12-01 07:47:59:577 setWiredDeviceConnectionState( type:80001000 (source)  state:DEVICE_STATE_AVAILABLE addr:card=1;device=0 name:Wireless Mic Rx) from UsbAlsaDevice
+12-01 07:53:30:501 setWiredDeviceConnectionState( type:80001000 (source)  state:DEVICE_STATE_UNAVAILABLE addr:card=1;device=0 name:Wireless Mic Rx) from UsbAlsaDevice

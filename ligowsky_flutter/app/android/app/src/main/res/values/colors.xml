@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch screen's ground: the app's light surface (BW.light.surface, design token surface), so the system
+         launch screen flows into the logo animation (ADR-029). Light unless the shooter has turned the dark theme on
+         (then, from Android 12, launch_background_dark). app/test/intro_test.dart checks it against the token. -->
+    <color name="launch_background">#EBEAEA</color>
+    <!-- The dark launch screen's ground (Android 12 and later, values-night-v31): the app's dark surface
+         (BW.dark.surface). Shown when the app's own Dark theme is on: the app sets its night mode from that setting
+         (trap_platform, `setLaunchDark`), not from the phone's. -->
+    <color name="launch_background_dark">#000000</color>
+</resources>

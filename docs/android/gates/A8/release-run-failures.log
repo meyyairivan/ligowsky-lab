@@ -1,0 +1,19 @@
+# The four release-script runs before the passing one (release-run.log), 20 Nov 2026: where each stopped. Excerpts; <scratchpad> = the session scratchpad.
+
+==== release-run-1-long-path.log: last step reached and the error
+==== 5a. flutter build apk --release (1.0.0+2)
+    cannot be safely placed under this directory.  The build may not work
+    cannot be safely placed under this directory.  The build may not work
+      FAILED: CMakeFiles/cmTC_c8c62.dir/testCCompiler.c.o 
+
+==== release-run-2-no-java.log: last step reached and the error
+==== 6b. signature: the release key, not the debug key
+     | Program "apksigner.bat" ended with non-zero exit code: 1 (0x00000001).
+
+==== release-run-3-profile-shrink.log: last step reached and the error
+==== 5a. flutter build apk --release (1.0.0+2)
+> Resource shrinker cannot be used for libraries.
+
+==== release-run-4-aab-dump.log: last step reached and the error
+==== 6c. permissions and services (aapt2 dump permissions, dump xmltree)
+FAILED: AAB permissions not agreed: android.permission.DUMP

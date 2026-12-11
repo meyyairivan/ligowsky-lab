@@ -1,0 +1,85 @@
+Analyzing ....
+No issues found!
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testAutoIsTheDefaultWithASixDbMargin
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testAutoWaitsForThreeTimedTargets
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testAutoUsesTheMedianOfTheLastTenInTargetOrder
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testFixedOffAndBeep
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testResolvedSettingsCarryTheGateToTheDetector
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testOldSavedSettingsLoad
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testPrintTimesForAndroidComparison
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testSyntheticCallAndShotsAreTimed
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/gate_test.dart: every Swift test of ShotTimerTests has a Dart twin of the same name
+CallGateTests.swift 6 = call_gate_test.dart 6
+DetectorRegressionTests.swift 6 = detector_regression_test.dart 6
+ShotTimerTests.swift 6 = shot_timer_test.dart 6
+Swift tests 18, Dart twins 18
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testSyntheticCallAndShotsAreTimed
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testSyntheticCallAndShotsAreTimed
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector buffer size does not change the times (sample-counted)
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +38: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +39: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +40: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +41: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +42: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +43: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +44: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +45: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +46: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +47: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +48: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +49: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +50: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +51: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +52: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +53: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +54: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +55: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +56: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +57: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +58: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +59: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:02 +60: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: a 500 ms stall of the UI isolate changes no time
+00:03 +61: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: settings applied before the start reach the detector in the isolate
+00:05 +62: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: round audio is the channel the detector hears, sample for sample
+00:05 +63: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: beep start: the beep is asked for 1.5 to 3.5 s after arming, from the timing isolate
+00:08 +64: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: disarm cancels a beep that has not sounded
+00:11 +65: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: a dead input stops the buffer count, which is what the watchdog reads
+00:13 +66: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: a source that cannot start is a CaptureFailure
+00:13 +67: All tests passed!
+
+==== flutter test test/tested_phones_test.dart -r expanded (gate A8 row 3 on this PC; the reviewed list)
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/tested_phones_test.dart
+00:00 +0: the reviewed list has a review date, a reviewer and a source
+00:00 +1: the reviewed list every listed phone has its signed checklist: 18 of 18 with the DJI, the regression table, a signed line
+00:00 +2: the reviewed list today no phone is certified, so the list is empty
+00:00 +3: gate A8 row 3 (on this PC): a phone off the list shows "This phone is not tested for timing" and still times every target
+00:00 +4: gate A8 row 3 (on this PC): a phone off the list a listed model needs the DJI receiver; an unlisted model is never tested
+00:00 +5: All tests passed!

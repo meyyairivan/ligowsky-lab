@@ -1,0 +1,29 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/gate_test.dart: every Swift test of TrapReportsTests has a Dart twin of the same name
+TrapReportsTests.swift 8 = trap_reports_test.dart 8: testAnalysisPDFRendersEveryGroup, testCSVAndBackupExporters, testFactoryAndConditions, testFilenamesAndSafety, testFinalsScorecardRenders, testScorecardCarriesTheLIGOWSKYLogo, testScorecardPDFTextKeepsDigitsDashesAndColons, testScorecardRenders
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/gate_test.dart: every Swift source file of TrapReports has its Dart file
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/gate_test.dart: nothing from pub.dev but what packages.md lists: no PDF, chart, share or picker package
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts the four files are TrueType with outlines, and Inter has fixed-width digits
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts the four files are TrueType with outlines, and Inter has fixed-width digits
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts a line is as wide as the sum of its characters, and wraps at spaces
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts a font cut down to its glyphs keeps glyph numbers and outlines, and little else
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the scorecard is one A4 page with its fonts embedded and its logo
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the PDF text is the page text: same runs, same order, every glyph a character
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the same round gives the same bytes, and no date is written into the file
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the same round gives the same bytes, and no date is written into the file
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testCSVAndBackupExporters
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testCSVAndBackupExporters
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testCSVAndBackupExporters
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the analysis PDF: A4 pages, the four groups in order, page numbers
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the analysis PDF: A4 pages, the four groups in order, page numbers
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testAnalysisPDFRendersEveryGroup
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testAnalysisPDFRendersEveryGroup
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testAnalysisPDFRendersEveryGroup
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 9: file names a name made from what the shooter typed carries nothing a file system or a share target reads
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testFinalsScorecardRenders
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: the logo is read to the pixels the engine reads
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testScorecardRenders
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testScorecardPDFTextKeepsDigitsDashesAndColons
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testScorecardCarriesTheLIGOWSKYLogo
+00:00 +25: All tests passed!
+reports exit 0

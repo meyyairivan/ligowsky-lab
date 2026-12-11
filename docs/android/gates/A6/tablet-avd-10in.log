@@ -1,0 +1,33 @@
+AVD Tablet_10in, started Fri Nov 20 16:20:54 IST 2026
+did not report boot_completed within 240 s
+try 1: cmd activity get-current-user -> adb.exe: device offline
+try 2: cmd activity get-current-user -> adb.exe: device offline
+try 3: cmd activity get-current-user -> adb.exe: device offline
+try 4: cmd activity get-current-user -> adb.exe: device offline
+try 5: cmd activity get-current-user -> adb.exe: device offline
+try 6: cmd activity get-current-user -> adb.exe: device offline
+try 7: cmd activity get-current-user -> adb.exe: device offline
+try 8: cmd activity get-current-user -> adb.exe: device offline
+try 9: cmd activity get-current-user -> adb.exe: device offline
+try 10: cmd activity get-current-user -> adb.exe: device offline
+try 11: cmd activity get-current-user -> adb.exe: device offline
+try 12: cmd activity get-current-user -> adb.exe: device offline
+try 13: cmd activity get-current-user -> adb.exe: device offline
+try 14: cmd activity get-current-user -> adb.exe: device offline
+try 15: cmd activity get-current-user -> adb.exe: device offline
+activity service answered 0 times
+Physical size: 1200x1920
+Physical density: 240
+11-20 16:26:17.152 11362 11362 F DEBUG   :       #03 pc 0000000000005adf  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::readFromHost(cb_handle_t const&) const+543) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #04 pc 00000000000055b0  /vendor/lib64/hw/mapper.ranchu.so ((anonymous namespace)::GoldfishMapper::GoldfishMapper()::'lambda'(native_handle const*, unsigned long, ARect, int, void**)::__invoke(native_handle const*, unsigned long, ARect, int, void**)+704) (BuildId: 7b353e53a651ae1223cbe45b0946e22b)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #05 pc 00000000000498cf  /system/lib64/libui.so (android::Gralloc5Mapper::lock(native_handle const*, unsigned long, android::Rect const&, int, void**, int*, int*) const+63) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #06 pc 00000000000338d6  /system/lib64/libui.so (android::GraphicBufferMapper::lock(native_handle const*, long, android::Rect const&, android::base::unique_fd_impl<android::base::DefaultCloser>&&)+198) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #07 pc 000000000002a751  /system/lib64/libui.so (android::GraphicBuffer::lockAsync(unsigned long, unsigned long, android::Rect const&, void**, int, int*, int*)+545) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #08 pc 00000000000339a3  /system/lib64/libui.so (android::GraphicBuffer::lock(unsigned int, void**, int*, int*)+67) (BuildId: b1f5ff732233939b9394d7d0e4dfca13)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #09 pc 000000000042059b  /system/bin/surfaceflinger (android::RegionSamplingThread::threadMain()+2571) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #10 pc 00000000004c9727  /system/bin/surfaceflinger (void* std::__1::__thread_proxy[abi:nn220000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, android::RegionSamplingThread::RegionSamplingThread(android::SurfaceFlinger&, android::RegionSamplingThread::TimingTunables const&)::$_2>>(void*) (.__uniq.22835156453571511455795338659787558893)+39) (BuildId: 25d13f27c4a5b6e198dbf71cb2b70894)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #11 pc 000000000008c7af  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*) (.__uniq.67847048707805468364044055584648682506)+63) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-20 16:26:17.153 11362 11362 F DEBUG   :       #12 pc 000000000008670d  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+45) (BuildId: aa76614279c09bc4bbbbbec6ba4a811e)
+11-20 16:26:17.153 11362 11362 F DEBUG   : Note: To display stack pointer information, use the pbtombstone tool:
+11-20 16:26:17.153 11362 11362 F DEBUG   :         pbtombstone --display-sp tombstone_XX.pb
+RESULT Tablet_10in not usable

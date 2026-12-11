@@ -1,0 +1,41 @@
+Gate A6 row 6, all-reports 07–10 after the cut (29 Nov 2026, macOS, PDFKit text layer, a few lines of Swift over PDFDocument and PDFPage.string)
+Regenerated: cd ligowsky_flutter/app && REPORT_EXPORT_DIR=<repo>/docs/android/gates/A6/exports/all-reports flutter test test/report_export_run_test.dart
+  -> 16 PDFs written, pages 14 14 14 14 14 14 5 5 5 5 1 1 1 1 1 1; 01–06 and 11–16 byte-identical to before (git status: only 07–10 changed)
+
+BY TRAP rows (label line and 'hits/targets rate' line), Android vs iOS:
+  07: android 36 lines, ios 36 lines: same rows, same order
+  08: android 36 lines, ios 36 lines: same rows, same order
+  09: android 36 lines, ios 36 lines: same rows, same order
+  10: android 36 lines, ios 36 lines: same rows, same order
+
+Whole text, Android after vs Android before the fix (sorted tokens; page head, footer and dates left out):
+  07: added only: 10 100% 100% 100% 2 2.5 3 3/3 3/3 3/3 30L 35R 45R Angle BY Hit Lost TRAP Weakest and at first. height m m m m. · · · 
+      removed: 0
+  08: added only: 1.5 1/1 1/1 1/1 10 100% 100% 100% 2.5 3 30L 35L 35R Angle BY Hit Lost TRAP Weakest and at first. height m m m m. · · · 
+      removed: 0
+  09: added only: 1.5 1/1 1/1 1/1 10 100% 100% 100% 2 2.8 20L 30R 40L Angle BY Hit Lost TRAP Weakest and at first. height m m m m. · · · 
+      removed: 0
+  10: added only: 1.5 1/1 1/1 1/1 10 100% 100% 100% 2 2.5 35L 35R 45R Angle BY Hit Lost TRAP Weakest and at first. height m m m m. · · · 
+      removed: 0
+
+So: the three trap rows that were lost or under the footer are back, and the BY TRAP head (title, note 'Weakest first. Angle and height at 10 m.', legend Hit Lost) is repeated on the page the card runs on to. Nothing else changed, so the comparison with iOS recorded on 29 Nov (every other field and value equal) stands.
+
+BY TRAP rows of 07 (Android, in order):
+  45R · 1.5 m	1/3 33%
+  40L · 1.5 m	2/3 67%
+  45L · 2.8 m	7/9 78%
+  40R · 3 m	9/11 82%
+  0 · 3 m	10/12 83%
+  35R · 2.2 m	8/9 89%
+  45L · 3 m	10/11 91%
+  20R · 1.8 m	10/11 91%
+  40L · 2.2 m	10/11 91%
+  5R · 1.9 m	14/14 100%
+  45R · 2.3 m	9/9 100%
+  45L · 2 m	9/9 100%
+  20L · 2 m	3/3 100%
+  30R · 2.8 m	3/3 100%
+  35L · 1.5 m	3/3 100%
+  45R · 2 m	3/3 100%
+  30L · 3 m	3/3 100%
+  35R · 2.5 m	3/3 100%

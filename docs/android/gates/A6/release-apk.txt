@@ -1,0 +1,120 @@
+# Release APK of the app (flutter build apk --release, app/lib/main.dart), 20 Nov 2026: 58752250 bytes
+
+## aapt2 dump badging: package and permissions
+package: name='com.yugan.ligowsky' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-implied-feature: name='android.hardware.microphone' reason='requested android.permission.RECORD_AUDIO permission'
+
+## aapt2 dump permissions
+package: com.yugan.ligowsky
+uses-permission: name='android.permission.RECORD_AUDIO'
+permission: com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+
+## merged manifest: every <provider>, <receiver>, <service>, <queries> intent and exported flag (aapt2 dump xmltree)
+      E: queries (line=17)
+          E: intent (line=18)
+              E: action (line=19)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.PROCESS_TEXT" (Raw: "android.intent.action.PROCESS_TEXT")
+              E: data (line=21)
+                A: http://schemas.android.com/apk/res/android:mimeType(0x01010026)="text/plain" (Raw: "text/plain")
+      E: uses-permission (line=25)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.RECORD_AUDIO" (Raw: "android.permission.RECORD_AUDIO")
+      E: permission (line=27)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+      E: uses-permission (line=31)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+          E: activity (line=46)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.MainActivity" (Raw: "com.yugan.ligowsky.MainActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+              E: meta-data (line=62)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="io.flutter.embedding.android.NormalTheme" (Raw: "io.flutter.embedding.android.NormalTheme")
+                A: http://schemas.android.com/apk/res/android:resource(0x01010025)=@0x7f0c0001
+              E: intent-filter (line=66)
+                  E: action (line=67)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+          E: provider (line=77)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.core.content.FileProvider" (Raw: "androidx.core.content.FileProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+            A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="com.yugan.ligowsky.share" (Raw: "com.yugan.ligowsky.share")
+            A: http://schemas.android.com/apk/res/android:grantUriPermissions(0x0101001b)=true
+              E: meta-data (line=82)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.support.FILE_PROVIDER_PATHS" (Raw: "android.support.FILE_PROVIDER_PATHS")
+                A: http://schemas.android.com/apk/res/android:resource(0x01010025)=@0x7f0e0002
+          E: meta-data (line=90)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="flutterEmbedding" (Raw: "flutterEmbedding")
+          E: provider (line=101)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+            A: http://schemas.android.com/apk/res/android:authorities(0x01010018)="com.yugan.ligowsky.androidx-startup" (Raw: "com.yugan.ligowsky.androidx-startup")
+              E: meta-data (line=105)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.lifecycle.ProcessLifecycleInitializer" (Raw: "androidx.lifecycle.ProcessLifecycleInitializer")
+              E: meta-data (line=108)
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.ProfileInstallerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
+          E: receiver (line=113)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.ProfileInstallReceiver" (Raw: "androidx.profileinstaller.ProfileInstallReceiver")
+            A: http://schemas.android.com/apk/res/android:permission(0x01010006)="android.permission.DUMP" (Raw: "android.permission.DUMP")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+              E: intent-filter (line=119)
+                  E: action (line=120)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.INSTALL_PROFILE" (Raw: "androidx.profileinstaller.action.INSTALL_PROFILE")
+              E: intent-filter (line=122)
+                  E: action (line=123)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.SKIP_FILE" (Raw: "androidx.profileinstaller.action.SKIP_FILE")
+              E: intent-filter (line=125)
+                  E: action (line=126)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.SAVE_PROFILE" (Raw: "androidx.profileinstaller.action.SAVE_PROFILE")
+              E: intent-filter (line=128)
+                  E: action (line=129)
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.BENCHMARK_OPERATION" (Raw: "androidx.profileinstaller.action.BENCHMARK_OPERATION")
+
+## native libraries
+6292440 lib/arm64-v8a/libapp.so
+11346352 lib/arm64-v8a/libflutter.so
+1749952 lib/arm64-v8a/libsqlite3.so
+92392 lib/arm64-v8a/libtrap_audio.so
+7012936 lib/armeabi-v7a/libapp.so
+8458404 lib/armeabi-v7a/libflutter.so
+1735120 lib/armeabi-v7a/libsqlite3.so
+70524 lib/armeabi-v7a/libtrap_audio.so
+6554584 lib/x86_64/libapp.so
+12467088 lib/x86_64/libflutter.so
+1726728 lib/x86_64/libsqlite3.so
+100488 lib/x86_64/libtrap_audio.so
+
+## report assets in the bundle
+57676 assets/flutter_assets/packages/trap_design/fonts/BebasNeue_400Regular.ttf
+342408 assets/flutter_assets/packages/trap_design/fonts/Inter_400Regular.ttf
+342892 assets/flutter_assets/packages/trap_design/fonts/Inter_500Medium.ttf
+343632 assets/flutter_assets/packages/trap_design/fonts/Inter_600SemiBold.ttf
+95798 assets/flutter_assets/packages/trap_reports/assets/ligowsky-logo.png
+
+## names searched in the bytes of classes*.dex (Android code) and lib/arm64-v8a/libapp.so (Dart code)
+IntegrationTestPlugin                    in dex: False in Dart: False
+integration_test                         in dex: False in Dart: False
+sync_http                                in dex: False in Dart: False
+webdriver                                in dex: False in Dart: False
+flutter_driver                           in dex: False in Dart: False
+demo_mode.dart                           in dex: False in Dart: False
+DemoTimer                                in dex: False in Dart: False
+share_plus                               in dex: False in Dart: False
+file_picker                              in dex: False in Dart: False
+package:pdf                              in dex: False in Dart: False
+fl_chart                                 in dex: False in Dart: False
+path_provider                            in dex: False in Dart: False
+FileProvider                             in dex: True  in Dart: False
+ligowsky/share                           in dex: True  in Dart: True
+ligowsky/files                           in dex: True  in Dart: True
+ACTION_OPEN_DOCUMENT                     in dex: False in Dart: False
+android.intent.action.OPEN_DOCUMENT      in dex: True  in Dart: False
+rounds_screen.dart                       in dex: False in Dart: True
+analysis_screen.dart                     in dex: False in Dart: True
+finals_model.dart                        in dex: False in Dart: True
+pdf_render.dart                          in dex: False in Dart: True
+HttpClient                               in dex: False in Dart: False
+android.permission.INTERNET              in dex: False in Dart: False
+READ_EXTERNAL_STORAGE                    in dex: False in Dart: False
+WRITE_EXTERNAL_STORAGE                   in dex: False in Dart: False
+MANAGE_EXTERNAL_STORAGE                  in dex: False in Dart: False

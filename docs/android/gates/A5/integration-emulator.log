@@ -1,0 +1,10 @@
+# flutter test integration_test -d emulator-5554   (run in ligowsky_flutter/app, 20 Nov 2026)
+# device: sdk_gphone64_x86_64, AVD Medium_Phone_API_37.0, Android 17, x86_64, debug build. An emulator, not a phone.
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/integration_test/round_test.dart
+Running Gradle task 'assembleDebug'...                              8.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...          614ms
+00:00 +0: demo mode: 25 targets timed and recorded end to end
+A5 row 5: 25 targets recorded, score 21 of 25, stations 3 4 5 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5 1 2
+00:33 +1: (tearDownAll)
+00:33 +1: All tests passed!

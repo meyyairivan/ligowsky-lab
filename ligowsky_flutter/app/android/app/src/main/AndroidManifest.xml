@@ -1,0 +1,68 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The weather fill (phase A7, owner's decision 20 Nov 2026): the app's only network call, one GET to
+         api.open-meteo.com after a weather action or the automatic fill, never with Data Saver on. Nothing else in
+         the app opens a connection (app/test/gate_test.dart). The other permissions of A7 are declared by the
+         trap_platform plugin beside the code that uses them; RECORD_AUDIO by trap_audio. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Backup (gate A3 row 7, owner's decision 20 Nov 2026): the app's data is in app-private storage and is
+         excluded from Android cloud backup and from device-to-device transfer. allowBackup="false" covers Android 11
+         and earlier (with fullBackupContent as a second line), dataExtractionRules covers Android 12 and later. -->
+    <application
+        android:label="LIGOWSKY LAB"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- The share sheet (phase A6, owner's decision 20 Nov 2026: a Kotlin call, no package). Not exported: no
+             other app can ask it for a file. A share grants the receiving app read access to the one file shared;
+             res/xml/share_paths.xml limits it to cache/share and the round audio folder. No permission is added. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

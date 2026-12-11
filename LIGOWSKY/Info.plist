@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged into the generated Info.plist (GENERATE_INFOPLIST_FILE). Only the launch screen lives here: its background
+     is the app's light surface (#EBEAEA, BW.surface light) in light and dark mode alike, so it flows into the logo's
+     opening animation (ADR-029). The colour must be an asset for the system to read it at launch, the one exception
+     to rule 8 (colours in code); TrapDesign LogoIntroTests checks it against LogoIntro.launchGround. -->
+<plist version="1.0">
+<dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+</dict>
+</plist>

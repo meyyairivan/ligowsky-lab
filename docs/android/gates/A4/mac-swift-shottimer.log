@@ -1,0 +1,48 @@
+# Mac Session 3, 29 Nov 2026, MacBookPro18,3, macOS 26.6.2, Xcode 27.2 Build version 27B52 , swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1), simulator iPhone 18 Pro (iOS 27.2)
+# commit d7884a4; full logs in the git-ignored run folder build/mac/s3-20261129-211144/
+$ SIM='iPhone 18 Pro' bash .claude/skills/mac-build/scripts/test-package.sh ShotTimer   # = (cd Packages/ShotTimer && xcodebuild -scheme ShotTimer -destination 'platform=iOS Simulator,name=iPhone 18 Pro' test)
+Test Suite 'All tests' started at 2026-11-29 21:12:29.493.
+Test Case '-[ShotTimerTests.CallGateTests testAutoIsTheDefaultWithASixDbMargin]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.CallGateTests testAutoUsesTheMedianOfTheLastTenInTargetOrder]' passed (0.005 seconds).
+Test Case '-[ShotTimerTests.CallGateTests testAutoWaitsForThreeTimedTargets]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.CallGateTests testFixedOffAndBeep]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.CallGateTests testOldSavedSettingsLoad]' passed (0.004 seconds).
+Test Case '-[ShotTimerTests.CallGateTests testResolvedSettingsCarryTheGateToTheDetector]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.015) seconds
+Test Case '-[ShotTimerTests.DetectorRegressionTests testEveryFixtureMatchesWithinTolerance]' skipped (0.021 seconds).
+Test Case '-[ShotTimerTests.DetectorRegressionTests testFixtureComparison]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.DetectorRegressionTests testFixtureDecodesWithDefaults]' passed (0.002 seconds).
+Test Case '-[ShotTimerTests.DetectorRegressionTests testPrintTimesForAndroidComparison]' skipped (0.002 seconds).
+Test Case '-[ShotTimerTests.DetectorRegressionTests testSyntheticCallAndShotsAreTimed]' passed (0.863 seconds).
+Test Case '-[ShotTimerTests.DetectorRegressionTests testUnreadableFileThrows]' passed (0.007 seconds).
+	 Executed 6 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.895 (0.897) seconds
+Test Case '-[ShotTimerTests.ShotTimerTests testAudioCheckLine]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testDJIReceiverIsRecognised]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testEventsFlowFromDetectorCallbacks]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testRecordingToShareWithoutFile]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testSettingsMapToDetectorConfig]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testSystemDefaultPrefersTheDJIReceiver]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 18 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.912 (0.920) seconds
+Test Suite 'All tests' passed at 2026-11-29 21:12:30.413.
+** TEST SUCCEEDED **
+
+# mac-notes item 2: testPrintTimesForAndroidComparison compiled and run on a temporary synthetic WAV (not a range recording;
+# written by a Python copy of the test's Synth: targets 600/1000 ms and 750 ms; put in ligowsky_flutter/build/wav and removed afterwards)
+$ bash .claude/skills/mac-build/scripts/test-package.sh ShotTimer --filter DetectorRegressionTests/testPrintTimesForAndroidComparison
+A0 synthetic-s3.wav 1 599.458 999.438
+A0 synthetic-s3.wav 2 749.500 none
+A4 synthetic-s3.wav targets 2 rejects 0
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.689 (0.690) seconds
+
+# the same WAV through the Dart detector, beside those Swift lines (scratch fixture folder; not a gate fixture)
+$ cd ligowsky_flutter/packages/trap_audio && dart run tool/regress.dart --fixtures <scratch>/Tools/fx --swift <scratch>/swift-times-synthetic.txt --within 1
+Swift times: <scratch>/swift-times-synthetic.txt, 1 recordings; limit 1.000 ms
+file  synthetic-s3.wav  (synthetic, Session 3 (not a range recording))
+      48000 Hz, 1 ch, 7.810 s; Dart: 2 targets, 0 rejects []; expected: 2 targets; Swift: 2 targets, 0 rejects
+      target 1: Dart 599.458 / 999.438   expected 600.000 / 1000.000   diff 0.542 / 0.563   Swift 599.458 / 999.438   diff 0.000 / 0.000
+      target 2: Dart 749.500 / none   expected 750.000 / none   diff 0.500   Swift 749.500 / none   diff 0.000
+PASS  synthetic, Session 3 (not a range recording)
+PASS  expected times: 1 fixtures, largest difference 0.563 ms
+PASS  Dart beside Swift: 1 recordings, largest difference 0.000 ms
+exit 0

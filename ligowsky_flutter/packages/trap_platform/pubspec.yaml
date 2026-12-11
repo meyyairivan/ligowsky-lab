@@ -1,0 +1,32 @@
+name: trap_platform
+description: "LIGOWSKY Android: Platform: lifecycle, power, network policy, notifications, secure storage, diagnostics, the phone's pickers and share sheet (mirrors TrapPlatform)."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+# No pub.dev package (owner's decision 20 Nov 2026): Kotlin calls for the Keystore, BiometricPrompt,
+# NotificationManager with AlarmManager, LocationManager, ConnectivityManager and PowerManager.
+dependencies:
+  flutter:
+    sdk: flutter
+  trap_io:
+    path: ../trap_io
+  trap_core:
+    path: ../trap_core
+  trap_weather:
+    path: ../trap_weather
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.arthagnanam.ligowsky.trap_platform
+        pluginClass: TrapPlatformPlugin

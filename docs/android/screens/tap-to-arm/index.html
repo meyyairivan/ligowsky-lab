@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LIGOWSKY LAB: Tap to arm and the next-shooter gates, Android and iOS</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 24px; background: #f4f5f7; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; color: #555; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  figure { margin: 0; background: #fff; border-radius: 14px; padding: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  img { width: 100%; border-radius: 8px; display: block; }
+  figcaption { font-size: 13px; line-height: 1.4; margin-top: 8px; }
+  figcaption b { display: block; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>New: Arm on the Record screen (both apps)</h1>
+<p class="sub">With Tap to arm and the timer running, Record shows "Arm T&lt;n&gt;" under the target header, so a whole round is shot from Record: tap Arm, call and shoot, enter the result, Arm comes back for the next target. The timer listens only after the tap and for that one target, so the next shooter's call in between is never timed. On a wide window, where the Timer sits beside Record, the Timer's button is the only one.</p>
+<div class="grid">
+  <figure><img src="7-record-arm.png" alt=""><figcaption><b>Android: "Arm T13" on Record</b>Under Target 13 · Station 2, above Direction.</figcaption></figure>
+  <figure><img src="8-record-timed.png" alt=""><figcaption><b>Android: after the tap</b>Timed 0.462 s / 0.884 s; the button is gone until the result is entered.</figcaption></figure>
+  <figure><img src="9-record-next.png" alt=""><figcaption><b>Android: "Arm T14"</b>After Left · 1st Shot, the next target's button.</figcaption></figure>
+  <figure><img src="ios-6-record-arm.png" alt=""><figcaption><b>iOS: "Arm T14" on Record</b>Same place, same behaviour.</figcaption></figure>
+  <figure><img src="ios-7-record-timed.png" alt=""><figcaption><b>iOS: after the tap</b>Timed; enter direction and result.</figcaption></figure>
+</div>
+
+<h1 style="margin-top:36px">Tap to arm and the next-shooter gates (Android 1.0.0+3)</h1>
+<p class="sub">Demo app on the ligowsky_pixel emulator, 8 Dec 2026, scripted timer (the microphone stays off in demo mode).</p>
+<div class="grid">
+  <figure><img src="1-settings-arming.png" alt=""><figcaption><b>1. Settings → Shot timer → Arming</b>"Tap to arm" picked: the timer listens only after Arm is tapped.</figcaption></figure>
+  <figure><img src="2-settings-gates.png" alt=""><figcaption><b>2. New: Shot gate</b>Shot gate Auto, Shot gate margin 10 dB (3–20), under the Call gate rows.</figcaption></figure>
+  <figure><img src="3-timer-ready.png" alt=""><figcaption><b>3. Timer: Ready to arm, "Arm T13"</b>"Tap Arm when the athlete is ready." Both gate lines under the meter.</figcaption></figure>
+  <figure><img src="4-timer-timed.png" alt=""><figcaption><b>4. After Arm: one time recorded</b>0.462 s / 2nd 0.884 s from clay release; the app stops listening until the result is entered.</figcaption></figure>
+  <figure><img src="5-record-entry.png" alt=""><figcaption><b>5. Record: enter direction and result</b>Times shown under the result buttons.</figcaption></figure>
+  <figure><img src="6-timer-next.png" alt=""><figcaption><b>6. Back on Timer: "Arm T14"</b>The button returns for the next target.</figcaption></figure>
+</div>
+
+<h1 style="margin-top:36px">iOS (Swift app): Tap to arm</h1>
+<p class="sub">Demo mode (<code>-demo -uitest</code>) on the iPhone 18 Pro simulator, same day. Tap to arm is in the iOS app; the shot gate is not ported yet (procedure section 7), so the Timer shows the call gate line only.</p>
+<div class="grid">
+  <figure><img src="ios-1-settings-arming.png" alt=""><figcaption><b>1. Settings → Shot timer → Arming</b>"Tap to arm" picked.</figcaption></figure>
+  <figure><img src="ios-2-timer-ready.png" alt=""><figcaption><b>2. Timer: Ready to arm, "Arm T13"</b>"Tap Arm when the athlete is ready." No shot gate line yet. The red "NO AUDIO" line is the simulator having no microphone.</figcaption></figure>
+  <figure><img src="ios-3-timer-timed.png" alt=""><figcaption><b>3. After Arm: one time recorded</b>0.462 s / 2nd 0.884 s, the same as Android.</figcaption></figure>
+  <figure><img src="ios-4-record-entry.png" alt=""><figcaption><b>4. Record: enter direction and result</b>Left 45° · 3.0 m, then 1st Shot.</figcaption></figure>
+  <figure><img src="ios-5-timer-next.png" alt=""><figcaption><b>5. Back on Timer: "Arm T14"</b>The button returns for the next target.</figcaption></figure>
+</div>
+</body>
+</html>

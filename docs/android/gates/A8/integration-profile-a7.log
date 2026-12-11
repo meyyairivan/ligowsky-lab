@@ -1,0 +1,145 @@
+==== flutter drive --profile integration_test/a7_test.dart on emulator-5554 (Medium_Phone_API_37.0), Fri Nov 20 21:00:56 IST 2026
+Resolving dependencies in `<project>\ligowsky\ligowsky_flutter`...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `<project>\ligowsky\ligowsky_flutter`!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleProfile'...                           26.9s
+√ Built build\app\outputs\flutter-apk\app-profile.apk (43.5MB)
+Installing build\app\outputs\flutter-apk\app-profile.apk...        350ms
+D/WindowLayoutComponentImpl( 9042): Register WindowLayoutInfoListener on Context=com.yugan.ligowsky.MainActivity@a34f90d, of which baseContext=android.app.ContextImpl@7c51909
+I/.yugan.ligowsky( 9042): Compiler allocated 5230KB to compile void android.view.ViewRootImpl.performTraversals(long)
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:53237/DksIPBVQljc=/
+VMServiceFlutterDriver: Isolate found with number: 5948108355877531
+VMServiceFlutterDriver: Isolate 5948108355877531 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 9042): 00:00 +0: the real app: create account, sign out, sign in, delete account; the accounts file is sealed
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 9042): hide(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:916e4fbf: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/flutter ( 9042): [auth] signed out
+D/DesktopExperienceFlags( 9042): Toggle override initialized to: false
+I/flutter ( 9042): A7 launch: Sign in shown, no permission asked by the app (a dialog would be a system window over it)
+D/WindowOnBackDispatcher( 9042): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@f1d6a34
+I/ImeTracker( 9042): com.yugan.ligowsky:e9172e08: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+I/HWUI    ( 9042): Using FreeType backend (prop=Auto)
+D/InsetsController( 9042): show(ime())
+D/InsetsController( 9042): Setting requestedVisibleTypes to 511 (was 503)
+I/AssistStructure( 9042): Flattened final assist data: 1572 bytes, containing 1 windows, 7 views
+I/ImeTracker( 9042): com.yugan.ligowsky:82e4f25a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:82e4f25a: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 9042): com.yugan.ligowsky:11cc5dc1: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:11cc5dc1: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/WindowOnBackDispatcher( 9042): setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@d81bbdf
+I/ImeTracker( 9042): com.yugan.ligowsky:5e40b567: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:5e40b567: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 9042): com.yugan.ligowsky:199bb61d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:199bb61d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+W/RemoteInputConnectionImpl( 9042): requestCursorUpdates on inactive InputConnection
+I/ImeTracker( 9042): com.yugan.ligowsky:db4a79f7: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:db4a79f7: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+W/RemoteInputConnectionImpl( 9042): getSurroundingText on inactive InputConnection
+W/InteractionJankMonitor( 9042): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.yugan.ligowsky
+I/ImeTracker( 9042): com.yugan.ligowsky:440246ae: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:440246ae: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+I/ImeTracker( 9042): com.yugan.ligowsky:d2db0db0: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): show(ime())
+I/ImeTracker( 9042): com.yugan.ligowsky:d2db0db0: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+W/RemoteInputConnectionImpl( 9042): requestCursorUpdates on inactive InputConnection
+W/RemoteInputConnectionImpl( 9042): getSurroundingText on inactive InputConnection
+I/ImeTracker( 9042): system_server:24ad08ab: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 9042): com.yugan.ligowsky:e9172e08: onShown
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,126] 
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,138] 
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,417] 
+I/ImeTracker( 9042): system_server:32cbb903: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,579] 
+I/ImeTracker( 9042): system_server:794ad62b: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,686] 
+I/ImeTracker( 9042): system_server:d265669d: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,770] 
+I/ImeTracker( 9042): system_server:a58ff616: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,829] 
+I/ImeTracker( 9042): system_server:a7a9e3a6: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,871] 
+I/ImeTracker( 9042): system_server:d03f2141: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,904] 
+I/ImeTracker( 9042): system_server:74759277: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 9042): system_server:dace14a8: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,945] 
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,958] 
+I/ImeTracker( 9042): system_server:ab6bc3c5: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,966] 
+I/ImeTracker( 9042): system_server:aca87070: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,970] 
+I/ImeTracker( 9042): system_server:774e6660: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:[0,0,0,972] 
+I/ImeTracker( 9042): system_server:367cb85c: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 9042): com.yugan.ligowsky:92abde70: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 9042): hide(ime())
+D/WindowOnBackDispatcher( 9042): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@f1d6a34
+D/InsetsController( 9042): Setting requestedVisibleTypes to 503 (was 511)
+D/CompatChangeReporter( 9042): Compat change id reported: 395521150; UID 10250; state: ENABLED
+D/VRI[MainActivity]( 9042): WindowInsets changed: ime:null 
+I/ImeTracker( 9042): system_server:f522b24b: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/ProfileInstaller( 9042): Installing profile for com.yugan.ligowsky
+I/flutter ( 9042): Timed out waiting for Found 0 widgets with key [<'profile.skip'>]: []
+I/flutter ( 9042): #0      fail (package:matcher/src/expect/expect.dart:187)
+I/flutter ( 9042): #1      pumpUntil (file:///<project>/ligowsky/ligowsky_flutter/app/integration_test/a7_test.dart:31)
+I/flutter ( 9042): <asynchronous suspension>
+I/flutter ( 9042): #2      main.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/integration_test/a7_test.dart:82)
+I/flutter ( 9042): <asynchronous suspension>
+I/flutter ( 9042): #3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192)
+I/flutter ( 9042): <asynchronous suspension>
+I/flutter ( 9042): #4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968)
+I/flutter ( 9042): <asynchronous suspension>
+I/flutter ( 9042): #5      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723)
+I/flutter ( 9042): <asynchronous suspension>
+I/flutter ( 9042): 00:32 +0: the real app: create account, sign out, sign in, delete account; the accounts file is sealed [E]
+I/flutter ( 9042):   Test failed. See exception logs above.
+I/flutter ( 9042):   The test description was: the real app: create account, sign out, sign in, delete account; the accounts file is sealed
+I/flutter ( 9042):   
+I/flutter ( 9042): 00:32 +0 -1: the keystore box, the device facts, the network and the power readings on this device
+I/flutter ( 9042): A7 keystore box: set, read back equal, removed
+I/flutter ( 9042): A7 PBKDF2 600,000 rounds in an isolate on this device: 516 ms (this test build is JIT; the release build is compiled ahead of time)
+I/flutter ( 9042): A7 device: Google sdk_gphone64_x86_64, Android 17 (API 37); app 1.0.0 (1); free 4456824832 bytes; last exits []
+I/flutter ( 9042): A7 network: reachable true, metered false, Data Saver false, wifi; automatic fetch allowed true
+I/flutter ( 9042): A7 power: level 1.0, unplugged, battery saver false, thermal nominal; advice normal
+I/flutter ( 9042): 00:34 +1 -1: the support bundle on this device: device, build, audio line, storage, no personal data
+I/flutter ( 9042): [data] round saved round=secret-round-id range=Secret Range
+I/flutter ( 9042): A7 support bundle (484 characters):
+I/flutter ( 9042): LIGOWSKY support bundle
+I/flutter ( 9042): Generated: 2026-11-20T15:32:02.851110Z
+I/flutter ( 9042): App: LIGOWSKY 1.0.0 (1) Profile
+I/flutter ( 9042): Device: Google sdk_gphone64_x86_64, Android 17 (API 37)
+I/flutter ( 9042): Audio: Audio in: No input · 0 kHz · 0 ch · NO AUDIO
+I/flutter ( 9042): Storage: store 74 KB, recordings 0 files Zero KB, free 4.46 GB
+I/flutter ( 9042): Network: wifi
+I/flutter ( 9042): Power: normal
+I/flutter ( 9042): 
+I/flutter ( 9042): --- last exits ---
+I/flutter ( 9042): (none recorded)
+I/flutter ( 9042): 
+I/flutter ( 9042): --- log, last 60 minutes ---
+I/flutter ( 9042): 2026-11-20T15:31:28.274159Z [auth] signed out
+I/flutter ( 9042): 2026-11-20T15:32:02.848099Z [data] round saved round=<private> range=<private>
+I/flutter ( 9042): A7 end of support bundle
+I/flutter ( 9042): 00:34 +2 -1: (tearDownAll)
+I/flutter ( 9042): 00:34 +3 -1: Some tests failed.
+Failure Details:
+Failure in method: the real app: create account, sign out, sign in, delete account; the accounts file is sealed
+Instance of 'FlutterErrorDetails'
+end of failure 1
+
+
+
+exit 1

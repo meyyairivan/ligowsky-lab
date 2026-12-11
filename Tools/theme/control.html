@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme control</title>
+<style>
+  :root {
+    --page: #f4f4f5;
+    --panel: #ffffff;
+    --ink: #111111;
+    --muted: #5b5b5b;
+    --line: #dddddd;
+    --accent: #1a6f8e;
+    --warn: #92400e;
+    --bad: #991b1b;
+    --ok: #065f46;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #111111;
+      --panel: #1c1c1c;
+      --ink: #f2f2f2;
+      --muted: #a6a6a6;
+      --line: #333333;
+      --accent: #2596be;
+      --warn: #fde68a;
+      --bad: #fecaca;
+      --ok: #a7f3d0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --page: #111111;
+    --panel: #1c1c1c;
+    --ink: #f2f2f2;
+    --muted: #a6a6a6;
+    --line: #333333;
+    --accent: #2596be;
+    --warn: #fde68a;
+    --bad: #fecaca;
+    --ok: #a7f3d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--page);
+    color: var(--ink);
+  }
+  header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  h1 { font-size: 18px; margin: 0; }
+  .target { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .target label { padding: 8px 14px; cursor: pointer; }
+  .target input { position: absolute; opacity: 0; pointer-events: none; }
+  .target input:checked + span { background: var(--accent); color: #ffffff; }
+  .target span { display: block; padding: 8px 14px; }
+  main {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 16px; padding: 16px 20px;
+  }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section.card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;
+  }
+  section.card h2 { font-size: 15px; margin: 0 0 10px; }
+  .field { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(120px, 170px) 28px auto; gap: 8px; align-items: center; padding: 4px 0; }
+  .field .name { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .field.changed .name { color: var(--ink); font-weight: 600; }
+  .field input { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--ink); font: inherit; }
+  .field input.invalid { border-color: var(--bad); }
+  .swatch { width: 28px; height: 22px; border-radius: 5px; border: 1px solid var(--line); }
+  button {
+    font: inherit; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--accent);
+    background: var(--panel); color: var(--accent); cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #ffffff; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.small { padding: 3px 8px; font-size: 12px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  #status { margin-top: 8px; min-height: 1.5em; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .muted { color: var(--muted); }
+  ul.diff { list-style: none; padding: 0; margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  ul.diff li { padding: 3px 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+  .previews { display: grid; gap: 10px; }
+  .preview { border-radius: 10px; padding: 12px; border: 1px solid var(--line); }
+  .preview .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; margin: 3px 4px 3px 0; font-size: 12px; }
+  .preview .btn { display: inline-block; padding: 8px 14px; border-radius: 10px; margin-top: 6px; font-weight: 600; }
+  .preview .row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .preview .tile { width: 46px; height: 30px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.1); }
+  .notice { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Theme control: one page, one target at a time</h1>
+  <div class="target" role="radiogroup" aria-label="Target">
+    <label><input type="radio" name="target" value="mobile" checked><span>Flutter Mobile</span></label>
+    <label><input type="radio" name="target" value="web"><span>Flutter Web</span></label>
+  </div>
+</header>
+
+<main>
+  <div>
+    <section class="card">
+      <h2 id="title">Values</h2>
+      <p class="notice">Changing a value here saves an override for the selected target only. The other target keeps its
+        values. <em>Reset</em> removes an override and returns to the shared value.</p>
+      <div id="fields"></div>
+      <div class="bar">
+        <button id="apply" class="primary" disabled>Apply to <span class="tname">Mobile</span></button>
+        <button id="revert" disabled>Discard changes</button>
+      </div>
+      <div id="status" role="status"></div>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <h2>Diff (not yet applied)</h2>
+      <ul class="diff" id="diff"><li class="muted">No changes.</li></ul>
+    </section>
+    <section class="card">
+      <h2>Preview</h2>
+      <div class="previews">
+        <div class="preview" id="pv-light"></div>
+        <div class="preview" id="pv-dark"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const SKIP_PATH = /^(schema|_about)$/;
+  const COLOUR = /^#[0-9A-Fa-f]{6}(@(\d(\.\d+)?))?$/;
+  const state = { target: 'mobile', shared: {}, overrides: {}, effective: {}, saved: {}, timer: null };
+
+  const $ = (id) => document.getElementById(id);
+  const fields = $('fields');
+
+  function setStatus(text, cls) {
+    const el = $('status');
+    el.textContent = text;
+    el.className = cls || '';
+  }
+
+  function kindOf(value) {
+    if (Array.isArray(value)) return 'list';
+    if (typeof value === 'number') return 'number';
+    if (typeof value === 'string' && COLOUR.test(value)) return 'colour';
+    return null; // text such as "easeInOut": shown, not edited
+  }
+
+  function cssColour(value) {
+    const m = /^#([0-9A-Fa-f]{6})(?:@(\d(?:\.\d+)?))?$/.exec(value);
+    if (!m) return 'transparent';
+    const n = parseInt(m[1], 16);
+    const a = m[2] === undefined ? 1 : Number(m[2]);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+
+  // effective value of a path for the current target: an override wins, otherwise the shared value
+  function valueOf(path) {
+    return Object.prototype.hasOwnProperty.call(state.overrides, path) ? state.overrides[path] : state.shared[path];
+  }
+
+  function parseInput(kind, text) {
+    if (kind === 'colour') {
+      const t = text.trim();
+      return COLOUR.test(t) ? t : null;
+    }
+    if (kind === 'number') {
+      const t = text.trim();
+      if (t === '' || Number.isNaN(Number(t))) return null;
+      return Number(t);
+    }
+    if (kind === 'list') {
+      const parts = text.split(',').map((p) => p.trim());
+      if (parts.length !== 4 || parts.some((p) => p === '' || Number.isNaN(Number(p)))) return null;
+      return parts.map(Number);
+    }
+    return null;
+  }
+
+  function render() {
+    $('title').textContent = `Values for Flutter ${state.target === 'mobile' ? 'Mobile' : 'Web'}`;
+    document.querySelectorAll('.tname').forEach((el) => { el.textContent = state.target === 'mobile' ? 'Mobile' : 'Web'; });
+    fields.innerHTML = '';
+    const groups = {};
+    for (const path of Object.keys(state.shared).sort()) {
+      const value = valueOf(path);
+      const kind = kindOf(value);
+      if (!kind) continue;
+      const group = path.split('.').slice(0, path.startsWith('themes.') ? 2 : 1).join('.');
+      (groups[group] = groups[group] || []).push({ path, value, kind });
+    }
+    for (const [group, items] of Object.entries(groups)) {
+      const card = document.createElement('div');
+      const h = document.createElement('h2');
+      h.textContent = group;
+      h.style.cssText = 'font-size:13px;margin:12px 0 4px;color:var(--muted)';
+      card.appendChild(h);
+      for (const item of items) card.appendChild(fieldRow(item));
+      fields.appendChild(card);
+    }
+    updateButtons();
+    renderPreviews();
+  }
+
+  function fieldRow({ path, value, kind }) {
+    const row = document.createElement('div');
+    row.className = 'field' + (Object.prototype.hasOwnProperty.call(state.overrides, path) ? ' changed' : '');
+    row.dataset.path = path;
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = path;
+    const input = document.createElement('input');
+    input.value = kind === 'list' ? value.join(', ') : String(value);
+    input.setAttribute('aria-label', path);
+    input.addEventListener('input', () => onEdit(path, kind, input));
+    const sw = document.createElement('div');
+    sw.className = 'swatch';
+    if (kind === 'colour') sw.style.background = cssColour(String(value));
+    else sw.style.background = 'transparent';
+    const reset = document.createElement('button');
+    reset.className = 'small';
+    reset.textContent = 'Reset';
+    reset.disabled = !Object.prototype.hasOwnProperty.call(state.overrides, path);
+    reset.addEventListener('click', () => { delete state.overrides[path]; render(); schedulePreview(); });
+    row.append(name, input, sw, reset);
+    return row;
+  }
+
+  function onEdit(path, kind, input) {
+    const parsed = parseInput(kind, input.value);
+    input.classList.toggle('invalid', parsed === null);
+    if (parsed === null) { setStatus('Not valid: colours are #RRGGBB or #RRGGBB@0.5, numbers are plain numbers, a curve is four numbers separated by commas.', 'bad'); return; }
+    state.overrides[path] = parsed;
+    setStatus('');
+    // re-render the row state without losing focus
+    const row = input.closest('.field');
+    row.classList.add('changed');
+    row.querySelector('button').disabled = false;
+    if (kind === 'colour') row.querySelector('.swatch').style.background = cssColour(parsed);
+    updateButtons();
+    renderPreviews();
+    schedulePreview();
+  }
+
+  function dirty() {
+    return JSON.stringify(state.overrides) !== JSON.stringify(state.saved);
+  }
+
+  function updateButtons() {
+    const changed = dirty();
+    $('apply').disabled = !changed;
+    $('revert').disabled = !changed;
+  }
+
+  function schedulePreview() {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(previewNow, 350);
+  }
+
+  async function post(url, body) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({ error: 'no JSON in reply' }));
+    if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { details: data.details });
+    return data;
+  }
+
+  async function previewNow() {
+    if (!dirty()) {
+      $('diff').innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'muted';
+      li.textContent = 'No changes.';
+      $('diff').appendChild(li);
+      return;
+    }
+    try {
+      const data = await post('/api/preview', { target: state.target, overrides: state.overrides });
+      const list = $('diff');
+      list.innerHTML = '';
+      if (data.changes.length === 0) {
+        const li = document.createElement('li'); li.className = 'muted'; li.textContent = 'No value changes.'; list.appendChild(li);
+      }
+      for (const c of data.changes) {
+        const li = document.createElement('li');
+        li.textContent = `${c.path}: ${JSON.stringify(c.before)} → ${JSON.stringify(c.after)}`;
+        list.appendChild(li);
+      }
+      setStatus(`${data.changes.length} value(s) would change for ${state.target === 'mobile' ? 'Mobile' : 'Web'}.`, '');
+    } catch (err) {
+      showError(err);
+    }
+  }
+
+  function showError(err) {
+    const details = err.details && err.details.length ? ' ' + err.details.join(' ') : '';
+    setStatus(err.message + details, 'bad');
+  }
+
+  async function apply() {
+    $('apply').disabled = true;
+    try {
+      const data = await post('/api/apply', { target: state.target, overrides: state.overrides });
+      state.saved = JSON.parse(JSON.stringify(state.overrides));
+      const names = data.written.filter((w) => w.startsWith('wrote') || w.startsWith('ok')).join(', ');
+      setStatus(`Applied: ${data.changes.length} value(s). Written: ${names}. Backup: ${data.backup || 'none (first save)'}. ${data.next}`, 'ok');
+      $('diff').innerHTML = '<li class="muted">Applied. No unsaved changes.</li>';
+      render();
+    } catch (err) {
+      showError(err);
+      updateButtons();
+    }
+  }
+
+  function revert() {
+    state.overrides = JSON.parse(JSON.stringify(state.saved));
+    setStatus('');
+    render();
+    previewNow();
+  }
+
+  function renderPreviews() {
+    const make = (el, prefix) => {
+      const val = (p) => {
+        const path = `themes.${prefix}.${p}`;
+        return Object.prototype.hasOwnProperty.call(state.overrides, path) ? state.overrides[path] : state.shared[path];
+      };
+      el.style.background = cssColour(val('surface'));
+      el.style.color = cssColour(val('text'));
+      el.innerHTML = '';
+      const title = document.createElement('div');
+      title.textContent = `${prefix === 'light' ? 'Light' : 'Dark'} appearance (${state.target === 'mobile' ? 'Mobile' : 'Web'})`;
+      title.style.cssText = 'font-weight:600;margin-bottom:6px';
+      el.appendChild(title);
+      const card = document.createElement('div');
+      card.style.cssText = `background:${cssColour(val('paper'))};color:${cssColour(val('text'))};padding:10px;border-radius:10px;border:1px solid ${cssColour(val('border'))}`;
+      const t = document.createElement('div');
+      t.style.cssText = `color:${cssColour(val('ink'))};font-weight:600`;
+      t.textContent = 'Morning session';
+      const s = document.createElement('div');
+      s.style.color = cssColour(val('textSecondary'));
+      s.textContent = 'Round 7 of 25 · station 2';
+      const btn = document.createElement('span');
+      btn.className = 'btn';
+      btn.style.cssText = `background:${cssColour(val('tint'))};color:${cssColour(val('onInk'))}`;
+      btn.textContent = 'Save round';
+      const row = document.createElement('div');
+      row.className = 'row';
+      for (const key of ['success', 'warning', 'danger']) {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        const color = val(`${key}.foreground`) || state.shared[`themes.${prefix}.${key}.foreground`];
+        const bg = val(`${key}.background`) || state.shared[`themes.${prefix}.${key}.background`];
+        chip.style.cssText = `color:${cssColour(color)};background:${cssColour(bg)}`;
+        chip.textContent = key;
+        row.appendChild(chip);
+      }
+      for (const key of ['surfaceAlt', 'accentSoft', 'destructive']) {
+        const tile = document.createElement('span');
+        tile.className = 'tile';
+        tile.style.background = cssColour(val(key));
+        row.appendChild(tile);
+      }
+      card.append(t, s, row, btn);
+      el.appendChild(card);
+    };
+    make($('pv-light'), 'light');
+    make($('pv-dark'), 'dark');
+  }
+
+  async function load(target) {
+    const data = await fetch('/api/state').then((r) => r.json());
+    if (data.error) throw new Error(data.error);
+    state.shared = data.shared;
+    state.effective = data.effective;
+    state.saved = data.overrides[target] || {};
+    state.overrides = JSON.parse(JSON.stringify(state.saved));
+    state.target = target;
+    setStatus('');
+    render();
+    previewNow();
+  }
+
+  document.querySelectorAll('input[name="target"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (dirty() && !confirm('Discard the unsaved changes for the other target?')) {
+        document.querySelector(`input[name="target"][value="${state.target}"]`).checked = true;
+        return;
+      }
+      load(radio.value).catch(showError);
+    });
+  });
+  $('apply').addEventListener('click', apply);
+  $('revert').addEventListener('click', revert);
+
+  load('mobile').catch((err) => setStatus('Could not read the spec: ' + err.message, 'bad'));
+})();
+</script>
+</body>
+</html>

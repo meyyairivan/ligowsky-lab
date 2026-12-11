@@ -1,0 +1,24 @@
+A7 support bundle (875 characters):
+LIGOWSKY support bundle
+Generated: 2026-11-20T13:47:56.499760Z
+App: LIGOWSKY 1.0.0 (1) Debug
+Device: Google sdk_gphone64_x86_64, Android 17 (API 37)
+Audio: Audio in: No input · 0 kHz · 0 ch · NO AUDIO
+Storage: store 74 KB, recordings 0 files Zero KB, free 4.25 GB
+Network: wifi
+Power: normal
+
+--- last exits ---
+2026-11-20T13:47:40.119Z closed by the user
+
+--- log, last 60 minutes ---
+2026-11-20T13:47:43.908917Z [auth] signed out
+2026-11-20T13:47:47.763382Z [auth] account created
+2026-11-20T13:47:49.807039Z [auth] signed out
+2026-11-20T13:47:51.186347Z [auth] sign-in failed inARow=1
+2026-11-20T13:47:52.465542Z [auth] signed in
+2026-11-20T13:47:53.286214Z [auth] account removed from this device
+2026-11-20T13:47:53.294450Z [auth] signed out
+2026-11-20T13:47:53.835323Z [auth] sign-in failed
+2026-11-20T13:47:56.496030Z [data] round saved round=<private> range=<private>
+A7 end of support bundle

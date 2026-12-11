@@ -1,0 +1,81 @@
+# Gate A4, emulator only (sdk_gphone64_x86_64, AVD Medium_Phone_API_37.0, release APK of app/lib/timer_debug_main.dart), 20 Nov 2026
+# adb logcat -v time -s flutter trap_audio, whole session
+--------- beginning of main
+11-20 11:38:08.929 I/flutter (27412): A4 timing /storage/emulated/0/Android/data/com.yugan.ligowsky/files/Recordings/shooterpro-a4-check-113643.m4a
+11-20 11:38:12.298 I/flutter (27412): A4 file: 48000 Hz · 1 ch · 52.0 s · 0 targets
+11-20 11:38:12.298 I/flutter (27412): A4 file against live: 0 and 0 targets, largest difference 0.000 ms
+11-20 11:38:15.198 I/trap_audio(27412): started: miniaudio 0.11.26, requested device 0 preset 9; stream device 8, rate 48000 (internal 48000), channels 2 (internal 2), internal format 5, granted preset 9, burst 768, resampler 0, passthrough 1
+11-20 11:38:15.244 I/flutter (27412): A4 started: Phone microphone (built-in mic, id 8) · 48000 Hz · recording shooterpro-a4-check-113815.m4a
+11-20 11:38:15.244 I/flutter (27412): A4 inputs: Phone microphone [built-in mic, id 8]
+11-20 11:38:20.539 I/trap_audio(27412): stopped: frames 258048, lost 0, disconnects 0
+11-20 11:38:20.558 I/trap_audio(27412): round audio: /storage/emulated/0/Android/data/com.yugan.ligowsky/files/Recordings/shooterpro-a4-check-113815.m4a, 253440 frames at 48000 Hz, 88566 bytes
+11-20 11:38:20.559 I/flutter (27412): A4 saved: shooterpro-a4-check-113815.m4a · 5.3 s · 0.08 MB
+11-20 11:38:20.559 I/flutter (27412): A4 error: Timing stopped when the app left the screen. Tap Start timer to go on.
+
+# ffprobe of the pulled recording shooterpro-a4-check-113643.m4a
+codec_name=aac
+profile=LC
+sample_rate=48000
+channels=1
+duration=51.989333
+bit_rate=128000
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+bit_rate=130100
+
+# its settings file
+{
+  "app": "LIGOWSKY",
+  "session": "a4-check",
+  "mic": "Phone microphone",
+  "timer": {
+    "callDb": 85.0,
+    "shotDb": 112.0,
+    "echoMs": 120.0,
+    "offset": 120.0,
+    "minCallMs": 80.0,
+    "secondWinMs": 1000.0,
+    "gateDb": null,
+    "gateMode": "auto",
+    "gateMargin": 6.0
+  },
+  "sampleRate": 48000.0,
+  "started": "2026-11-20T06:06:43Z"
+}
+# aapt2 dump badging app-release.apk (permissions, native code, minSdk)
+package: name='com.yugan.ligowsky' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+
+# libraries in the APK
+  1749952  1981-01-01 01:01   lib/arm64-v8a/libsqlite3.so
+    92392  1981-01-01 01:01   lib/arm64-v8a/libtrap_audio.so
+  1735120  1981-01-01 01:01   lib/armeabi-v7a/libsqlite3.so
+    70524  1981-01-01 01:01   lib/armeabi-v7a/libtrap_audio.so
+  1726728  1981-01-01 01:01   lib/x86_64/libsqlite3.so
+   100488  1981-01-01 01:01   lib/x86_64/libtrap_audio.so
+
+# Earlier in the same session (logcat was cleared between steps; these lines were read then, same process 27412)
+# start, audio check line on the screen (emulator-audio-check-line.png), a beep
+11:36:43 I trap_audio: started: miniaudio 0.11.26, requested device 0 preset 9; stream device 8, rate 48000 (internal 48000), channels 2 (internal 2), internal format 5, granted preset 9, burst 768, resampler 0, passthrough 1
+11:36:43 I flutter : A4 started: Phone microphone (built-in mic, id 8) · 48000 Hz · recording shooterpro-a4-check-113643.m4a
+11:36:43 I flutter : A4 inputs: Phone microphone [built-in mic, id 8]
+         I trap_audio: beep: speaker found true, preferred set true, routed to built-in speaker (sdk_gphone64_x86_64, id 2, type 2)
+# dead input played by the debug switch (cn_debug_stall), then ended
+11:37:28.053 flutter   : A4 dead input on
+11:37:28.745 trap_audio: stopped: frames 2131200, lost 0, disconnects 0
+11:37:28.896 trap_audio: started: miniaudio 0.11.26, requested device 0 preset 9; stream device 8, rate 48000 (internal 48000), channels 2 (internal 2), internal format 5, granted preset 9, burst 768, resampler 0, passthrough 1
+11:37:28.899 flutter   : A4 restarted (no audio, restart 1 of 3): Phone microphone · 48000 Hz
+11:37:29.730 trap_audio: stopped: frames 0, lost 0, disconnects 0
+11:37:29.820 trap_audio: started: (same line)
+11:37:29.824 flutter   : A4 restarted (no audio, restart 2 of 3): Phone microphone · 48000 Hz
+11:37:30.735 trap_audio: stopped: frames 0, lost 0, disconnects 0
+11:37:30.822 trap_audio: started: (same line)
+11:37:30.824 flutter   : A4 restarted (no audio, restart 3 of 3): Phone microphone · 48000 Hz
+11:37:31.709 flutter   : A4 note: No audio is arriving from Phone microphone. Unplug and replug the receiver, check the transmitter is on, then Stop and Start timer.
+11:37:35.491 flutter   : A4 dead input off
+11:37:43.643 flutter   : A4 stopping after 59 s: frames 389376 processed 389376 lost 0 xruns 0 disconnects 0 lag max 48.0 ms restarts 0 targets 0
+11:37:43.683 trap_audio: stopped: frames 391680, lost 0, disconnects 0
+11:37:43.712 trap_audio: round audio: /storage/emulated/0/Android/data/com.yugan.ligowsky/files/Recordings/shooterpro-a4-check-113643.m4a, 2492928 frames at 48000 Hz, 845483 bytes
+11:37:43.712 flutter   : A4 saved: shooterpro-a4-check-113643.m4a · 51.9 s · 0.81 MB

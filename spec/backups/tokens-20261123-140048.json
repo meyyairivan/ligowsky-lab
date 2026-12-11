@@ -1,0 +1,212 @@
+{
+  "_about": "The one place the design values are typed. tools/theme/generate.py writes the Dart token files for each target from this file. Colours are '#RRGGBB', or '#RRGGBB@opacity' when not opaque. Change a value here, then run: python tools/theme/generate.py",
+  "schema": 1,
+  "brand": {
+    "black": "#000000",
+    "white": "#FFFFFF",
+    "brandBlue": "#2596BE",
+    "brandBlueDeep": "#1A6F8E",
+    "brandGrey": "#666666",
+    "brandLight": "#EBEAEA",
+    "shadowTint": "#14476C"
+  },
+  "themes": {
+    "light": {
+      "ink": "#000000",
+      "paper": "#F6F6F6",
+      "surface": "#EBEAEA",
+      "surfaceAlt": "#EFEFEF",
+      "border": "#E2E1E1",
+      "borderStrong": "#C4C4C4",
+      "glassFill": "#FFFFFF@0.6",
+      "glassBorder": "#FFFFFF@0.85",
+      "text": "#000000",
+      "textSecondary": "#4D4D4D",
+      "textMuted": "#666666",
+      "onInk": "#FFFFFF",
+      "accentSoft": "#2596BE@0.14",
+      "tint": "#1A6F8E",
+      "navFill": "#FFFFFF@0.65",
+      "panelBorder": "#000000@0",
+      "targetNumber": "#B45309",
+      "stationNumber": "#047857",
+      "destructive": "#DC3545",
+      "success": {
+        "foreground": "#065F46",
+        "background": "#ECFDF5",
+        "border": "#A7F3D0",
+        "dot": "#10B981"
+      },
+      "warning": {
+        "foreground": "#92400E",
+        "background": "#FFFBEB",
+        "border": "#FDE68A",
+        "dot": "#F59E0B"
+      },
+      "danger": {
+        "foreground": "#991B1B",
+        "background": "#FEF2F2",
+        "border": "#FECACA",
+        "dot": "#EF4444"
+      }
+    },
+    "dark": {
+      "ink": "#FFFFFF",
+      "paper": "#141414",
+      "surface": "#000000",
+      "surfaceAlt": "#1F1F1F",
+      "border": "#2E2E2E",
+      "borderStrong": "#333333",
+      "glassFill": "#FFFFFF@0.08",
+      "glassBorder": "#FFFFFF@0.16",
+      "text": "#FFFFFF",
+      "textSecondary": "#D9D9D9",
+      "textMuted": "#A6A6A6",
+      "onInk": "#000000",
+      "accentSoft": "#2596BE@0.24",
+      "tint": "#2596BE",
+      "navFill": "#000000@0.88",
+      "panelBorder": "#FFFFFF@0.16",
+      "targetNumber": "#FBBF24",
+      "stationNumber": "#34D399",
+      "destructive": "#DC2626",
+      "success": {
+        "foreground": "#A7F3D0",
+        "background": "#10B981@0.15",
+        "border": "#10B981@0.35",
+        "dot": "#10B981"
+      },
+      "warning": {
+        "foreground": "#FDE68A",
+        "background": "#F59E0B@0.15",
+        "border": "#F59E0B@0.35",
+        "dot": "#F59E0B"
+      },
+      "danger": {
+        "foreground": "#FECACA",
+        "background": "#EF4444@0.15",
+        "border": "#EF4444@0.35",
+        "dot": "#EF4444"
+      }
+    }
+  },
+  "metrics": {
+    "s1": 4,
+    "s2": 8,
+    "s3": 12,
+    "s4": 16,
+    "s5": 20,
+    "s6": 24,
+    "s8": 32,
+    "s12": 48,
+    "gutter": 16,
+    "radiusXS": 4,
+    "radiusSM": 10,
+    "radiusMD": 12,
+    "radiusItem": 14,
+    "radiusLG": 16,
+    "radiusXL": 18,
+    "hairline": 1,
+    "stroke": 1.5,
+    "rule": 2,
+    "controlHeight": 48,
+    "actionHeight": 44,
+    "iconButton": 44,
+    "statusDot": 8,
+    "featureBullet": 6,
+    "minTapTarget": 48,
+    "navBlurSigma": 20,
+    "borderHairline": 1,
+    "borderStroke": 1.5,
+    "borderRule": 2
+  },
+  "shadows": {
+    "control": {
+      "opacity": 0.15,
+      "radius": 4,
+      "y": 4
+    },
+    "card": {
+      "opacity": 0.2,
+      "radius": 8,
+      "y": 8
+    },
+    "raised": {
+      "opacity": 0.2,
+      "radius": 8,
+      "y": 8
+    },
+    "sheet": {
+      "opacity": 0.2,
+      "radius": 30,
+      "y": 20
+    },
+    "none": {
+      "opacity": 0,
+      "radius": 0,
+      "y": 0
+    }
+  },
+  "motion": {
+    "fast": {
+      "ms": 180,
+      "curve": [
+        0.22,
+        1,
+        0.36,
+        1
+      ]
+    },
+    "standard": {
+      "ms": 200,
+      "curve": "easeInOut"
+    },
+    "layout": {
+      "ms": 280,
+      "curve": [
+        0.4,
+        0,
+        0.2,
+        1
+      ]
+    },
+    "appearResponse": 0.3,
+    "appearDampingFraction": 0.8,
+    "pressedScale": 0.98,
+    "pressedOpacity": 0.9
+  },
+  "type": {
+    "sizes": {
+      "largeTitle": 28,
+      "title": 24,
+      "title2": 20,
+      "title3": 18,
+      "headline": 16,
+      "body": 15,
+      "callout": 14,
+      "subheadline": 14,
+      "footnote": 13,
+      "caption": 12,
+      "caption2": 11
+    },
+    "bebasScale": 1.25,
+    "readoutSize": 64,
+    "valueLargeExtra": 4,
+    "tracking": {
+      "display": 1.0,
+      "brand": 2.0,
+      "label": 0.8,
+      "section": 0.7,
+      "heading": -0.5
+    }
+  },
+  "targets": {
+    "mobile": {},
+    "web": {
+      "metrics": {
+        "radiusLG": 10,
+        "radiusXL": 14
+      }
+    }
+  }
+}

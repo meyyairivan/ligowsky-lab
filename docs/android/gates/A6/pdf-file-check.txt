@@ -1,0 +1,122 @@
+=== scorecard-preview.pdf
+Title:           LIGOWSKY scorecard 17-10-2026 | 03:10pm | MT
+Creator:         LIGOWSKY 8.0
+Pages:           1
+Page size:       595 x 842 pts (A4)
+File size:       134774 bytes
+PDF version:     1.4
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCOOIX+Inter-Regular                 CID TrueType      Identity-H       yes yes yes      5  0
+BRLLBC+Inter-Medium                  CID TrueType      Identity-H       yes yes yes      7  0
+UNIEBM+Inter-SemiBold                CID TrueType      Identity-H       yes yes yes      6  0
+DOKHAE+BebasNeue-Regular             CID TrueType      Identity-H       yes yes yes      4  0
+=== analysis-preview.pdf
+Title:           LIGOWSKY analysis Mohammad Tajudeen
+Creator:         LIGOWSKY 8.0
+Pages:           12
+Page size:       595 x 842 pts (A4)
+File size:       67663 bytes
+PDF version:     1.4
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GIQHDP+Inter-Regular                 CID TrueType      Identity-H       yes yes yes      4  0
+UJATXQ+Inter-Medium                  CID TrueType      Identity-H       yes yes yes      8  0
+TTZSST+Inter-SemiBold                CID TrueType      Identity-H       yes yes yes      5  0
+CILTPC+BebasNeue-Regular             CID TrueType      Identity-H       yes yes yes      3  0
+=== finals-scorecard.pdf
+Title:           LIGOWSKY final 12-11-2026 | 08:58pm | KRC
+Creator:         LIGOWSKY 8.0
+Pages:           1
+Page size:       595 x 842 pts (A4)
+File size:       29962 bytes
+PDF version:     1.4
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+OANWIT+Inter-Regular                 CID TrueType      Identity-H       yes yes yes      4  0
+IMESIE+Inter-SemiBold                CID TrueType      Identity-H       yes yes yes      5  0
+IGZTDT+BebasNeue-Regular             CID TrueType      Identity-H       yes yes yes      3  0
+=== all-reports/07 Finals analysis - All finals.pdf
+Title:           LIGOWSKY finals analysis
+Creator:         LIGOWSKY 1.0.0
+Pages:           5
+Page size:       595 x 842 pts (A4)
+File size:       46062 bytes
+PDF version:     1.4
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+JLWPEM+Inter-Regular                 CID TrueType      Identity-H       yes yes yes      4  0
+BHBSXC+Inter-Medium                  CID TrueType      Identity-H       yes yes yes      8  0
+IKBTBG+Inter-SemiBold                CID TrueType      Identity-H       yes yes yes      5  0
+KJKZCY+BebasNeue-Regular             CID TrueType      Identity-H       yes yes yes      3  0
+=== pdftotext scorecard-preview.pdf (first 30 lines of -layout)
+                                                                                    SCORECARD
+
+                                                                                 Ver 8.0 · Olympic Trap
+
+Shooter                                                        1st barrel 68%                     23/25
+                                                               2nd barrel 24%
+                                                               Miss 8%
+
+ROUND            17-10-2026 | 03:10pm | MT    SCHEME                             Scheme 1
+DATE             2026-10-17                   TYPE                               Training
+RANGE                                         STARTING STATION                   1
+FIELD                                         CONDITIONS                         Rain, 31°C, 63% humidity, light wind
+
+1234512345123451234512345
+
+17 first barrel  6 second barrel     2 miss                                      25 of 25 recorded
+
+  # STN          DIR TRAP     ANGLE  HEIGHT     RESULT         1ST SHOT S        2ND SHOT S       BREAK M
+ 11                      T1   30R    2.50 m         Miss             0.720              1.120
+ 22                      T4   40R    1.70 m                          0.790              1.190          48.8
+ 33                      T7   45R    2.00 m     2nd barrel           0.730              1.322          33.7
+ 44                      T10  45R    2.30 m      1st barrel          0.800              1.210          35.7
+ 55                      T13  30R    2.00 m      1st barrel          0.740              1.150          35.9
+ 61                      T1   30R    2.50 m      1st barrel          0.810              1.241          50.3
+ 72                      T4   40R    1.70 m     2nd barrel           0.750              1.230
+ 83                      T7   45R    2.00 m                          0.820                             36.4
+ 94                      T10  45R    2.30 m         Miss             0.760              1.120          34.5
+10 5                     T13  30R    2.00 m      1st barrel          0.830                             51.4
+11 1                     T2   10R    1.50 m      1st barrel          0.770              1.140          38.7
+12 2                     T5   5L     2.00 m     2nd barrel           0.840                             40.8
+=== pdftotext analysis-preview.pdf page 1
+LIGOWSKY                                                                       ANALYSIS
+
+Ver 8.0 · Olympic Trap                                                             Performance report
+
+Mohammad Tajudeen                                                         HIT RATE
+
+All rounds · 2 rounds                                                     94.0%
+
+ID 20261017-1510-MT · 2026-10-17 15:10 · Training · Scheme 1              50 targets
+Made 20 Nov 2026, 16:41
+
+ OVERVIEW
+
+ROUNDS           AVG SCORE                                    BEST SCORE
+
+2                23.5                                         24
+
+2 full           full rounds                                  of 25
+
+1ST BARREL       2ND BARREL
+
+72.0%            22.0%
+
+broken with the  broken with the
+1st shot         2nd shot
+
+                                 RESULTS
+                         50 targets recorded
+
+                 94%              1st barrel                              36 72.0%
+                                  2nd barrel                              11 22.0%
+                    hit           Lost
+                                                                           3 6.0%
+
+                         LIGOWSKY Ver 8.0 · Page 1 of 12
+=== Ghostscript reads every page without error
+scorecard-preview.pdf: gs exit 0
+analysis-preview.pdf: gs exit 0
+finals-scorecard.pdf: gs exit 0

@@ -1,0 +1,88 @@
+==== flutter drive --profile integration_test/round_test.dart on emulator-5554 (Medium_Phone_API_37.0), Fri Nov 20 20:59:50 IST 2026
+Resolving dependencies in `<project>\ligowsky\ligowsky_flutter`...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies in `<project>\ligowsky\ligowsky_flutter`!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Running Gradle task 'assembleProfile'...                           27.4s
+√ Built build\app\outputs\flutter-apk\app-profile.apk (42.6MB)
+Installing build\app\outputs\flutter-apk\app-profile.apk...        627ms
+I/.yugan.ligowsky( 8821): Compiler allocated 5230KB to compile void android.view.ViewRootImpl.performTraversals(long)
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:57114/BVDXZypJrX0=/
+VMServiceFlutterDriver: Isolate found with number: 2229906213859867
+VMServiceFlutterDriver: Isolate 2229906213859867 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 8821): 00:00 +0: demo mode: 25 targets timed and recorded end to end
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 8821): hide(ime())
+I/ImeTracker( 8821): com.yugan.ligowsky:7ff368b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/WindowOnBackDispatcher( 8821): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@77170c0
+D/DesktopExperienceFlags( 8821): Toggle override initialized to: false
+I/ImeTracker( 8821): com.yugan.ligowsky:6e3a8fce: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+I/HWUI    ( 8821): Using FreeType backend (prop=Auto)
+D/InsetsController( 8821): show(ime())
+D/InsetsController( 8821): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker( 8821): com.yugan.ligowsky:51dca1ee: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 8821): show(ime())
+I/ImeTracker( 8821): com.yugan.ligowsky:51dca1ee: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/AssistStructure( 8821): Flattened final assist data: 484 bytes, containing 1 windows, 3 views
+D/WindowOnBackDispatcher( 8821): setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@d016cf1
+W/InteractionJankMonitor( 8821): Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.yugan.ligowsky
+I/ImeTracker( 8821): com.yugan.ligowsky:3491f818: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 8821): hide(ime())
+D/WindowOnBackDispatcher( 8821): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@77170c0
+D/InsetsController( 8821): Setting requestedVisibleTypes to 503 (was 511)
+I/ImeTracker( 8821): com.yugan.ligowsky:6e3a8fce: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/CompatChangeReporter( 8821): Compat change id reported: 395521150; UID 10249; state: ENABLED
+I/ImeTracker( 8821): system_server:f572c3d1: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 8821): com.yugan.ligowsky:5fecd294: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 8821): show(ime())
+D/InsetsController( 8821): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker( 8821): com.yugan.ligowsky:5fecd294: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/WindowOnBackDispatcher( 8821): setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@d016cf1
+D/ProfileInstaller( 8821): Installing profile for com.yugan.ligowsky
+I/ImeTracker( 8821): com.yugan.ligowsky:5fecd294: onShown
+I/ImeTracker( 8821): com.yugan.ligowsky:baed7063: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 8821): hide(ime())
+D/WindowOnBackDispatcher( 8821): setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@77170c0
+D/InsetsController( 8821): Setting requestedVisibleTypes to 503 (was 511)
+I/ImeTracker( 8821): system_server:4f2436af: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 8821): com.yugan.ligowsky:2c750f39: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+D/InsetsController( 8821): show(ime())
+D/InsetsController( 8821): Setting requestedVisibleTypes to 511 (was 503)
+I/ImeTracker( 8821): com.yugan.ligowsky:2c750f39: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/WindowOnBackDispatcher( 8821): setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@d016cf1
+I/ImeTracker( 8821): com.yugan.ligowsky:2c750f39: onShown
+I/flutter ( 8821): Expected: RoundPhase:<RoundPhase.recording>
+I/flutter ( 8821):   Actual: RoundPhase:<RoundPhase.setup>
+I/flutter ( 8821): place "", field 3, start station 3
+I/flutter ( 8821): 
+I/flutter ( 8821): #0      fail (package:matcher/src/expect/expect.dart:187)
+I/flutter ( 8821): #1      _expect (package:matcher/src/expect/expect.dart:182)
+I/flutter ( 8821): #2      expect (package:matcher/src/expect/expect.dart:65)
+I/flutter ( 8821): #3      expect (package:flutter_test/src/widget_tester.dart:473)
+I/flutter ( 8821): #4      main.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/integration_test/round_test.dart:94)
+I/flutter ( 8821): <asynchronous suspension>
+I/flutter ( 8821): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192)
+I/flutter ( 8821): <asynchronous suspension>
+I/flutter ( 8821): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968)
+I/flutter ( 8821): <asynchronous suspension>
+I/flutter ( 8821): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1723)
+I/flutter ( 8821): <asynchronous suspension>
+I/flutter ( 8821): 00:03 +0: demo mode: 25 targets timed and recorded end to end [E]
+I/flutter ( 8821):   Test failed. See exception logs above.
+I/flutter ( 8821):   The test description was: demo mode: 25 targets timed and recorded end to end
+I/flutter ( 8821):   
+I/flutter ( 8821): 00:03 +0 -1: (tearDownAll)
+I/flutter ( 8821): 00:03 +1 -1: Some tests failed.
+Failure Details:
+Failure in method: demo mode: 25 targets timed and recorded end to end
+Instance of 'FlutterErrorDetails'
+end of failure 1
+
+
+
+exit 1

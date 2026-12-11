@@ -1,0 +1,24 @@
+# mac-notes item 7: a backup made by the Swift app on the simulator, restored by Dart (30 Nov 2026)
+# App: LIGOWSKY 8.0.0 (1) Debug, demo mode (-demo), simulator iPhone 18 Pro (iOS 27.2), Xcode 27.2.
+# Library: 15 demo rounds (14 full with times, weather, ranges 'Kongunadu (KRC)' and others; 1 unfinished, 12 of 25),
+# a note typed by hand on the unfinished round: Gusty wind, “late” calls on station 2;
+# 6 demo finals and 1 final recorded by hand (Record → Type → Finals → Start final, 4 targets: hit, hit, lost, hit; in progress).
+# Settings → Back up all rounds; the file the app wrote (tmp/LIGOWSKY-backup-2026-11-30.trapbackup.json) copied to
+# Tools/backup-fixtures/swift-app-demo-2026-11-30.json. dart-made-through-swift.json is the Swift re-export of item 8 (a).
+
+$ cd ligowsky_flutter/packages/trap_data && flutter test --tags swift-backup
+00:00 +0: loading ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_data/test/migration_test.dart
+00:00 +0: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_data/test/backup_fixture_test.dart: Tools/backup-fixtures holds a backup made by the Swift app
+00:00 +1: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_data/test/backup_fixture_test.dart: dart-made-through-swift.json restores into in memory and exports the same rounds field for field
+dart-made-through-swift.json → in memory: 12 rounds, 2 finals; 12 added, 0 replaced, 0 already present. 1 with values to check. 1 rounds with issues
+00:00 +2: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_data/test/backup_fixture_test.dart: dart-made-through-swift.json restores into drift and exports the same rounds field for field
+dart-made-through-swift.json → drift: 12 rounds, 2 finals; 12 added, 0 replaced, 0 already present. 1 with values to check. 1 rounds with issues
+00:00 +3: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_data/test/backup_fixture_test.dart: swift-app-demo-2026-11-30.json restores into in memory and exports the same rounds field for field
+swift-app-demo-2026-11-30.json → in memory: 15 rounds, 7 finals; 15 added, 0 replaced, 0 already present. 0 rounds with issues
+00:00 +4: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_data/test/backup_fixture_test.dart: swift-app-demo-2026-11-30.json restores into drift and exports the same rounds field for field
+swift-app-demo-2026-11-30.json → drift: 15 rounds, 7 finals; 15 added, 0 replaced, 0 already present. 0 rounds with issues
+00:00 +5: All tests passed!
+exit 0
+
+# Note: dart-made-through-swift.json was written by the temporary Swift test of item 8 (a). It repeats the golden
+# rounds (a named shooter, already in the golden fixtures); committed on the owner's yes, 30 Nov 2026.

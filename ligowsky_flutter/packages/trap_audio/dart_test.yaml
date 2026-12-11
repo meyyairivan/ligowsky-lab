@@ -1,0 +1,4 @@
+# fixtures: the test of gate A4 row 1 on the real recordings. It needs the fixtures in Tools/detector-fixtures/ and
+# fails while that folder holds none; tool/ci.sh leaves it out until one is there, and says so.
+tags:
+  fixtures:

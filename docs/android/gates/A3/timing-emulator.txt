@@ -1,0 +1,36 @@
+# Gate A3 row 5 on the EMULATOR (not a phone). 20 Nov 2026.
+# Device: sdk_gphone64_x86_64 (AVD Medium_Phone_API_37.0), Android 17, x86_64, on the Windows PC of this session.
+# Build: flutter build apk --release -t lib/storage_timing_main.dart --target-platform android-x64; adb install -r; am start.
+# Lines: adb logcat -d -s flutter | grep 'A3 timing'
+
+A3 timing: android CE2A.260420.019
+A3 timing, run 1: 2000 rounds written in 1746.2 ms (one saveMany)
+A3 timing, run 1: first page of 50 summaries: first fetch 1.4 ms, slowest of the next 20 2.0 ms (budget < 50.0 ms)
+A3 timing, run 1: search "al ain", first page: slowest of 20 2.6 ms; count of all 400 found: 3.4 ms (budget < 100.0 ms)
+A3 timing, run 1: inside the budgets
+A3 timing, run 1: database file /data/user/0/com.yugan.ligowsky/code_cache/a3-timing-TEMHNV/LIGOWSKY.sqlite, 4.2 MB
+A3 timing, run 2: 2000 rounds written in 1177.2 ms (one saveMany)
+A3 timing, run 2: first page of 50 summaries: first fetch 0.7 ms, slowest of the next 20 0.8 ms (budget < 50.0 ms)
+A3 timing, run 2: search "al ain", first page: slowest of 20 2.5 ms; count of all 400 found: 3.8 ms (budget < 100.0 ms)
+A3 timing, run 2: inside the budgets
+A3 timing, run 2: database file /data/user/0/com.yugan.ligowsky/code_cache/a3-timing-UZFYRM/LIGOWSKY.sqlite, 4.2 MB
+A3 timing, run 3: 2000 rounds written in 1132.3 ms (one saveMany)
+A3 timing, run 3: first page of 50 summaries: first fetch 0.6 ms, slowest of the next 20 1.5 ms (budget < 50.0 ms)
+A3 timing, run 3: search "al ain", first page: slowest of 20 3.3 ms; count of all 400 found: 3.3 ms (budget < 100.0 ms)
+A3 timing, run 3: inside the budgets
+A3 timing, run 3: database file /data/user/0/com.yugan.ligowsky/code_cache/a3-timing-WXSMML/LIGOWSKY.sqlite, 4.2 MB
+
+$ adb shell dumpsys package com.yugan.ligowsky | grep -E 'dataDir| flags=\['
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+      dataDir=/data/user/0/com.yugan.ligowsky
+
+$ adb shell bmgr backupnow com.yugan.ligowsky
+Running incremental backup for 1 requested packages.
+Backup finished with result: Backup is not allowed
+Unable to run backup
+
+$ adb shell run-as com.yugan.ligowsky ls   (release build: not debuggable, so no outside reader)
+run-as: package not debuggable: com.yugan.ligowsky
+
+$ adb shell ls /data/user/0/com.yugan.ligowsky   (the shell user, not root)
+ls: /data/user/0/com.yugan.ligowsky: Permission denied

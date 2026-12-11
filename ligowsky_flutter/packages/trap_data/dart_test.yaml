@@ -1,0 +1,4 @@
+# swift-backup: the test of gate A3 row 3. It needs a backup file made by the Swift app in Tools/backup-fixtures/
+# and fails while that folder is empty; tool/ci.sh leaves it out until a file is there, and says so.
+tags:
+  swift-backup:

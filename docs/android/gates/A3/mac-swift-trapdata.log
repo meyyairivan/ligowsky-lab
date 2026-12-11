@@ -1,0 +1,16 @@
+# Mac Session 3, 29 Nov 2026, MacBookPro18,3, macOS 26.6.2, Xcode 27.2 Build version 27B52 , swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1), simulator iPhone 18 Pro (iOS 27.2)
+# commit d7884a4; full logs in the git-ignored run folder build/mac/s3-20261129-211144/
+$ bash .claude/skills/mac-build/scripts/test-package.sh TrapData   # = swift test --package-path Packages/TrapData
+Test Case '-[TrapDataTests.BackupFormatTests testBackupWithAnOlderFormatNameStillRestores]' passed (0.002 seconds).
+Test Case '-[TrapDataTests.BackupFormatTests testNewBackupsUseTheLigowskyFormat]' passed (0.000 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Case '-[TrapDataTests.TrapDataTests testBackupRoundTrip]' passed (0.001 seconds).
+Test Case '-[TrapDataTests.TrapDataTests testFinalsTravelInTheirOwnSection]' passed (0.003 seconds).
+Test Case '-[TrapDataTests.TrapDataTests testImporterAcceptsOldShapes]' passed (0.003 seconds).
+Test Case '-[TrapDataTests.TrapDataTests testInMemoryRepository]' passed (0.000 seconds).
+Test Case '-[TrapDataTests.TrapDataTests testSaveManyIsAllOrNothing]' passed (0.029 seconds).
+Test Case '-[TrapDataTests.TrapDataTests testSummariesFilterPagingAndCountOnSwiftData]' passed (0.014 seconds).
+Test Case '-[TrapDataTests.TrapDataTests testSwiftDataRepositoryRoundTrip]' passed (0.006 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.056 (0.056) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.058 (0.059) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.058 (0.060) seconds

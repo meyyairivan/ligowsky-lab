@@ -1,0 +1,74 @@
+# Mac Session 3, 29 Nov 2026, MacBookPro18,3, macOS 26.6.2, Xcode 27.2 Build version 27B52 , swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1), simulator iPhone 18 Pro (iOS 27.2)
+# commit d7884a4; full logs in the git-ignored run folder build/mac/s3-20261129-211144/
+$ bash test-package.sh TrapPlatform (simulator); bash test-package.sh TrapWeather (swift test)
+Test Suite 'All tests' started at 2026-11-29 21:12:23.417.
+Test Case '-[TrapPlatformTests.TrapPlatformTests testCodableDefaults]' passed (0.011 seconds).
+Test Case '-[TrapPlatformTests.TrapPlatformTests testLifecycleOrder]' passed (0.001 seconds).
+Test Case '-[TrapPlatformTests.TrapPlatformTests testNotificationBody]' passed (0.001 seconds).
+Test Case '-[TrapPlatformTests.TrapPlatformTests testPowerAdvice]' passed (0.001 seconds).
+Test Case '-[TrapPlatformTests.TrapPlatformTests testRecordingsStoreAndReport]' passed (0.013 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.027 (0.030) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.027 (0.031) seconds
+Test Suite 'All tests' passed at 2026-11-29 21:12:23.451.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.027 (0.034) seconds
+** TEST SUCCEEDED **
+Test Case '-[TrapWeatherTests.HTTPClientTests testDoesNotRetryClientErrors]' passed (0.009 seconds).
+Test Case '-[TrapWeatherTests.HTTPClientTests testGivesUpAfterRetries]' passed (0.001 seconds).
+Test Case '-[TrapWeatherTests.HTTPClientTests testOpenMeteoThroughTheStub]' passed (0.001 seconds).
+Test Case '-[TrapWeatherTests.HTTPClientTests testRetriesTransientThenSucceeds]' passed (0.000 seconds).
+Test Case '-[TrapWeatherTests.HTTPClientTests testSuccessAndHeaders]' passed (0.001 seconds).
+Test Case '-[TrapWeatherTests.HTTPClientTests testTransportErrorsMapAndRetry]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.013 (0.014) seconds
+Test Case '-[TrapWeatherTests.TrapWeatherTests testAutoFillPolicy]' passed (0.000 seconds).
+Test Case '-[TrapWeatherTests.TrapWeatherTests testFillManualAndAutomatic]' passed (0.000 seconds).
+Test Case '-[TrapWeatherTests.TrapWeatherTests testSkyAndWindMatchWebApp]' passed (0.000 seconds).
+Test Case '-[TrapWeatherTests.TrapWeatherTests testURLAndParsing]' passed (0.000 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.014 (0.016) seconds
+
+# AuthRulesTests (20), from the TrapApp run of the same session (whole run: docs/android/gates/A5/mac-swift-trapapp.log)
+Test Case '-[TrapAppTests.AuthRulesTests testAthleteDetails]' passed (0.016 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testCleaning]' passed (0.001 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testCoachAthleteLinks]' passed (0.012 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testCoachDetails]' passed (0.002 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testCoachRoleIsOnlyRequested]' passed (0.012 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testDeleteAccount]' passed (0.012 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testEachRule]' passed (0.001 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testInitials]' passed (0.001 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testLicenseAndWeaponDetails]' passed (0.002 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testLockAfterFiveFailures]' passed (0.004 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testModelKeepsTheSession]' passed (0.012 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testPasswordIsNotStoredInTheClear]' passed (0.002 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testProfileOpensFirstAfterSignIn]' passed (0.006 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testProfilePhotoIsRedrawnSquare]' passed (0.133 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testRegisterThenSignIn]' passed (0.003 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testRemoveAccount]' passed (0.002 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testRetiredGuestChoiceOpensSignIn]' passed (0.003 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testRoleDetailsRules]' passed (0.001 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testValidFormHasNoIssues]' passed (0.001 seconds).
+Test Case '-[TrapAppTests.AuthRulesTests testWrongPasswordAndUnknownEmailLookTheSame]' passed (0.002 seconds).
+AuthRulesTests: 20 passed, 0 failed
+
+# mac-notes item 19: a temporary test TempHashPrintTests.swift in TrapAppTests (the code of mac-notes "Item 19"), removed afterwards
+$ bash .claude/skills/mac-build/scripts/test-package.sh TrapApp --filter TempHashPrintTests
+A7 password/salt/1 120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b
+A7 password/salt/4096 c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a
+A7 trap2026/zero16/600000 6a0d7d85a52cc6501b0de5c9c40df51a295fe3cc6d10a903c2fd2485529d1f98
+	 Executed 1 test, with 0 failures (0 unexpected)
+# the Dart side, a temporary app/test/temp_hash_print_test.dart (Pbkdf2.deriveKey, same inputs), removed afterwards
+$ cd ligowsky_flutter/app && flutter test test/temp_hash_print_test.dart
+DART password/salt/1 120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b
+DART password/salt/4096 c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a
+DART trap2026/zero16/600000 6a0d7d85a52cc6501b0de5c9c40df51a295fe3cc6d10a903c2fd2485529d1f98
+00:00 +1: All tests passed!
+
+# mac-notes item 21: a temporary test TempStoragePrintTests.swift in TrapPlatformTests, removed afterwards
+$ bash .claude/skills/mac-build/scripts/test-package.sh TrapPlatform --filter TempStoragePrintTests
+A7-21 locale en_IN@calendar=gregorian
+A7-21 1048576 -> 1 MB
+A7-21 0 -> Zero KB
+A7-21 512 -> 512 bytes
+A7-21 17400 -> 17 KB
+A7-21 1240000 -> 1.2 MB
+A7-21 3450000000 -> 3.45 GB
+	 Executed 1 test, with 0 failures (0 unexpected)

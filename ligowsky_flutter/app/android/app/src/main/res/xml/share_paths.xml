@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the share sheet's FileProvider may hand to another app (phase A6): the files the app has just made for
+     sharing (cache/share: scorecard PNG and PDF, CSV, backup, report PDFs) and the round audio the timer saved
+     (the app's own external files folder, gate A4). Nothing else: not the database, not the finals file, not the
+     settings. A receiving app gets read access to the one file that was shared. -->
+<paths>
+    <cache-path name="share" path="share/" />
+    <external-files-path name="recordings" path="." />
+</paths>

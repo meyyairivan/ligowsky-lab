@@ -1,0 +1,89 @@
+# Screenshots that still show the old name (OCR check, 29 Nov 2026)
+
+85 of the 164 evidence screenshots under docs/ and build/trial-screens/. They are records of earlier runs and can only be remade by re-running those gates on the devices.
+
+- build/trial-screens/Mobile App/Dark/01 Sign in (2).png
+- build/trial-screens/Mobile App/Dark/01 Sign in.png
+- build/trial-screens/Mobile App/Dark/02 Forgot password.png
+- build/trial-screens/Mobile App/Dark/03 Create account (2).png
+- build/trial-screens/Mobile App/Dark/03 Create account.png
+- build/trial-screens/Mobile App/Light/01 Sign in (2).png
+- build/trial-screens/Mobile App/Light/01 Sign in.png
+- build/trial-screens/Mobile App/Light/02 Forgot password.png
+- build/trial-screens/Mobile App/Light/03 Create account (2).png
+- build/trial-screens/Mobile App/Light/03 Create account.png
+- docs/android/gates/A0/emulator-screen.png
+- docs/android/gates/A1/gallery-dark-1200.png
+- docs/android/gates/A1/gallery-dark-360-text200.png
+- docs/android/gates/A1/gallery-dark-360.png
+- docs/android/gates/A1/gallery-dark-700.png
+- docs/android/gates/A1/gallery-light-1200.png
+- docs/android/gates/A1/gallery-light-360-text200.png
+- docs/android/gates/A1/gallery-light-360.png
+- docs/android/gates/A1/gallery-light-700.png
+- docs/android/gates/A3/timing-emulator.png
+- docs/android/gates/A5/tablet10-1280x800-home-dark-200.png
+- docs/android/gates/A5/tablet10-1280x800-home-dark.png
+- docs/android/gates/A5/tablet10-1280x800-home-light.png
+- docs/android/gates/A5/tablet10-1280x800-record-dark-200.png
+- docs/android/gates/A5/tablet10-1280x800-record-dark.png
+- docs/android/gates/A5/tablet10-1280x800-record-light.png
+- docs/android/gates/A5/tablet10-1280x800-timer-light.png
+- docs/android/gates/A5/tablet8-962x601-home-dark.png
+- docs/android/gates/A5/tablet8-962x601-home-light.png
+- docs/android/gates/A5/tablet8-962x601-record-dark-200.png
+- docs/android/gates/A5/tablet8-962x601-record-dark.png
+- docs/android/gates/A5/tablet8-962x601-record-light.png
+- docs/android/gates/A5/tablet8-962x601-timer-light-200.png
+- docs/android/gates/A5/tablet8-962x601-timer-light.png
+- docs/android/gates/A6/phone-360-light-round-page-scorecard.png
+- docs/android/gates/A6/phone-360-light-round-page.png
+- docs/android/gates/A6/tablet-1100-dark-200-analysis.png
+- docs/android/gates/A6/tablet-1100-dark-200-finals.png
+- docs/android/gates/A6/tablet-1100-dark-200-rounds.png
+- docs/android/gates/A6/tablet-1100-dark-200-schemes.png
+- docs/android/gates/A6/tablet-1100-light-analysis.png
+- docs/android/gates/A6/tablet-1100-light-finals.png
+- docs/android/gates/A6/tablet-1100-light-rounds.png
+- docs/android/gates/A6/tablet-1100-light-schemes.png
+- docs/android/gates/A6/tablet-600-light-analysis.png
+- docs/android/gates/A6/tablet-600-light-finals.png
+- docs/android/gates/A6/tablet-600-light-rounds.png
+- docs/android/gates/A6/tablet-600-light-schemes.png
+- docs/android/gates/A7/screens/release-01-sign-in.png
+- docs/android/gates/A7/screens/release-02-create-account.png
+- docs/android/gates/A7/screens/release-05-location-asked-at-first-weather.png
+- docs/android/gates/A7/screens/release-07-notifications-asked-at-first-target.png
+- docs/android/gates/A7/screens/release-08-settings-account.png
+- docs/android/gates/A7/screens/release-10-settings-data-about.png
+- docs/android/gates/A7/screens/release-11-diagnostics-share-sheet.png
+- docs/android/gates/A7/screens/release-15-after-delete-sign-in-refused.png
+- docs/android/gates/A7/screens/release-phone-dark-200-top.png
+- docs/android/gates/A7/screens/release-phone-dark-top.png
+- docs/android/gates/A7/screens/release-phone-light-200-top.png
+- docs/android/gates/A7/screens/release-phone-light-top.png
+- docs/android/gates/A7/screens/release-tablet10-1650x1200-dark-mid.png
+- docs/android/gates/A7/screens/release-tablet10-1650x1200-dark-top.png
+- docs/android/gates/A7/screens/release-tablet10-1650x1200-light-mid.png
+- docs/android/gates/A7/screens/release-tablet10-1650x1200-light-top.png
+- docs/android/gates/A7/screens/release-tablet8-800x1280-dark-mid.png
+- docs/android/gates/A7/screens/release-tablet8-800x1280-dark-top.png
+- docs/android/gates/A7/screens/release-tablet8-800x1280-light-mid.png
+- docs/android/gates/A7/screens/release-tablet8-800x1280-light-top.png
+- docs/android/gates/A8/screens/emu-01-app-drawer-light.png
+- docs/android/gates/A8/screens/emu-02-app-drawer-dark.png
+- docs/android/gates/A8/screens/emu-03-release-launch.png
+- docs/android/gates/P1/p1-erase-dialog.png
+- docs/android/gates/P1/p1-erase.png
+- docs/android/gates/P2/p2-back-on-settings.png
+- docs/android/gates/P2/p2-settings-about.png
+- docs/mac-sessions/2026-11-02/after-design-dark-AX3.png
+- docs/mac-sessions/2026-11-02/design-dark-AX3.png
+- docs/mac-sessions/2026-11-02/design-dark.png
+- docs/mac-sessions/2026-11-02/design-light-AX3.png
+- docs/mac-sessions/2026-11-02/design-light.png
+- docs/mac-sessions/2026-11-16/after-ipad-light-record.png
+- docs/mac-sessions/2026-11-16/preview-AX3-after.png
+- docs/mac-sessions/2026-11-16/preview-AX3-before.png
+- docs/mac-sessions/2026-11-16/preview-dark.png
+- docs/mac-sessions/2026-11-16/preview-light.png

@@ -1,0 +1,38 @@
+# Profile APK built 27 Nov 2026 with billing 9.1.0: flutter build apk --profile
+# 2ac1dfe583a0adcddd72939b4dffdccc56515723368248436e1b5ec13a8fbd79  app-profile.apk  96198112 bytes (the build installed on the emulator; rebuilt after the demo build, same sources)
+
+## aapt2 dump permissions
+package: com.yugan.ligowsky
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.USE_BIOMETRIC'
+uses-permission: name='com.android.vending.BILLING'
+permission: com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+
+## components (aapt2 dump xmltree AndroidManifest.xml)
+com.yugan.ligowsky.MainActivity
+androidx.core.content.FileProvider
+com.yugan.ligowsky.trap_platform.ReminderReceiver
+com.android.billingclient.api.ProxyBillingActivity
+com.android.billingclient.api.ProxyBillingActivityV2
+com.google.android.gms.common.api.GoogleApiActivity
+androidx.startup.InitializationProvider
+androidx.profileinstaller.ProfileInstallReceiver
+com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+
+## queries
+      E: queries (line=23)
+          E: intent (line=24)
+              E: action (line=25)
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.android.vending.billing.InAppBillingService.BIND" (Raw: "com.android.vending.billing.InAppBillingService.BIND")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND" (Raw: "com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.google.android.play.billingclient.version" (Raw: "com.google.android.play.billingclient.version")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.android.billingclient.api.ProxyBillingActivity" (Raw: "com.android.billingclient.api.ProxyBillingActivity")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.android.billingclient.api.ProxyBillingActivityV2" (Raw: "com.android.billingclient.api.ProxyBillingActivityV2")
+A: http://schemas.android.com/apk/res/android:permission(0x01010006)="android.permission.BIND_JOB_SERVICE" (Raw: "android.permission.BIND_JOB_SERVICE")

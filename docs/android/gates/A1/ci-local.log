@@ -1,0 +1,135 @@
+
+==== flutter --version (pinned to 3.50.0 by pubspec.yaml)
+Flutter 3.50.0 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision ab2912035e (10 days ago) • 2026-11-09 08:50:21 -0800
+Engine • hash bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a (revision 371f77202a) (10 days ago) • 2026-11-09 15:57:36.000Z
+Tools • Dart 3.14.0 • DevTools 2.61.0
+
+==== flutter pub get --enforce-lockfile
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+==== dart format --set-exit-if-changed
+Formatted 26 files (0 changed) in 0.23 seconds.
+
+==== dart analyze --fatal-infos
+Analyzing app, packages, tool, test...
+No issues found!
+
+==== flutter analyze (whole workspace)
+Analyzing ligowsky_flutter...                                   
+No issues found! (ran in 1.6s)
+
+==== hard-coded colours, fonts and sizes outside trap_design
+check_hardcoded: 9 files in 7 folders, no hard-coded colours, fonts or sizes
+
+==== flutter test: workspace tools
+00:00 +0: loading C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/test/check_hardcoded_test.dart
+00:00 +0: hard-coded colours are found
+00:00 +1: hard-coded fonts are found
+00:00 +2: hard-coded sizes are found
+00:00 +3: tokens, zero, infinity and factors of a token pass
+00:00 +4: comments and strings are not code
+00:00 +5: findings carry file, line, kind and the code
+00:00 +6: the workspace is clean: app/lib and every package except trap_design
+00:00 +7: the script exits 1 on a folder with a hard-coded value, 0 on a clean one
+00:01 +8: All tests passed!
+
+==== flutter test: app
+00:00 +0: loading C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/app/test/gallery_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: dark 360 dp: phone, one column, no overflow
+00:00 +1: dark 700 dp: tabletSmall, one column, no overflow
+00:00 +2: dark 1200 dp: tabletLarge, master and detail, no overflow
+00:00 +3: dark 360 dp at 200 % text: no overflow
+00:00 +4: light 360 dp: phone, one column, no overflow
+00:01 +5: light 700 dp: tabletSmall, one column, no overflow
+00:01 +6: light 1200 dp: tabletLarge, master and detail, no overflow
+00:01 +7: light 360 dp at 200 % text: no overflow
+00:01 +8: 1200 dp at 200 % text: no overflow in the split
+00:01 +9: every component of the design system is on the gallery
+00:01 +10: phone: the bottom nav selects, More opens its menu, buttons count taps
+00:01 +11: (tearDownAll)
+00:01 +11: All tests passed!
+
+==== flutter test: packages/trap_audio (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_core (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_data (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_design
+00:00 +0: loading C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart
+00:00 +0: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: width classes: phone under 600, small tablet 600 to 1099, large tablet from 1100
+00:00 +1: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: layout values per class
+00:00 +2: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: AdaptiveSplit needs a phone-width master column
+00:00 +3: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: phone shows the master alone
+00:00 +4: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: (setUpAll)
+00:00 +5: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: (setUpAll)
+00:00 +5: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +6: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +7: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +7: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: light: every text token is at least 4.5:1 on its backgrounds
+light: 34 pairs, lowest 4.53:1 (onDestructive on destructive)
+00:00 +8: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +8: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: dark: every text token is at least 4.5:1 on its backgrounds
+dark: 34 pairs, lowest 4.83:1 (onDestructive on destructive)
+00:00 +9: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +9: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: the table is written to build/contrast-table.md, with the two number colours measured
+light: targetNumber on paper 2.95:1 (display colour, not asserted)
+light: stationNumber on paper 3.49:1 (display colour, not asserted)
+light: targetNumber on surface 2.65:1 (display colour, not asserted)
+light: stationNumber on surface 3.14:1 (display colour, not asserted)
+dark: targetNumber on paper 11.04:1 (display colour, not asserted)
+dark: stationNumber on paper 9.58:1 (display colour, not asserted)
+dark: targetNumber on surface 12.58:1 (display colour, not asserted)
+dark: stationNumber on surface 10.92:1 (display colour, not asserted)
+00:00 +10: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +11: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +12: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +13: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +14: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +14: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/token_test.dart: the table is written to build/token-table.md
+tokens 111, same value 111, different 0
+00:00 +15: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +16: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme without the extension BW.of follows the theme brightness
+00:00 +17: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme lerp ends at the two palettes
+00:00 +18: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme shadows double the Swift radius for Flutter and tint it
+00:00 +19: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme weights above 600 fall back to SemiBold, below 500 to Regular
+00:00 +20: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons every button has a 48 dp tap target; the drawn sizes are the tokens
+00:00 +21: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons tap, Enter and Space call onPressed; a disabled button does nothing
+00:00 +22: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons semantics: a button with its label, enabled or not
+00:00 +23: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons pressed: shrinks to 0.98, fades to 0.9
+00:00 +24: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons pressed: no shrink under reduced motion, fades to 0.9
+00:00 +25: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: text scale at 200 % buttons, chips, tiles, fields and the table lay out without overflow
+00:00 +26: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: text scale fixed text ignores the text scale
+00:00 +27: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label title on the centre line with the control on the right edge while both fit
+00:00 +28: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label left-aligned when asked
+00:00 +29: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label the control drops below the title when they do not fit
+00:00 +30: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label it is a header for screen readers
+00:00 +31: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav tapping an item selects it; the selected one is marked for screen readers
+00:00 +32: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav More opens a menu; the slot takes the open item's title
+00:01 +33: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav every slot is at least 48 dp; labels stop growing at 130 % text
+00:01 +34: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: ink panel and table the panel is black with white text in both themes
+00:01 +35: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: ink panel and table rows are zebra; fixed-width columns keep their width
+00:01 +36: C:/Users/admin/AppData/Local/Temp/claude/c32be9941027cb42/d939e80d-8334-4838-83aa-ecb3540b2b11/scratchpad/clean/ligowsky_flutter/packages/trap_design/test/components_test.dart: (tearDownAll)
+00:01 +36: All tests passed!
+
+==== flutter test: packages/trap_platform (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_reports (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_weather (empty until its phase, no tests yet)
+
+==== flutter build apk --debug
+Running Gradle task 'assembleDebug'...                             16.7s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+-rw-r--r-- 1 admin 197121 158503478 Nov 20 07:27 app/build/app/outputs/flutter-apk/app-debug.apk
+
+==== all steps passed
+exit 0

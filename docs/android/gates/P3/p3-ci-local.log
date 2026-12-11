@@ -1,0 +1,1257 @@
+
+==== flutter --version (pinned to 3.50.0 by pubspec.yaml)
+Flutter 3.50.0 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision ab2912035e (3 weeks ago) • 2026-11-09 08:50:21 -0800
+Engine • hash bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a (revision 371f77202a) (17 days ago) • 2026-11-09 15:57:36.000Z
+Tools • Dart 3.14.0 • DevTools 2.61.0
+
+==== flutter pub get --enforce-lockfile
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  sqlite3 3.9.1 (3.9.2 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies!
+3 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+==== dart format --set-exit-if-changed
+Formatted 241 files (0 changed) in 0.58 seconds.
+
+==== dart analyze --fatal-infos
+Analyzing app, packages, tool, test...
+No issues found!
+
+==== flutter analyze (whole workspace)
+Analyzing ligowsky_flutter...                                   
+No issues found! (ran in 1.9s)
+
+==== design tokens: spec/tokens.json is valid and the mobile and web token files are up to date with it
+ok tokens_mobile.g.dart
+ok tokens_web.g.dart
+.......................................
+----------------------------------------------------------------------
+Ran 39 tests in 9.643s
+
+OK
+
+==== hard-coded colours, fonts and sizes outside trap_design
+check_hardcoded: 135 files in 9 folders, no hard-coded colours, fonts or sizes
+
+==== concrete store and timer classes outside the files that put the app together
+check_interfaces: 45 files in 1 folders, screens and models name the interfaces only
+
+==== no keystore, key.properties, private key or password-like line in the repository (gate A8 row 8)
+check_secrets: no keystore, key.properties, private key or password-like line in <project>\ligowsky
+
+==== version: app/pubspec.yaml and AppInfo agree (phase A8)
+name=1.0.0 build=1
+
+==== flutter test: workspace tools
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: hard-coded colours are found
+00:00 +1: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: hard-coded fonts are found
+00:00 +2: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: hard-coded sizes are found
+00:00 +3: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: tokens, zero, infinity and factors of a token pass
+00:00 +4: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: comments and strings are not code
+00:00 +5: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: findings carry file, line, kind and the code
+00:00 +6: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +7: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +8: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +9: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +10: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +11: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +12: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +13: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +14: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +15: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +16: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +17: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +18: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +19: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +20: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:01 +21: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:02 +22: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:03 +23: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the script exits 1 on a folder with a hard-coded value, 0 on a clean one
+00:04 +24: All tests passed!
+
+==== flutter test: app
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: (setUpAll)
+00:00 +0: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +1: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +2: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +3: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +4: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +5: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +6: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +7: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +7: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testRegisterThenSignIn
+[auth] account created
+[auth] signed in
+00:00 +8: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +9: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +9: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testCoachRoleIsOnlyRequested
+[auth] account created
+[auth] role details saved
+[auth] role details saved
+00:00 +10: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +10: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testPasswordIsNotStoredInTheClear
+[auth] account created
+00:00 +11: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +11: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testWrongPasswordAndUnknownEmailLookTheSame
+[auth] account created
+[auth] sign-in failed inARow=1
+[auth] sign-in failed
+00:00 +12: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +12: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testLockAfterFiveFailures
+[auth] account created
+[auth] sign-in failed inARow=1
+[auth] sign-in failed inARow=2
+[auth] sign-in failed inARow=3
+[auth] sign-in failed inARow=4
+[auth] sign-in failed inARow=5
+[auth] signed in
+00:00 +13: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +13: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testRemoveAccount
+[auth] account created
+[auth] account removed from this device
+00:00 +14: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +14: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testModelKeepsTheSession
+[auth] account created
+[auth] signed out
+00:00 +15: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +16: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +16: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testProfileOpensFirstAfterSignIn
+[auth] account created
+00:00 +17: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +18: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +18: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testAthleteDetails
+[auth] account created
+[auth] role details saved
+[auth] role details saved
+00:00 +18: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +18: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testAthleteDetails
+[auth] role details saved
+[auth] role details saved
+00:00 +19: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +19: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testLicenseAndWeaponDetails
+[auth] account created
+[auth] role details saved
+[auth] role details saved
+00:00 +20: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +20: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testCoachDetails
+[auth] account created
+[auth] role details saved
+[auth] role details saved
+00:00 +21: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +22: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +22: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: testDeleteAccount
+[auth] account created
+[auth] account removed from this device
+[auth] signed out
+[auth] sign-in failed
+00:00 +23: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +24: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +25: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +25: <project>/ligowsky/ligowsky_flutter/app/test/gate_test.dart: every Swift test of TrapAppTests has a Dart twin of the same name (phases A5, A6, A7)
+RecordFlowTests.swift 9 = record_flow_test.dart 9
+TrapAppTests.swift 4 = trap_app_test.dart 4
+MachineLabelTests.swift 5 = machine_label_test.dart 5
+AuthAndHomeTests.swift (HomeStatsTests) 2 = home_stats_test.dart 2
+AuthAndHomeTests.swift (AuthRulesTests) 20 = auth_test.dart 20
+ReportExportRun.swift 1 = report_export_run_test.dart 1
+Swift tests of TrapAppTests 41, Dart twins 41; none left for a later phase
+00:00 +26: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +27: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +28: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +29: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +30: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +31: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +32: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +33: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +34: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +35: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +36: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +36: <project>/ligowsky/ligowsky_flutter/app/test/gate_test.dart: phase A7 the only host the app connects to is api.open-meteo.com, and only trap_weather holds network code
+A7 network: 169 shipped source files read; network code only in trap_weather; the one host the app connects to is api.open-meteo.com; play.google.com is named once, for the Play Store app (P3)
+00:00 +37: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +38: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +39: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +40: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +41: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +42: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +43: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +44: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +45: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +46: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +47: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +48: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +50: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +51: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +52: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +53: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +54: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +55: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +56: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +57: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +58: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +58: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: PBKDF2-HMAC-SHA256 (the Swift tests carry no vector; these are the published ones) the app hashes with 600,000 rounds, off the UI isolate, in well under the 2 s budget on this PC
+PBKDF2 600,000 rounds in an isolate on this PC: 552 ms (a phone is slower; gate A7 row 2 records the phone)
+00:01 +59: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +59: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: Android behaviour Forgot password asks the owner first; a refusal removes nothing
+[auth] account created
+[auth] account removed from this device
+00:01 +60: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +60: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: Android behaviour a store that cannot be read is a line of text, not a crash
+[auth] account store unreadable error=SecretStoreError
+00:01 +61: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +61: <project>/ligowsky/ligowsky_flutter/app/test/auth_test.dart: Android behaviour the stored record holds a salt and a hash of 32 bytes, never the password
+[auth] account created
+00:01 +62: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +63: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +64: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +65: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +66: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +67: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +67: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+A6 row 1, this PC: first page of 2,000 rounds (60 summaries + count), median of 5: 1.7 ms; fastest 1.3 ms
+00:02 +68: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +69: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +70: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +71: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +72: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +73: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +74: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +75: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +75: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 2: the CSV each fixture round exported through the share button is the fixture CSV, byte for byte
+A6 row 2: 7 fixture rounds exported; each file equals rounds.json[n].csv byte for byte
+00:02 +76: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +77: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +78: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +79: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +80: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +81: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +82: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +83: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +84: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:02 +85: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:02 +86: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:02 +87: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:02 +88: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~1: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~2: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~3: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~4: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~5: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~6: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~7: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~8: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~9: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~10: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~11: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~12: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~13: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~14: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~15: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~16: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~17: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~18: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~19: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~20: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~21: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~22: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~23: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~24: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~25: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~26: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~27: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~28: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~29: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~30: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~31: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~32: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~33: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~34: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~35: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~36: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~37: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~38: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~39: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~40: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~41: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~42: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~43: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~44: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~45: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~46: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~47: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~48: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +88 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +89 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +90 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +91 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +92 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +93 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +94 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +94 ~49: <project>/ligowsky/ligowsky_flutter/app/test/report_export_run_test.dart: testWriteAllAnalysisPDFs
+testWriteAllAnalysisPDFs: 16 PDFs written, pages 14 14 14 14 14 14 5 5 5 5 1 1 1 1 1 1
+00:03 +95 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +96 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +97 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +97 ~49: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: finals a final that cannot be written is said in a line
+[data] final not saved error=FileSystemException
+00:03 +98 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +99 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +100 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +101 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +102 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +103 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +104 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +105 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +106 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +107 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +108 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +109 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +110 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +111 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +112 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +113 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +114 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +115 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +116 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +117 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +118 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +118 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: gate A5 row 6 on this PC: the round is on disk after every entry kill the app at target 13, open it again: the round resumes at target 13 with all entries
+WARNING (drift): It looks like you've created the database class TrapDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new TrapDatabase (package:trap_data/src/schema.dart)
+#4      new TrapDatabase.open (package:trap_data/src/schema.dart:104:7)
+#5      openApp (package:ligowsky/bootstrap.dart:85:56)
+<asynchronous suspension>
+#6      main.launch (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:43:17)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:90:35)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+00:03 +119 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +119 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: gate A5 row 6 on this PC: the round is on disk after every entry kill the app at target 13, open it again: the round resumes at target 13 with all entries
+#10     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:03 +120 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +121 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +122 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +123 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +124 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:03 +125 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: gate A5 row 6 on this PC: the round is on disk after every entry a round that was deleted meanwhile, or a damaged settings file: a fresh round, no crash
+WARNING (drift): It looks like you've created the database class TrapDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new TrapDatabase (package:trap_data/src/schema.dart)
+#4      new TrapDatabase.open (package:trap_data/src/schema.dart:104:7)
+#5      openApp (package:ligowsky/bootstrap.dart:85:56)
+<asynchronous suspension>
+#6      main.launch (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:43:17)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:135:27)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#10     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+WARNING (drift): It looks like you've created the database class TrapDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+[auth] account created
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: gate A5 row 6 on this PC: the round is on disk after every entry a round that was deleted meanwhile, or a damaged settings file: a fresh round, no crash
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new TrapDatabase (package:trap_data/src/schema.dart)
+#4      new TrapDatabase.open (package:trap_data/src/schema.dart:104:7)
+#5      openApp (package:ligowsky/bootstrap.dart:85:56)
+<asynchronous suspension>
+#6      main.launch (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:43:17)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:140:26)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#10     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+[auth] signed out
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: gate A5 row 6 on this PC: the round is on disk after every entry a round that was deleted meanwhile, or a damaged settings file: a fresh round, no crash
+This warning will only appear on debug builds.
+00:04 +126 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account the whole round of sign-in, with nothing but the in-memory store
+[auth] sign-in failed inARow=1
+[auth] signed in
+[auth] account removed from this device
+[auth] signed out
+[auth] sign-in failed
+00:04 +127 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +128 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +128 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: gate A5 row 6 on this PC: the round is on disk after every entry when the store cannot open the app says so and records in memory
+[data] store failed to open error=FileSystemException
+00:04 +129 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +130 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +131 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +131 ~49: <project>/ligowsky/ligowsky_flutter/app/test/store_test.dart: settings and small values changing a setting saves it and reaches the timer; an unchanged setting writes nothing
+WARNING (drift): It looks like you've created the database class TrapDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new TrapDatabase (package:trap_data/src/schema.dart)
+#4      new TrapDatabase.open (package:trap_data/src/schema.dart:104:7)
+#5      openApp (package:ligowsky/bootstrap.dart:85:56)
+<asynchronous suspension>
+#6      main.launch (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:43:17)
+<asynchronous suspension>
+#7      main.<anonymous closure>.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/test/store_test.dart:238:26)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#9      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#10     Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+00:04 +132 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +133 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +134 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+00:04 +135 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields the country with its flag and code, then a number of that country's length
+[auth] account created
+00:04 +136 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list search, the three filters, delete with Undo, and an empty list is a line of text
+00:04 +136 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the kept sign-in screens, behind the test gate: create account, sign out, sign in, delete account Forgot password: the owner check comes first; a refusal is a line
+[auth] account created
+[auth] signed out
+[auth] account removed from this device
+00:04 +137 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list search, the three filters, delete with Undo, and an empty list is a line of text
+00:04 +138 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list search, the three filters, delete with Undo, and an empty list is a line of text
+00:04 +139 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list search, the three filters, delete with Undo, and an empty list is a line of text
+00:04 +140 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:04 +141 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:04 +142 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:04 +143 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +143 ~49: <project>/ligowsky/ligowsky_flutter/app/test/account_fields_test.dart: Create account: the mobile number in two fields a phone with no region of the list starts on India; the number stays optional
+[auth] account created
+00:05 +144 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +145 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +146 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +147 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +148 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +149 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +149 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: a purchase the paywall shows the store's plans and prices, Subscribe unlocks Analysis, the trial is named
+[app] premium changed owned=true pending=false
+00:05 +150 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +151 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +151 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: a purchase it survives a relaunch with the store offline, and a return to the foreground while offline
+[app] premium changed owned=true pending=false
+00:05 +152 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +153 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +154 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +155 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +156 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +157 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +157 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: a purchase cancelled, failed and pending are each a line of text, not a dialog, and none unlocks
+[app] premium changed owned=false pending=true
+[app] premium changed owned=true pending=false
+00:05 +158 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:05 +159 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +160 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +161 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +162 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +163 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +164 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +165 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +165 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: restore and manage Settings → Premium → Restore purchases finds the Google account's subscription
+[app] premium changed owned=true pending=false
+00:06 +166 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +167 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +168 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +168 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: restore and manage restore on the paywall; nothing to restore and no connection are lines of text
+[app] premium changed owned=true pending=false
+00:06 +169 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +170 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +170 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: expiry a subscription that is gone from the store's answer locks Analysis again; the rounds stay
+[app] premium changed owned=true pending=false
+[app] premium changed owned=false pending=false
+00:06 +171 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +171 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: expiry the trial is shown until its last day, then Premium; the unlock is the same
+[app] premium changed owned=true pending=false
+00:06 +172 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:06 +173 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +173 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: gate A7 row 12: every Settings row of SettingsScreen.swift exists and works the kept Profile page, behind the test gate: it saves role and details; make and model become the Gun
+[auth] role details saved
+00:06 +174 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +174 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: gate A7 row 12: every Settings row of SettingsScreen.swift exists and works the support bundle: device, build, audio line, storage; no name, email, round or session id
+[data] round saved id=r0000 session=20260101-0000-MT shooter=mt@example.com
+00:06 +175 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +176 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +177 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +178 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +179 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +179 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: Erase all data keeps the entitlement, and says the subscription is not cancelled
+[app] premium changed owned=true pending=false
+[auth] all accounts removed from this device
+[data] all data erased complete=true
+00:06 +180 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:06 +181 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +181 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: Settings → Erase all data after the question: rounds, finals, round audio, the profile, its photo and the account record go; the app is back on Home as on its first day
+[auth] all accounts removed from this device
+[data] all data erased complete=true
+00:07 +182 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +183 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +183 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: the weather fill (gate A7 rows 4 and 5 on this PC) a failure is a line of text, never a dialog; no connection says so before trying
+[network] weather fill failed error=Could not reach the weather service.
+[network] weather fill failed error=Location is off for this app.
+00:07 +184 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +185 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +186 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +187 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +188 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +189 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +190 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +191 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +191 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: Settings → Erase all data a part that cannot be erased is a line on Settings, not a dialog; the rest still goes
+[auth] account store not removed error=SecretStoreError
+[data] erase failed part=account error=AuthProblem
+[data] all data erased complete=false
+00:07 +192 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +192 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: Settings → Erase all data with nothing stored it ends without a problem
+[auth] all accounts removed from this device
+[data] all data erased complete=true
+00:07 +193 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +194 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +194 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, light, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:07 +195 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +196 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +196 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: Settings → Erase all data every account goes at once, and a store that cannot be read is removed all the same
+[auth] account created
+[auth] all accounts removed from this device
+[auth] all accounts removed from this device
+[auth] account store not removed error=SecretStoreError
+00:07 +197 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +197 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: upgrade from an install with an account the account's name and photo become the profile, once; no round is lost; the record stays until Erase all data
+[auth] account created
+[auth] account kept as the profile
+[auth] all accounts removed from this device
+[data] all data erased complete=true
+00:07 +198 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +198 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: upgrade from an install with an account it opens on Home, with the name and no sign-in
+[auth] account created
+[auth] account kept as the profile
+00:07 +199 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +199 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p1_test.dart: upgrade from an install with an account an account record that cannot be read now: Home all the same, and the next launch tries again
+[auth] account created
+[auth] account store unreadable error=SecretStoreError
+[auth] account kept as the profile
+00:07 +200 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +201 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +202 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +203 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +203 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, light, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:07 +204 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +205 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +206 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +207 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +208 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +208 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, light, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:07 +209 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +209 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, light, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:07 +210 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +211 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +211 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, dark, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +212 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +212 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p2_test.dart: Erase all data does not bring the page back: the kept version is not data
+[auth] all accounts removed from this device
+[data] all data erased complete=true
+00:08 +213 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +213 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p2_test.dart: Erase all data on a fresh install too
+[auth] all accounts removed from this device
+[data] all data erased complete=true
+00:08 +214 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +214 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, dark, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +215 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +216 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +216 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, dark, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +217 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +218 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +218 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 360 x 800, dark, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +219 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +220 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +221 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +221 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, light, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +222 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +222 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, light, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +223 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +223 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, light, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +224 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +225 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:08 +225 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, light, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:08 +226 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +226 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, dark, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +227 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +228 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +228 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, dark, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +229 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +230 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +230 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, dark, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +231 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +231 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone 320 x 568, dark, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +232 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +232 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, light, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +233 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +234 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +234 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, light, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +235 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +235 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, light, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +236 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +237 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:09 +237 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, light, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:09 +238 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +238 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, dark, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +239 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +240 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +241 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +241 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, dark, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +242 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +242 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, dark, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +243 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +243 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % phone landscape 800 x 360, dark, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +244 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +245 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +245 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, light, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +246 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +247 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +247 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, light, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +248 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +248 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, light, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +249 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:10 +250 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, dark, text 200 %
+00:10 +251 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 600 x 960, dark, 200 %: no overflow, labels, targets
+00:10 +252 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, light, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +253 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:10 +253 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, dark, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:10 +254 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +254 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, dark, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +255 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +256 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +256 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, dark, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +257 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +257 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 600 x 960, dark, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +258 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +259 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +259 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, light, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +260 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +260 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, light, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +261 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +262 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +262 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, light, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +263 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +264 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +264 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, light, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +265 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +266 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +266 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, dark, 100 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +267 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +267 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, dark, 100 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +268 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +268 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, dark, 200 %: the paywall, free then subscribed
+[app] premium changed owned=true pending=false
+00:11 +269 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:11 +270 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +270 ~49: <project>/ligowsky/ligowsky_flutter/app/test/p3_test.dart: layout: the paywall and the Premium card, phone and tablet, light and dark, 100 and 200 % tablet 1100 x 800, dark, 200 %: the Premium card in Settings, free then subscribed
+[app] premium changed owned=true pending=false
+00:12 +271 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +272 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +273 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +274 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +275 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +276 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +277 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +278 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:12 +279 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:13 +280 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:13 +281 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:13 +282 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:14 +283 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:14 +284 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:15 +285 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card (in Settings since phase A7): backup, CSV of everything, import with its result as a line
+00:15 +286 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:15 +287 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:15 +288 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:15 +289 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:15 +289 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen analysis.json set 3, "other scheme only"
+A6 row 5 finding: set 3 trap 12: the screen shows 0.768 s, the page 0.769 s (fixture avg 0.7685000000000001)
+00:15 +290 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 8: every screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:15 +291 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:16 +292 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:16 +293 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:16 +294 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:17 +295 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:17 +296 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:17 +297 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:18 +298 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:18 +299 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:18 +300 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:18 +301 ~49: <project>/ligowsky/ligowsky_flutter/app/test/screens_test.dart: gate A5 row 9, as far as a test can go: what a screen reader is given every control on Record and Timer has a label, and the labels say what the control is
+00:18 +302 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:18 +303 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:18 +304 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:19 +305 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:19 +306 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:19 +307 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:21 +308 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 7: the schemes all 10 schemes × 15 machines show the fixture values
+A6 row 7: 150 machines (10 schemes × 15) compared with schemes.json on the Schemes screen
+00:21 +309 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 8: a final through the buttons Type → Finals, range data, 30 targets with every stage, Gold, share, and it is in Rounds
+00:24 +310 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 8: a final through the buttons eliminated at a stage: the place, and the rest of the strip dimmed
+00:24 +311 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:24 +312 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 200 %
+00:25 +313 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, light, text 100 %
+00:25 +314 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, light, text 200 %
+00:26 +315 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, dark, text 100 %
+00:26 +316 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, dark, text 200 %
+00:26 +317 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, light, text 100 %
+00:27 +318 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, light, text 200 %
+00:27 +319 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, dark, text 100 %
+00:27 +320 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, dark, text 200 %
+00:28 +321 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, light, text 100 %
+00:28 +322 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, light, text 200 %
+00:28 +323 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, dark, text 100 %
+00:29 +324 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, dark, text 200 %
+00:29 +325 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 100 %
+00:29 +326 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:30 +327 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, dark, text 100 %
+00:30 +328 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, dark, text 200 %
+00:30 +329 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, light, text 100 %
+00:31 +330 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, light, text 200 %
+00:31 +331 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text every control of the new screens is at least 48 dp high and wide, and has a label on its own node
+00:31 +332 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text Reduce Motion: the new screens draw and answer with animations off
+00:31 +333 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: the Timer offers the round audio it saved, and shares that file
+00:31 +334 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: a backup written by this app names its format and version
+00:31 +335 ~49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: (tearDownAll)
+00:31 +335 ~49: All tests passed!
+
+==== flutter test: packages/trap_audio (gate A4 rows 1 and 2 are OPEN: no fixture in Tools/detector-fixtures, its test and the runner are left out)
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testAutoIsTheDefaultWithASixDbMargin
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testAutoWaitsForThreeTimedTargets
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testAutoUsesTheMedianOfTheLastTenInTargetOrder
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testFixedOffAndBeep
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testResolvedSettingsCarryTheGateToTheDetector
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/call_gate_test.dart: CallGateTests testOldSavedSettingsLoad
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testPrintTimesForAndroidComparison
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testSyntheticCallAndShotsAreTimed
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/gate_test.dart: every Swift test of ShotTimerTests has a Dart twin of the same name
+CallGateTests.swift 6 = call_gate_test.dart 6
+DetectorRegressionTests.swift 6 = detector_regression_test.dart 6
+ShotTimerTests.swift 6 = shot_timer_test.dart 6
+Swift tests 18, Dart twins 18
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testSyntheticCallAndShotsAreTimed
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_regression_test.dart: DetectorRegressionTests testSyntheticCallAndShotsAreTimed
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector synthetic times land within 7 ms of where the signal was built
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector buffer size does not change the times (sample-counted)
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector buffer size does not change the times (sample-counted)
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/session_test.dart: start and stop start asks for the microphone, sets the audio up once, and reports
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +38: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +39: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +40: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +41: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/detector_test.dart: detector two channels with the transmitter on the second: the live channel is followed, and tapped
+00:00 +42: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +43: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +44: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +45: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +46: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +47: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +48: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +49: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +50: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +51: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +52: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +53: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +54: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +55: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +56: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +57: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +58: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +59: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +60: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +61: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +62: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +63: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +64: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +65: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:00 +66: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +67: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +68: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +69: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +70: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +71: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +72: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +73: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:01 +74: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: the live path gives the times of the file path, measured in the timing isolate
+00:02 +75: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: a 500 ms stall of the UI isolate changes no time
+00:03 +76: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: settings applied before the start reach the detector in the isolate
+00:05 +77: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: round audio is the channel the detector hears, sample for sample
+00:05 +78: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: beep start: the beep is asked for 1.5 to 3.5 s after arming, from the timing isolate
+00:09 +79: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: disarm cancels a beep that has not sounded
+00:12 +80: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: a dead input stops the buffer count, which is what the watchdog reads
+00:14 +81: <project>/ligowsky/ligowsky_flutter/packages/trap_audio/test/isolate_test.dart: a source that cannot start is a CaptureFailure
+00:14 +82: All tests passed!
+
+==== flutter test --coverage: packages/trap_core
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testResultsDirectionStationAndBlocks
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testResultsDirectionStationAndBlocks
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testResultsDirectionStationAndBlocks
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakDistanceMatchesWebApp
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakDistanceMatchesWebApp
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakDistanceMatchesWebApp
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakPerTargetAndCSVMatchWebApp
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakPerTargetAndCSVMatchWebApp
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakPerTargetAndCSVMatchWebApp
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStagesEliminationAndUndo
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: copies and equality small value types compare by value
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: copies and equality small value types compare by value
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testAnalysisMatchesWebApp
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testAnalysisMatchesWebApp
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testAnalysisMatchesWebApp
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: errors every RoundSessionError has a message
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: validation edges more issues and more repairs
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testEliminatedEarlyAndSeveralFinals
+00:00 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges what is not JSON is refused, not written
+00:00 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges keys are sorted, and the pretty form reads back the same
+00:00 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges nulls and wrong types in a document
+00:00 +38: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges dates and ids
+00:00 +39: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves next, previous and select wrap and reopen
+00:00 +40: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves the session works on its own copy of the round
+00:00 +41: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves skip, re-time and timing outside the round
+00:00 +42: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves NO TARGET on a complete round reopens it, and undo completes it again
+00:00 +43: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves undo of the entry that completed the round reopens it
+00:00 +44: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: break distance edges settings as JSON, with the keys Swift writes
+00:00 +45: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: break distance edges what cannot be computed is null
+00:00 +46: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: exports and reports a NO TARGET press alone makes a CSV row; an empty target does not
+00:00 +47: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: every Swift test of TrapCoreTests has a Dart twin of the same name
+00:00 +48: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: every Swift test of TrapCoreTests has a Dart twin of the same name
+00:00 +49: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: every Swift test of TrapCoreTests has a Dart twin of the same name
+AnalysisReportTests.swift 7 = analysis_report_test.dart 7
+DocumentAndExportTests.swift 8 = document_and_export_test.dart 8
+FinalsRoundTests.swift 7 = finals_round_test.dart 7
+ResultTimingTests.swift 5 = result_timing_test.dart 5
+RoundSessionTests.swift 6 = round_session_test.dart 6
+SchemeAndRuleTests.swift 3 = scheme_and_rule_test.dart 3
+TrapAnalysisTests.swift 3 = trap_analysis_test.dart 3
+ValidationAndPerformanceTests.swift 9 = validation_and_performance_test.dart 9
+Swift tests 48, Dart twins 48
+00:00 +50: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: exports and reports conditions appear when the rounds carry them; a full round fills the overview
+00:00 +51: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: trap_core imports nothing but dart:core, dart:convert, dart:math and dart:typed_data
+19 files in lib; libraries imported: dart:convert, dart:math, dart:typed_data
+00:00 +52: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: trap_core imports nothing but dart:core, dart:convert, dart:math and dart:typed_data
+00:00 +53: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: finals edges positions, copies and the steps that are ignored
+00:00 +54: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: finals edges analysis of no final, and a final still running
+00:00 +55: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testAveragesPerResult
+00:00 +56: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testAcrossRoundsAndInAnalysisReport
+00:00 +57: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testNoTimesGivesNil
+00:00 +58: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testSecondShotAfterAHitIsKeptApart
+00:00 +59: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: AfterHitAnalyticsTests testAnalysisReportLeavesAfterHitShotsOut
+00:00 +60: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testStartGuardsSetup
+00:00 +61: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testEntryAdvancesAndCompletes
+00:00 +62: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testStationQuotaGuard
+00:00 +63: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testNoTargetAndUndo
+00:00 +64: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testUndoStackIsBounded
+00:00 +65: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testInitFromExistingRound
+00:00 +66: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/scheme_and_rule_test.dart: SchemeAndRuleTests testSchemesMatchWebApp
+00:00 +67: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/scheme_and_rule_test.dart: SchemeAndRuleTests testRoundRulesMatchWebApp
+00:00 +68: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/scheme_and_rule_test.dart: SchemeAndRuleTests testStationOrder
+00:00 +69: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +70: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +71: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +72: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +73: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +74: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +75: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testDisplayError
+00:00 +76: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testSolve3AndHelpers
+00:00 +77: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testAnalysisOfAThousandRoundsIsFast
+00:00 +78: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testAnalysisOfAThousandRoundsIsFast
+analysis of 1000 rounds: 17.6 ms average of 10 runs
+00:01 +79: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testCSVOfAThousandRoundsIsFast
+CSV of 1000 rounds: 73.2 ms average of 10 runs
+00:01 +80: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testDocumentRoundTripIsFast
+document round trip of 200 rounds: 10.5 ms average of 10 runs
+00:02 +81: All tests passed!
+
+==== line coverage of packages/trap_core (minimum 90 %)
+100.0 %    93 / 93    lib/src/analysis.dart
+100.0 %   200 / 200   lib/src/analysis_report.dart
+100.0 %   105 / 105   lib/src/break_distance.dart
+100.0 %    26 / 26    lib/src/csv_export.dart
+100.0 %     9 / 9     lib/src/direction.dart
+100.0 %    17 / 17    lib/src/errors.dart
+100.0 %    65 / 65    lib/src/finals_analysis.dart
+ 99.4 %   170 / 171   lib/src/finals_round.dart
+100.0 %    46 / 46    lib/src/result_timing.dart
+100.0 %    98 / 98    lib/src/round.dart
+100.0 %   122 / 122   lib/src/round_document.dart
+100.0 %   106 / 106   lib/src/round_rules.dart
+100.0 %   167 / 167   lib/src/round_session.dart
+100.0 %    34 / 34    lib/src/schemes.dart
+100.0 %    42 / 42    lib/src/session_id.dart
+100.0 %    81 / 81    lib/src/shared.dart
+100.0 %   238 / 238   lib/src/trap_analysis.dart
+100.0 %   102 / 102   lib/src/validation.dart
+ 99.9 %  1721 / 1722  total
+
+==== flutter test: packages/trap_data (gate A3 row 3 is OPEN: no Swift backup in Tools/backup-fixtures, its test is left out)
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/backup_format_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/backup_format_test.dart: BackupFormatTests testBackupWithAnOlderFormatNameStillRestores
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/backup_format_test.dart: BackupFormatTests testNewBackupsUseTheLigowskyFormat
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/gate_test.dart: every Swift test of TrapDataTests has a Dart twin of the same name
+BackupFormatTests.swift 2 = backup_format_test.dart 2
+TrapDataTests.swift 7 = trap_data_test.dart 7
+Swift tests 9, Dart twins 9
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/gate_test.dart: the twins run against the in-memory and the drift repository
+5 twins run once for each of: in memory, drift
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 2: saveMany with one bad round in 50 writes nothing in memory
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 2: saveMany with one bad round in 50 writes nothing drift
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 2: saveMany with one bad round in 50 writes nothing drift, in a file on a background isolate (as the app opens it)
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: schema version 1 is exactly this (changing it needs a new step, not an edit)
+SQLite 3.54.1
+v1: 11 columns, 5 indexes; user_version 1
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 2: saveMany with one bad round in 50 writes nothing drift, in a file on a background isolate (as the app opens it)
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 2: saveMany with one bad round in 50 writes nothing drift, in a file on a background isolate (as the app opens it)
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: migration from v1 to a dummy v2: the rounds are kept, the new column and index are there
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: migration from v1 to a dummy v2: the rounds are kept, the new column and index are there
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: migration from v1 to a dummy v2: the rounds are kept, the new column and index are there
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 4: a backup made by Dart passes the rules of the Swift importer every round passes the ported validator untouched, and comes back equal
+49 rounds read back equal; 1 of the 7 golden rounds carry issues by design
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: migration from v1 to a dummy v2: the rounds are kept, the new column and index are there
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: migration from v1 to a dummy v2: the rounds are kept, the new column and index are there
+v1 → v2: 40 rounds kept; columns 11 → 12; user_version 1 → 2
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/migration_test.dart: migration from v1 to a dummy v2: the rounds are kept, the new column and index are there
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files every file is read or refused with a BackupError, never anything else
+30 hostile files: 3 refused as not a backup, 27 read, 19 rounds found in them
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:01 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+00:01 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in a database file: first page < 50 ms, search < 100 ms
+A3 timing, drift file, windows (this PC), not a phone: 2000 rounds written in 635.6 ms (one saveMany)
+A3 timing, drift file, windows (this PC), not a phone: first page of 50 summaries: first fetch 8.1 ms, slowest of the next 20 0.6 ms (budget < 50.0 ms)
+A3 timing, drift file, windows (this PC), not a phone: search "al ain", first page: slowest of 20 3.5 ms; count of all 400 found: 9.8 ms (budget < 100.0 ms)
+A3 timing, drift file, windows (this PC), not a phone: inside the budgets
+A3 timing: database file 4.2 MB for 2000 rounds
+00:01 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files oversized, not UTF-8, UTF-16, with a byte order mark, missing
+00:01 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/timing_test.dart: 2,000 rounds in memory (tests and previews): the same questions
+A3 timing, in memory, windows (this PC), not a phone: 2000 rounds written in 52.4 ms (one saveMany)
+A3 timing, in memory, windows (this PC), not a phone: first page of 50 summaries: first fetch 4.3 ms, slowest of the next 20 1.2 ms (budget < 50.0 ms)
+A3 timing, in memory, windows (this PC), not a phone: search "al ain", first page: slowest of 20 0.9 ms; count of all 400 found: 1.9 ms (budget < 100.0 ms)
+A3 timing, in memory, windows (this PC), not a phone: inside the budgets
+00:01 +38: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files oversized, not UTF-8, UTF-16, with a byte order mark, missing
+00:01 +39: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files every readable file imports into in memory: sanitised, reported, one transaction
+in memory: 17 hostile rounds imported, 2 reports of values to check
+00:02 +40: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files every readable file imports into drift: sanitised, reported, one transaction
+drift: 17 hostile rounds imported, 2 reports of values to check
+00:02 +41: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files search text is a value, never SQL or a pattern (in memory)
+00:02 +42: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: gate A3 row 6: malformed, oversized and hostile files search text is a value, never SQL or a pattern (drift)
+00:02 +43: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike the same summaries, counts and rounds for 300 rounds, 16 filters and 8 pagings of each
+128 pages compared: 16 filters, 8 pagings of each; all equal
+00:02 +44: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike rounds created in the same millisecond keep one order (in memory)
+00:02 +45: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike a fetched round is a copy: changing it does not change the library (in memory)
+00:02 +46: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike save refuses a round that is not valid JSON and keeps the old one (in memory)
+00:02 +47: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike makeRound numbers a second round of the same minute (in memory)
+00:02 +48: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike replaceExisting replaces, skipExisting keeps (in memory)
+00:02 +49: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike rounds created in the same millisecond keep one order (drift)
+00:02 +50: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike a fetched round is a copy: changing it does not change the library (drift)
+00:02 +51: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike save refuses a round that is not valid JSON and keeps the old one (drift)
+00:02 +52: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike makeRound numbers a second round of the same minute (drift)
+00:02 +53: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: both repositories answer alike replaceExisting replaces, skipExisting keeps (drift)
+00:02 +54: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: what the database keeps the columns are the document: ids, createdAt and updatedAt as the document has them
+00:02 +55: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: what the database keeps a row whose document is not JSON is left out of fetchAll, as in Swift
+00:02 +56: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: what the database keeps the file is LIGOWSKY.sqlite in the folder it is given, and holds the rounds after a restart
+00:02 +57: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: finals stores in memory
+00:02 +58: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: finals stores file: the same contract, one finals.json, no swap file left
+00:02 +59: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: finals stores file: an unreadable finals.json is an error the shooter can read, not a crash
+00:02 +60: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: finals stores a final that is not valid JSON is refused and the file keeps the old finals
+00:02 +61: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: the backup file name
+00:02 +62: <project>/ligowsky/ligowsky_flutter/packages/trap_data/test/dart_only_test.dart: the title of a summary is the title of its round without the start time
+00:02 +63: All tests passed!
+
+==== flutter test: packages/trap_design
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: width classes: phone under 600, small tablet 600 to 1099, large tablet from 1100
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: layout values per class
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: AdaptiveSplit needs a phone-width master column
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: phone shows the master alone
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: light: every text token is at least 4.5:1 on its backgrounds
+light: 36 pairs, lowest 4.53:1 (onDestructive on destructive)
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: dark: every text token is at least 4.5:1 on its backgrounds
+dark: 36 pairs, lowest 4.83:1 (onDestructive on destructive)
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: the table is written to build/contrast-table.md
+light: targetNumber on surface 4.18:1 (not used there, not asserted)
+light: stationNumber on surface 4.57:1 (not used there, not asserted)
+dark: targetNumber on surface 12.58:1 (not used there, not asserted)
+dark: stationNumber on surface 10.92:1 (not used there, not asserted)
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/token_test.dart: the table is written to build/token-table.md
+tokens 111, same value 111, different 0
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme without the extension BW.of follows the theme brightness
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme lerp ends at the two palettes
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme shadows double the Swift radius for Flutter and tint it
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme weights above 600 fall back to SemiBold, below 500 to Regular
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons every button has a 48 dp tap target; the drawn sizes are the tokens
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons tap, Enter and Space call onPressed; a disabled button does nothing
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons semantics: a button with its label, enabled or not
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons pressed: shrinks to 0.98, fades to 0.9
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons pressed: no shrink under reduced motion, fades to 0.9
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: text scale at 200 % buttons, chips, tiles, fields and the table lay out without overflow
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: text scale fixed text ignores the text scale
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label title on the centre line with the control on the right edge while both fit
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label left-aligned when asked
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label the control drops below the title when they do not fit
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label it is a header for screen readers
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav tapping an item selects it; the selected one is marked for screen readers
+00:00 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav More opens a menu; the slot takes the open item's title
+00:00 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav every slot is at least 48 dp; labels stop growing at 130 % text
+00:01 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: ink panel and table the panel is black with white text in both themes
+00:01 +38: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: ink panel and table rows are zebra; fixed-width columns keep their width
+00:01 +39: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: (tearDownAll)
+00:01 +39: All tests passed!
+
+==== flutter test: packages/trap_io
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_io/test/web_stand_in_test.dart
+00:00 +0: zlib (web) decodes a known zlib stream
+00:00 +1: zlib (web) inflates what dart:io deflates: text, repeats, random bytes, empty
+00:00 +2: zlib (web) its own stored output is read back by dart:io
+00:00 +3: zlib (web) refuses a stream that is not zlib
+00:00 +4: in-memory files and folders a file is written, read back, sized and deleted
+00:00 +5: in-memory files and folders writing creates the folder; list finds direct entries; recursive finds all
+00:00 +6: in-memory files and folders rename moves a file and removes the old name
+00:00 +7: in-memory files and folders delete of a folder needs recursive when it is not empty
+00:00 +8: in-memory files and folders paths: parent, Windows separators are read as slashes
+00:00 +9: in-memory files and folders the platform is the web and has no separator surprises
+00:00 +10: in-memory files and folders no network: an HTTP request fails the way an offline phone does
+00:00 +11: in-memory files and folders Isolate.run runs the work and returns its result
+00:00 +12: All tests passed!
+
+==== flutter test: packages/trap_platform
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: every Swift test of TrapPlatformTests has a Dart twin of the same name
+TrapPlatformTests.swift 5 = trap_platform_test.dart 5: testCodableDefaults, testLifecycleOrder, testNotificationBody, testPowerAdvice, testRecordingsStoreAndReport
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: every Swift source file of TrapPlatform has its Dart file
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: nothing from pub.dev, no network code, no library in the Android build
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: the Android side declares exactly the agreed permissions, one receiver, no service
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testLifecycleOrder
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testPowerAdvice
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testNotificationBody
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testCodableDefaults
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testRecordingsStoreAndReport
+00:00 +9: All tests passed!
+
+==== flutter test: packages/trap_reports
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/gate_test.dart: every Swift test of TrapReportsTests has a Dart twin of the same name
+TrapReportsTests.swift 8 = trap_reports_test.dart 8: testAnalysisPDFRendersEveryGroup, testCSVAndBackupExporters, testFactoryAndConditions, testFilenamesAndSafety, testFinalsScorecardRenders, testScorecardCarriesTheLIGOWSKYLogo, testScorecardPDFTextKeepsDigitsDashesAndColons, testScorecardRenders
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/gate_test.dart: every Swift source file of TrapReports has its Dart file
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/gate_test.dart: nothing from pub.dev but what packages.md lists: no PDF, chart, share or picker package
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts the four files are TrueType with outlines, and Inter has fixed-width digits
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts the four files are TrueType with outlines, and Inter has fixed-width digits
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts a line is as wide as the sum of its characters, and wraps at spaces
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: fonts a font cut down to its glyphs keeps glyph numbers and outlines, and little else
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the scorecard is one A4 page with its fonts embedded and its logo
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the PDF text is the page text: same runs, same order, every glyph a character
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the same round gives the same bytes, and no date is written into the file
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the same round gives the same bytes, and no date is written into the file
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testCSVAndBackupExporters
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testCSVAndBackupExporters
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files a round with no time has no timing columns, and one with break distances off has no BREAK M
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testFactoryAndConditions
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 4: the PDF files the analysis PDF: A4 pages, the four groups in order, page numbers
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testAnalysisPDFRendersEveryGroup
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testAnalysisPDFRendersEveryGroup
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testAnalysisPDFRendersEveryGroup
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: gate A6 row 9: file names a name made from what the shooter typed carries nothing a file system or a share target reads
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testFinalsScorecardRenders
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/documents_test.dart: the logo is read to the pixels the engine reads
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testScorecardRenders
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testScorecardPDFTextKeepsDigitsDashesAndColons
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_reports/test/trap_reports_test.dart: testScorecardCarriesTheLIGOWSKYLogo
+00:00 +25: All tests passed!
+
+==== flutter test: packages/trap_store
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart: nothing from pub.dev: Flutter and trap_core only
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart: the Android build adds one library, the Play Billing Library, at the audited version
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart: no network code of our own; the one address is Google Play's subscription page
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart: nothing is connected or asked when the plugin starts: the store is reached from a call only
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart: the Dart caller and the Kotlin plugin agree on the channel, its methods and its error codes
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/gate_test.dart: the manifest of the package declares nothing itself
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the products and plans the two product ids are the owner's, the yearly plan first
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the products and plans a trial period as the store writes it is read as days
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the products and plans the price line is the store's price and the period
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement nothing kept is free
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement a purchase is premium; with a trial started here it is trial until its last day
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement the same purchase seen again keeps its trial; another purchase does not inherit it
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement an empty answer is free again: expiry and refund
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement a pending payment does not unlock, and is remembered as pending
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement a product that is not Premium is ignored; with both plans the yearly one is named
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the entitlement it survives being written and read; damaged text is free, not a crash
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the stores that are not Google Play no store: not available, and every call is the "not available" error
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: the stores that are not Google Play the scripted store: buy, pending, cancelled, failed, offline, and every call is kept
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: errors every store error is a UserFacingError with a sentence and what to do
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_store/test/store_test.dart: errors the channel's codes map to the errors; an unknown code is the general one
+00:00 +20: All tests passed!
+
+==== flutter test: packages/trap_weather
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart: every Swift test of TrapWeatherTests has a Dart twin of the same name
+TrapWeatherTests.swift 4 = trap_weather_test.dart 4: testAutoFillPolicy, testFillManualAndAutomatic, testSkyAndWindMatchWebApp, testURLAndParsing
+HTTPClientTests.swift 6 = http_client_test.dart 6: testDoesNotRetryClientErrors, testGivesUpAfterRetries, testOpenMeteoThroughTheStub, testRetriesTransientThenSucceeds, testSuccessAndHeaders, testTransportErrorsMapAndRetry
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart: every Swift source file of TrapWeather has its Dart file
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart: nothing from pub.dev, no Flutter, and the only host named is api.open-meteo.com
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testSuccessAndHeaders
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testRetriesTransientThenSucceeds
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testDoesNotRetryClientErrors
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testGivesUpAfterRetries
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testTransportErrorsMapAndRetry
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testOpenMeteoThroughTheStub
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:02 +14: All tests passed!
+
+==== all steps passed

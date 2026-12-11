@@ -1,0 +1,25 @@
+name: ligowsky_workspace
+description: "LIGOWSKY for Android: the pub workspace of the app and its packages (docs/android/phases.md)."
+publish_to: none
+
+# The Flutter version is pinned (phase A1, build item 1). `flutter pub get` refuses any other version.
+# CI installs the same version (.github/workflows/ci.yml, job flutter-android); pubspec.lock is committed.
+environment:
+  sdk: ^3.14.0
+  flutter: 3.50.0
+
+workspace:
+  - app
+  - packages/trap_core
+  - packages/trap_design
+  - packages/trap_data
+  - packages/trap_audio
+  - packages/trap_reports
+  - packages/trap_weather
+  - packages/trap_platform
+  - packages/trap_io
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0 # exact; audited in docs/android/packages.md

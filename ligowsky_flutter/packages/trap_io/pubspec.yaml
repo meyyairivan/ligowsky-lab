@@ -1,0 +1,13 @@
+name: trap_io
+description: "LIGOWSKY: the dart:io and dart:isolate members the app uses. dart:io on Android and desktop; an in-memory stand-in on the web demo (phase W1)."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0

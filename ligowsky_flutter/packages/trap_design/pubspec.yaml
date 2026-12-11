@@ -1,0 +1,35 @@
+name: trap_design
+description: "LIGOWSKY Android: the design system (mirrors TrapDesign). Tokens as a ThemeExtension, typography, components, breakpoints."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.11.1 # exact; audited in docs/android/packages.md
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  uses-material-design: true
+  # The same four files as Packages/TrapDesign/Sources/TrapDesign/Resources/Fonts (SIL OFL 1.1, licences beside them).
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter_400Regular.ttf
+          weight: 400
+        - asset: fonts/Inter_500Medium.ttf
+          weight: 500
+        - asset: fonts/Inter_600SemiBold.ttf
+          weight: 600
+    - family: BebasNeue
+      fonts:
+        - asset: fonts/BebasNeue_400Regular.ttf
+          weight: 400

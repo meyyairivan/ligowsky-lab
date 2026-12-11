@@ -1,0 +1,38 @@
+# Release APK of the app (flutter build apk --release, app/lib/main.dart), 20 Nov 2026: 56508912 bytes
+
+## aapt2 dump badging: package and permissions
+package: name='com.yugan.ligowsky' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+  uses-implied-feature: name='android.hardware.microphone' reason='requested android.permission.RECORD_AUDIO permission'
+
+## native libraries
+5637080 lib/arm64-v8a/libapp.so
+11346352 lib/arm64-v8a/libflutter.so
+1749952 lib/arm64-v8a/libsqlite3.so
+92392 lib/arm64-v8a/libtrap_audio.so
+6242888 lib/armeabi-v7a/libapp.so
+8458404 lib/armeabi-v7a/libflutter.so
+1735120 lib/armeabi-v7a/libsqlite3.so
+70524 lib/armeabi-v7a/libtrap_audio.so
+5833688 lib/x86_64/libapp.so
+12467088 lib/x86_64/libflutter.so
+1726728 lib/x86_64/libsqlite3.so
+100488 lib/x86_64/libtrap_audio.so
+
+## names searched in the bytes of classes*.dex (Android code) and lib/arm64-v8a/libapp.so (Dart code)
+IntegrationTestPlugin    in dex: False in Dart: False
+integration_test         in dex: False in Dart: False
+sync_http                in dex: False in Dart: False
+webdriver                in dex: False in Dart: False
+flutter_driver           in dex: False in Dart: False
+demo_mode.dart           in dex: False in Dart: False
+DemoTimer                in dex: False in Dart: False
+gallery_screen.dart      in dex: False in Dart: False
+timer_debug_main         in dex: False in Dart: False
+storage_timing_main      in dex: False in Dart: False
+record_model.dart        in dex: False in Dart: True
+timing_flow.dart         in dex: False in Dart: True
+TrapAudioPlugin          in dex: True  in Dart: False
+ligowsky/folders         in dex: True  in Dart: True
+ligowsky/screen          in dex: True  in Dart: True

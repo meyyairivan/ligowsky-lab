@@ -1,0 +1,25 @@
+Fri Nov 20 23:39:15 IST 2026
+$ dart run tool/windows_probe.dart 10 0 shared   (trap_audio.dll built with cl /std:c11 /experimental:c11atomics /W3 /O2, MSVC 17.14)
+probe: "Windows 11 Pro" 10.0 (Build 26200)
+input "Microphone (Realtek(R) Audio)" key 583829725 (Windows default) · bus HDAUDIO · shared-mode format 48000 Hz 2 ch 16 bit · raw processing claimed: yes · form factor 4
+opening key 0 (0 = the Windows default input)
+exclusive mode refused: miniaudio error -1; asking for shared mode
+capture started: miniaudio 0.11.26, WASAPI shared mode, device "Microphone (Realtek(R) Audio)" (key 583829725, bus HDAUDIO, form factor 4); stream rate 48000 (internal 48000), channels 2 (internal 2), internal format 5, period 480 frames, resampler 0, passthrough 1; endpoint shared-mode format 48000 Hz 2 ch 16 bit, raw processing claimed by the driver: yes
+beep 1: output "DELL P3418HW (NVIDIA High Definition Audio)", 48000 Hz, 2 ch, period 480 frames
+wall 10.064 s since start: 47792 frames/s (stream rate 48000)
+after 10s of reading: frames 480960 processed 480000 lost 0 callbacks 1002 largest block 480 mode 100 disconnects 0 lag max 30.0 ms peak 0.016
+stopped: frames 481920, lost 0, disconnects 0
+PASS capture ran: no lost frames, frames as expected for the time
+exit 0
+
+$ dart run tool/windows_probe.dart 10 0   (exclusive mode)
+probe: "Windows 11 Pro" 10.0 (Build 26200)
+input "Microphone (Realtek(R) Audio)" key 583829725 (Windows default) · bus HDAUDIO · shared-mode format 48000 Hz 2 ch 16 bit · raw processing claimed: yes · form factor 4
+opening key 0 (0 = the Windows default input)
+capture started: miniaudio 0.11.26, WASAPI exclusive mode, device "Microphone (Realtek(R) Audio)" (key 583829725, bus HDAUDIO, form factor 4); stream rate 48000 (internal 48000), channels 2 (internal 2), internal format 2, period 480 frames, resampler 0, passthrough 0; endpoint shared-mode format 48000 Hz 2 ch 16 bit, raw processing claimed by the driver: yes
+beep 1: output "DELL P3418HW (NVIDIA High Definition Audio)", 48000 Hz, 2 ch, period 480 frames
+wall 10.036 s since start: 70500 frames/s (stream rate 48000)
+after 10s of reading: frames 707520 processed 707520 lost 0 callbacks 1474 largest block 480 mode 9 disconnects 0 lag max 60.0 ms peak 0.021
+stopped: frames 708960, lost 0, disconnects 0
+FAIL see the counters above
+exit 1

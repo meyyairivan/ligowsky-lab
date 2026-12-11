@@ -1,0 +1,69 @@
+# Mac Session 3, 29 Nov 2026, MacBookPro18,3, macOS 26.6.2, Xcode 27.2 Build version 27B52 , swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1), simulator iPhone 18 Pro (iOS 27.2)
+# commit d7884a4; full logs in the git-ignored run folder build/mac/s3-20261129-211144/
+$ bash .claude/skills/mac-build/scripts/test-package.sh TrapCore   # = swift test --package-path Packages/TrapCore
+Test Case '-[TrapCoreTests.AfterHitAnalyticsTests testAnalysisReportLeavesAfterHitShotsOut]' passed (0.005 seconds).
+Test Case '-[TrapCoreTests.AnalysisReportTests testBreakPointAgreesWithDistance]' passed (0.009 seconds).
+Test Case '-[TrapCoreTests.AnalysisReportTests testBreaksMatchTheBreakDistance]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.AnalysisReportTests testLostTrapsWorstFirst]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.AnalysisReportTests testResultsDirectionStationAndBlocks]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.AnalysisReportTests testScopes]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.AnalysisReportTests testTimingLeavesOutMisTriggers]' passed (0.000 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.013) seconds
+Test Case '-[TrapCoreTests.DocumentAndExportTests testAnalysisMatchesWebApp]' passed (0.005 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testBreakDistanceMatchesWebApp]' passed (0.025 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testBreakPerTargetAndCSVMatchWebApp]' passed (0.016 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testDocumentRoundTripMatchesWebApp]' passed (0.005 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testJavaScriptNumberText]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testNewRoundHasWebAppShapes]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testSessionIdsMatchWebApp]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.DocumentAndExportTests testTolerantImportMatchesNorm]' passed (0.001 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.053 (0.054) seconds
+Test Case '-[TrapCoreTests.FinalsAnalysisTests testEliminatedEarlyAndSeveralFinals]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.FinalsAnalysisTests testOneFinalEveryStage]' passed (0.001 seconds).
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Case '-[TrapCoreTests.FinalsRoundTests testCodableRoundTrip]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.FinalsRoundTests testDirectionsFollowTheTable]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.FinalsRoundTests testMedalsAfterThirty]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.FinalsRoundTests testStagesEliminationAndUndo]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.FinalsRoundTests testStationsFromEveryStartingPosition]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Case '-[TrapCoreTests.ResultTimingTests testAcrossRoundsAndInAnalysisReport]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.ResultTimingTests testAveragesPerResult]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.ResultTimingTests testNoTimesGivesNil]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.ResultTimingTests testSecondShotAfterAHitIsKeptApart]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Case '-[TrapCoreTests.RoundSessionTests testEntryAdvancesAndCompletes]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.RoundSessionTests testInitFromExistingRound]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.RoundSessionTests testNoTargetAndUndo]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.RoundSessionTests testStartGuardsSetup]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.RoundSessionTests testStationQuotaGuard]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.RoundSessionTests testUndoStackIsBounded]' passed (0.000 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Case '-[TrapCoreTests.RoundTitleTests testTitleUsesTheRangeCode]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.SchemeAndRuleTests testRoundRulesMatchWebApp]' passed (0.010 seconds).
+Test Case '-[TrapCoreTests.SchemeAndRuleTests testSchemesMatchWebApp]' passed (0.001 seconds).
+Test Case '-[TrapCoreTests.SchemeAndRuleTests testStationOrder]' passed (0.000 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.011 (0.012) seconds
+Test Case '-[TrapCoreTests.TrapAnalysisTests testFixedMatchesJavaScriptToFixed]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.TrapAnalysisTests testSolve3AndHelpers]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.TrapAnalysisTests testTrapAnalysisMatchesWebApp]' passed (0.006 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testAnalysisOfAThousandRoundsIsFast]' passed (1.593 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testCleanRoundHasNoIssues]' passed (0.002 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testCSVFormulaInjectionIsNeutralised]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testCSVOfAThousandRoundsIsFast]' passed (8.489 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testDisplayError]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testDocumentRoundTripIsFast]' passed (0.835 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testIssuesAreFound]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testSafeIntegersAndSharedEnums]' passed (0.000 seconds).
+Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testSanitizedFixesWhatItCan]' passed (0.000 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 10.920 (10.921) seconds
+	 Executed 48 tests, with 0 failures (0 unexpected) in 11.016 (11.020) seconds
+	 Executed 48 tests, with 0 failures (0 unexpected) in 11.016 (11.023) seconds
+
+# mac-notes item 6: a temporary test (the code of mac-notes "Item 6", file TempPrintForAndroidTests.swift, removed afterwards)
+$ cd Packages/TrapCore && swift test --filter TempPrintForAndroidTests
+A2a 1e-5 9007199254740992.0 1e+19
+A2b {"cleared":[],"createdAt":"","date":"2026-11-13","field":3,"finish":{"eliminated":{"after":10}},"id":"f","notes":"","place":"","results":[true,true,true,true,true,true,true,true,true,true,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"scheme":2,"sessionId":"","shooter":"","sky":"","startPosition":1,"startTime":"10:00","started":true,"temperature":21.5,"wind":""}
+A2c {"claySpeed":28,"enabled":true,"releaseDelayMs":50,"shotSize":"7.5","shotSpeed":415}
+	 Executed 2 tests, with 0 failures (0 unexpected)

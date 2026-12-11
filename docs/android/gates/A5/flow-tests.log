@@ -1,0 +1,19 @@
+# cd ligowsky_flutter/app && flutter test test/timing_flow_test.dart --reporter expanded   (20 Nov 2026, after the ci.sh run; no code changed between)
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/test/timing_flow_test.dart
+00:00 +0: gate A5 row 2: the range flow call and shots, then direction and result, then the next target is armed at 0.000
+00:00 +1: gate A5 row 2: the range flow the readout goes back to 0.000 when the next target is armed by a new call
+00:00 +2: gate A5 row 2: the range flow shots while a result is being entered are ignored, however many
+00:00 +3: gate A5 row 2: the range flow a shot after direction but before the result is ignored too
+00:00 +4: gate A5 row 2: the range flow entering the target before its shots arrive: the time still goes to that target
+00:00 +5: gate A5 row 2: the range flow before the round is started the timer waits and writes nothing
+00:00 +6: gate A5 row 2: the range flow the times are rounded as the page rounds them
+00:00 +7: gate A5 row 2: the range flow a rebuilt capture is armed again, also between call and shot
+00:00 +8: gate A5 row 2: the range flow an error from the timer stops the flow and is shown; the round is kept
+00:00 +9: gate A5 row 3: Skip, Re-time, Undo and NO TARGET as in 7.0.7, named after the page skip
+00:00 +10: gate A5 row 3: Skip, Re-time, Undo and NO TARGET as in 7.0.7, named after the page here
+00:00 +11: gate A5 row 3: Skip, Re-time, Undo and NO TARGET as in 7.0.7, named after the page undo
+00:00 +12: gate A5 row 3: Skip, Re-time, Undo and NO TARGET as in 7.0.7, named after the page noTarget
+00:00 +13: gate A5 row 4: station order and the 2 right, 1 straight, 2 left of each station the round runs 3-4-5-1-2 from station 3, and in that order from any start station
+00:00 +14: gate A5 row 4: station order and the 2 right, 1 straight, 2 left of each station a third right, a second straight or a third left at a station is refused and changes nothing
+00:00 +15: gate A5 row 4: station order and the 2 right, 1 straight, 2 left of each station a start station changed afterwards relabels the stations and keeps the rule
+00:00 +16: All tests passed!

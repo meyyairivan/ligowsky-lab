@@ -1,0 +1,17 @@
+# Mac Session 3, 29 Nov 2026, MacBookPro18,3, macOS 26.6.2, Xcode 27.2 Build version 27B52 , swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1), simulator iPhone 18 Pro (iOS 27.2)
+# commit d7884a4; full logs in the git-ignored run folder build/mac/s3-20261129-211144/
+$ TEST_RUNNER_REPORT_PREVIEW_DIR=<run>/preview SIM='iPhone 18 Pro' bash .claude/skills/mac-build/scripts/test-package.sh TrapReports
+Test Suite 'All tests' started at 2026-11-29 21:12:45.153.
+Test Case '-[TrapReportsTests.TrapReportsTests testAnalysisPDFRendersEveryGroup]' passed (1.316 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testCSVAndBackupExporters]' passed (0.023 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testFactoryAndConditions]' passed (0.011 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testFilenamesAndSafety]' passed (0.001 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testFinalsScorecardRenders]' passed (0.040 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testScorecardCarriesTheLIGOWSKYLogo]' passed (0.134 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testScorecardPDFTextKeepsDigitsDashesAndColons]' passed (0.158 seconds).
+Test Case '-[TrapReportsTests.TrapReportsTests testScorecardRenders]' passed (0.304 seconds).
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1.985 (1.988) seconds
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1.985 (1.989) seconds
+Test Suite 'All tests' passed at 2026-11-29 21:12:47.143.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 1.985 (1.990) seconds
+** TEST SUCCEEDED **

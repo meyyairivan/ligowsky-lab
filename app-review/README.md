@@ -1,0 +1,18 @@
+# App review
+
+Every screen and every report of both apps, captured on 9 Dec 2026 from the code as it was in the working folder,
+with the demo data. To ask for a change, name the picture or the PDF.
+
+| Folder | What | How it was made |
+|---|---|---|
+| `ios-screens/iphone-light`, `iphone-dark` | Every screen, sheet and dialog on the iPhone 18 Pro simulator, 59 pictures each, in seven flows (Start a round, Record targets, Timer, Rounds, Analysis, Schemes, Settings) | `LIGOWSKYUITests/ScreenTourUITests` with `TEST_RUNNER_SCREENS_DIR` |
+| `ios-reports/pdf` | 19 PDFs from the Swift exporters: round scorecard, 6 Training & Competition reports, 4 Finals analyses, 6 Final scorecards, the 12 Seconds report and one round's shot record | `ReportExportRun` (TrapApp) and the TrapReports tests |
+| `ios-reports/first-pages` | The first page of each PDF as a picture, and the scorecard's PNG export | rendered from the PDFs |
+| `android-screens/phone-light`, `phone-dark` | Every screen at phone size (390 × 844), 61 pictures each; long screens are also shown scrolled ("(2)", "(3)") | `app/test/screen_capture_test.dart` with `SCREENS_OUT_DIR` (drawn by the app's own code in a test, not on the emulator) |
+| `android-screens/wide-layout-light`, `wide-layout-dark` | The same screens in the wide layout (1440 × 900), 51 pictures each | same test |
+| `android-reports/pdf` | 19 PDFs from the Dart exporters, the same set as iOS | `app/test/report_export_run_test.dart` and the trap_reports tests |
+| `android-reports/first-pages` | The first page of each PDF as a picture | rendered from the PDFs |
+| `android-reports/round-scorecards` | The scorecard of each of the 15 demo rounds as a picture | `screen_capture_test.dart` |
+
+Not here: the iPad screens (the iPad tour was not finished). The Sign in, Create account and Profile screens in
+`android-screens` are reached from Settings → Account.

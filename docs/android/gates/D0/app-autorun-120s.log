@@ -1,0 +1,12 @@
+2026-11-21T00:19:05.059661 log file C:\Users\admin\AppData\Local\LIGOWSKY\timer-check-log.txt · "Windows 10 Pro" 10.0 (Build 26200)
+2026-11-21T00:19:05.060660 autorun: 120 s
+2026-11-21T00:19:05.071185 inputs: Microphone (Realtek(R) Audio) [built-in, id 583829725]
+2026-11-21T00:19:05.075184 input "Microphone (Realtek(R) Audio)" key 583829725 (Windows default) · bus HDAUDIO · shared-mode format 48000 Hz 2 ch 16 bit · raw processing claimed: yes · form factor 4
+2026-11-21T00:19:06.118164 started: Microphone (Realtek(R) Audio) (built-in, id 583829725) · 48000 Hz · recording null
+2026-11-21T00:19:06.118164 capture started: miniaudio 0.11.26, WASAPI shared mode, device "Microphone (Realtek(R) Audio)" (key 583829725, bus HDAUDIO, form factor 4); stream rate 48000 (internal 48000), channels 2 (internal 2), internal format 5, period 480 frames, resampler 0, passthrough 1; endpoint shared-mode format 48000 Hz 2 ch 16 bit, raw processing claimed by the driver: yes
+2026-11-21T00:19:06.123416 inputs: Microphone (Realtek(R) Audio) [built-in, id 583829725]
+2026-11-21T00:19:06.127919 input "Microphone (Realtek(R) Audio)" key 583829725 (Windows default) · bus HDAUDIO · shared-mode format 48000 Hz 2 ch 16 bit · raw processing claimed: yes · form factor 4
+2026-11-21T00:19:08.144425 beep 1: output "DELL P3418HW (NVIDIA High Definition Audio)", 48000 Hz, 2 ch, period 480 frames
+2026-11-21T00:20:06.130589 minute 1: frames 2878560 processed 2878560 lost 0 xruns -1 disconnects 0 lag max 20.0 ms restarts 0 targets 0
+2026-11-21T00:21:06.129603 minute 2: frames 5758560 processed 5758560 lost 0 xruns -1 disconnects 0 lag max 20.0 ms restarts 0 targets 0
+2026-11-21T00:21:08.146088 stopping after 122 s: frames 5855520 processed 5855520 lost 0 xruns -1 disconnects 0 lag max 20.0 ms restarts 0 targets 0

@@ -1,0 +1,98 @@
+# Gate A7 row 9, EMULATOR reading (not a phone): release build of A7 on Medium_Phone_API_37.0 (Android 17, API 37),
+# 20 Nov 2026 18:35-18:44 IST. Session: create account, Profile, Home, Record, weather fill (location allowed),
+# range 'Kongunadu KRC' typed, round started, target 1 recorded (notification permission allowed), Home pressed.
+# Command: adb logcat -d, then the lines of the app's process (pid 29369) kept.
+
+## Search of the whole log (all processes) for what the shooter typed or the app made:
+Kongunadu      app process: 0 lines; whole log: 1 lines
+KRC            app process: 0 lines; whole log: 1 lines
+Gate           app process: 0 lines; whole log: 0 lines
+gate.tester    app process: 0 lines; whole log: 0 lines
+example.com    app process: 0 lines; whole log: 0 lines
+trap2026       app process: 0 lines; whole log: 0 lines
+20-11-2026     app process: 0 lines; whole log: 0 lines
+USR            app process: 0 lines; whole log: 0 lines
+30°C          app process: 0 lines; whole log: 0 lines
+11.01          app process: 0 lines; whole log: 0 lines
+76.95          app process: 0 lines; whole log: 0 lines
+(The one 'Kongunadu'/'KRC' line in the whole log is adbd logging the test's own 'input text' command:)
+11-20 18:43:14.120   572   572 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color,raw:input text Kongunadu%sKRC'
+
+## Every line of the app's process (77 lines):
+11-20 18:42:28.831   500   500 D Zygote  : Forked child process 29369
+11-20 18:42:28.840   720   752 I ActivityManager: Start proc 29369:com.yugan.ligowsky/u0a243 for top-activity {com.yugan.ligowsky/com.yugan.ligowsky.MainActivity}
+11-20 18:42:28.847 29369 29369 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10243/pid_29369
+11-20 18:42:28.852 29369 29369 I Zygote  : Process 29369 created for com.yugan.ligowsky
+11-20 18:42:28.853 29369 29369 I .yugan.ligowsky: Using generational CollectorTypeCMC GC.
+11-20 18:42:28.854 29369 29369 W .yugan.ligowsky: Unexpected CPU variant for x86: x86_64.
+11-20 18:42:28.854 29369 29369 W .yugan.ligowsky: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+11-20 18:42:28.859 29369 29369 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-20 18:42:28.870 29369 29369 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-20 18:42:28.870 29369 29369 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-20 18:42:28.872 29369 29369 D nativeloader: Configuring clns-9 for other apk /data/app/~~LnFdPUIhP5WmfwdKsW5UlA==/com.yugan.ligowsky-R-3-yGNmaNCnTRfGCBXmNw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~LnFdPUIhP5WmfwdKsW5UlA==
+11-20 18:42:28.936 29369 29369 V GraphicsEnvironment: Currently set values for:
+11-20 18:42:28.936 29369 29369 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-20 18:42:28.936 29369 29369 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-20 18:42:28.937 29369 29369 V GraphicsEnvironment: com.yugan.ligowsky is not listed in per-application setting
+11-20 18:42:28.937 29369 29369 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-20 18:42:28.937 29369 29369 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-20 18:42:28.971 29369 29386 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-20 18:42:29.003 29369 29389 D nativeloader: Load /data/app/~~LnFdPUIhP5WmfwdKsW5UlA==/com.yugan.ligowsky-R-3-yGNmaNCnTRfGCBXmNw==/base.apk!/lib/x86_64/libflutter.so using class loader ns clns-9 (caller=/data/app/~~LnFdPUIhP5WmfwdKsW5UlA==/com.yugan.ligowsky
+11-20 18:42:29.007 29369 29390 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+11-20 18:42:29.011 29369 29386 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+11-20 18:42:29.012 29369 29386 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+11-20 18:42:29.012 29369 29386 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-20 18:42:29.018 29369 29386 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-20 18:42:29.019 29369 29386 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-20 18:42:29.025 29369 29391 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-20 18:42:29.071 29369 29391 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+11-20 18:42:29.085 29369 29392 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-20 18:42:29.087 29369 29369 D CompatChangeReporter: Compat change id reported: 377864165; UID 10243; state: ENABLED
+11-20 18:42:29.098 29369 29369 W HWUI    : Unknown dataspace 0
+11-20 18:42:29.108 29369 29399 W libc    : Access denied finding property "vendor.mesa.virtgpu.kumquat"
+11-20 18:42:29.131 29369 29369 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@b0dbd
+11-20 18:42:29.133 29369 29369 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=10, activity embedding enabled=true
+11-20 18:42:29.137 29369 29369 W UiContextUtils: Requested context is a non-UI Context. Creating a UI-Context with display: 0. Context: Context=android.app.Application@cbdea3e, of which baseContext=android.app.ContextImpl@e261d61
+11-20 18:42:29.145 29369 29369 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,63,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,63,0,84] 
+11-20 18:42:29.150 29369 29369 I Surface : Creating surface for consumer unnamed-29369-0 with slotExpansion=1 for 64 slots
+11-20 18:42:29.151 29369 29369 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-20 18:42:29.165 29369 29369 I Surface : Creating surface for consumer unnamed-29369-1 with slotExpansion=1 for 64 slots
+11-20 18:42:29.166 29369 29369 I Surface : Creating surface for consumer b89a6e3 SurfaceView[com.yugan.ligowsky/com.yugan.ligowsky.MainActivity]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-20 18:42:29.211 29369 29369 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.yugan.ligowsky.MainActivity@a059114, of which baseContext=android.app.ContextImpl@7a5ce3f
+11-20 18:42:29.252   720   799 D ConnectivityService: requestNetwork for uid/pid:10243/29369 activeRequest: null callbackRequest: 1502 [NetworkRequest [ REQUEST id=1503, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED 
+11-20 18:42:29.322 29369 29389 D DesktopExperienceFlags: Toggle override initialized to: false
+11-20 18:42:29.367 29369 29369 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): u6@a9e79e6
+11-20 18:42:29.430 29369 29369 D InsetsController: hide(ime())
+11-20 18:42:29.430 29369 29369 I ImeTracker: com.yugan.ligowsky:dd19a16a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-20 18:42:34.451 29369 29524 D ProfileInstaller: Installing profile for com.yugan.ligowsky
+11-20 18:43:13.362 29369 29369 I ImeTracker: com.yugan.ligowsky:53d7d256: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+11-20 18:43:13.363 29369 29369 I HWUI    : Using FreeType backend (prop=Auto)
+11-20 18:43:13.364 29369 29369 D InsetsController: show(ime())
+11-20 18:43:13.364 29369 29369 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+11-20 18:43:13.379 29369 29369 I AssistStructure: Flattened final assist data: 484 bytes, containing 1 windows, 3 views
+11-20 18:43:13.421 29369 29369 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@dcf5a27
+11-20 18:43:13.479 29369 29369 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.yugan.ligowsky
+11-20 18:43:13.691 29369 29369 I ImeTracker: com.yugan.ligowsky:53d7d256: onShown
+11-20 18:43:14.367 29369 29369 I ImeTracker: com.yugan.ligowsky:9224955a: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true userId 0 displayId 0
+11-20 18:43:14.367 29369 29369 D InsetsController: hide(ime())
+11-20 18:43:14.367 29369 29369 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): u6@a9e79e6
+11-20 18:43:14.367 29369 29369 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+11-20 18:43:14.394 29369 29369 I ImeTracker: system_server:1278f9a0: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+11-20 18:43:15.261 29369 29369 I ImeTracker: com.yugan.ligowsky:7b4bce2b: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+11-20 18:43:15.261 29369 29369 D InsetsController: hide(ime())
+11-20 18:43:15.261 29369 29369 I ImeTracker: com.yugan.ligowsky:7b4bce2b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-20 18:43:15.261 29369 29369 D CompatChangeReporter: Compat change id reported: 395521150; UID 10243; state: ENABLED
+11-20 18:43:23.683 29369 29369 I ImeTracker: com.yugan.ligowsky:27c7c248: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false userId 0 displayId 0
+11-20 18:43:23.683 29369 29369 D InsetsController: show(ime())
+11-20 18:43:23.683 29369 29369 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+11-20 18:43:23.704 29369 29369 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@dcf5a27
+11-20 18:43:24.057 29369 29369 I ImeTracker: com.yugan.ligowsky:27c7c248: onShown
+11-20 18:43:26.969 29369 29369 I ImeTracker: com.yugan.ligowsky:392782bf: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+11-20 18:43:26.969 29369 29369 D InsetsController: hide(ime())
+11-20 18:43:26.969 29369 29369 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): u6@a9e79e6
+11-20 18:43:26.969 29369 29369 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+11-20 18:43:26.992 29369 29369 I ImeTracker: system_server:3c4e4d25: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+11-20 18:43:50.880 29369 29369 D InsetsController: hide(ime())
+11-20 18:43:50.880 29369 29369 I ImeTracker: com.yugan.ligowsky:a2f8e242: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-20 18:43:52.928 29369 29369 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+11-20 18:43:52.948 29369 29369 I AutofillManager: onInvisibleForAutofill(): expiringResponse

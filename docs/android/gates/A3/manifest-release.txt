@@ -1,0 +1,105 @@
+# Gate A3 row 7: what the built release APK says. 20 Nov 2026.
+# APK: ligowsky_flutter/app/build/app/outputs/flutter-apk/app-release.apk, 50057197 bytes, sha256 cc241a5e76d8c38f86ad14e5bc5949fe3da0424e828ab86ce7a06d5ce111190c
+
+$ aapt2 dump badging app-release.apk | grep -E '^package|sdkVersion|targetSdk|uses-permission|native-code'
+package: name='com.yugan.ligowsky' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86_64'
+
+$ aapt2 dump xmltree app-release.apk --file AndroidManifest.xml   (the <application> element's backup attributes, and every permission line)
+19:      E: permission (line=25)
+22:      E: uses-permission (line=29)
+24:      E: application (line=35)
+28:        A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+30:        A: http://schemas.android.com/apk/res/android:fullBackupContent(0x010104eb)=@0x7f0e0000
+32:        A: http://schemas.android.com/apk/res/android:dataExtractionRules(0x0101063e)=@0x7f0e0001
+71:            A: http://schemas.android.com/apk/res/android:permission(0x01010006)="android.permission.DUMP" (Raw: "android.permission.DUMP")
+
+$ aapt2 dump resources app-release.apk | grep -A1 -E 'xml/(backup_rules|data_extraction_rules)'
+    resource 0x7f0e0000 xml/backup_rules
+      () (file) res/Qq.xml type=XML
+    resource 0x7f0e0001 xml/data_extraction_rules
+      () (file) res/4j.xml type=XML
+
+$ aapt2 dump xmltree app-release.apk --file res/4j.xml   (data_extraction_rules.xml)
+E: data-extraction-rules (line=6)
+    E: cloud-backup (line=7)
+        E: exclude (line=8)
+          A: domain="root" (Raw: "root")
+          A: path="." (Raw: ".")
+        E: exclude (line=9)
+          A: domain="file" (Raw: "file")
+          A: path="." (Raw: ".")
+        E: exclude (line=10)
+          A: domain="database" (Raw: "database")
+          A: path="." (Raw: ".")
+        E: exclude (line=11)
+          A: domain="sharedpref" (Raw: "sharedpref")
+          A: path="." (Raw: ".")
+        E: exclude (line=12)
+          A: domain="external" (Raw: "external")
+          A: path="." (Raw: ".")
+        E: exclude (line=13)
+          A: domain="device_root" (Raw: "device_root")
+          A: path="." (Raw: ".")
+        E: exclude (line=14)
+          A: domain="device_file" (Raw: "device_file")
+          A: path="." (Raw: ".")
+        E: exclude (line=15)
+          A: domain="device_database" (Raw: "device_database")
+          A: path="." (Raw: ".")
+        E: exclude (line=16)
+          A: domain="device_sharedpref" (Raw: "device_sharedpref")
+          A: path="." (Raw: ".")
+    E: device-transfer (line=18)
+        E: exclude (line=19)
+          A: domain="root" (Raw: "root")
+          A: path="." (Raw: ".")
+        E: exclude (line=20)
+          A: domain="file" (Raw: "file")
+          A: path="." (Raw: ".")
+        E: exclude (line=21)
+          A: domain="database" (Raw: "database")
+          A: path="." (Raw: ".")
+        E: exclude (line=22)
+          A: domain="sharedpref" (Raw: "sharedpref")
+          A: path="." (Raw: ".")
+        E: exclude (line=23)
+          A: domain="external" (Raw: "external")
+          A: path="." (Raw: ".")
+        E: exclude (line=24)
+          A: domain="device_root" (Raw: "device_root")
+          A: path="." (Raw: ".")
+        E: exclude (line=25)
+          A: domain="device_file" (Raw: "device_file")
+          A: path="." (Raw: ".")
+        E: exclude (line=26)
+          A: domain="device_database" (Raw: "device_database")
+          A: path="." (Raw: ".")
+        E: exclude (line=27)
+          A: domain="device_sharedpref" (Raw: "device_sharedpref")
+          A: path="." (Raw: ".")
+
+$ aapt2 dump xmltree app-release.apk --file res/Qq.xml   (backup_rules.xml)
+E: full-backup-content (line=5)
+    E: exclude (line=6)
+      A: domain="root" (Raw: "root")
+      A: path="." (Raw: ".")
+    E: exclude (line=7)
+      A: domain="file" (Raw: "file")
+      A: path="." (Raw: ".")
+    E: exclude (line=8)
+      A: domain="database" (Raw: "database")
+      A: path="." (Raw: ".")
+    E: exclude (line=9)
+      A: domain="sharedpref" (Raw: "sharedpref")
+      A: path="." (Raw: ".")
+    E: exclude (line=10)
+      A: domain="external" (Raw: "external")
+      A: path="." (Raw: ".")
+
+$ unzip -l app-release.apk | grep libsqlite3
+  1749952  1981-01-01 01:01   lib/arm64-v8a/libsqlite3.so
+  1735120  1981-01-01 01:01   lib/armeabi-v7a/libsqlite3.so
+  1726728  1981-01-01 01:01   lib/x86_64/libsqlite3.so

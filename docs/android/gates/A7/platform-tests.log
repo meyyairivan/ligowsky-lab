@@ -1,0 +1,12 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: every Swift test of TrapPlatformTests has a Dart twin of the same name
+TrapPlatformTests.swift 5 = trap_platform_test.dart 5: testCodableDefaults, testLifecycleOrder, testNotificationBody, testPowerAdvice, testRecordingsStoreAndReport
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: every Swift source file of TrapPlatform has its Dart file
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: nothing from pub.dev, no network code, no library in the Android build
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/gate_test.dart: the Android side declares exactly the agreed permissions, one receiver, no service
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testLifecycleOrder
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testPowerAdvice
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testNotificationBody
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testCodableDefaults
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_platform/test/trap_platform_test.dart: testRecordingsStoreAndReport
+00:00 +9: All tests passed!

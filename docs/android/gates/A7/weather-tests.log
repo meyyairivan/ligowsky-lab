@@ -1,0 +1,18 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart: every Swift test of TrapWeatherTests has a Dart twin of the same name
+TrapWeatherTests.swift 4 = trap_weather_test.dart 4: testAutoFillPolicy, testFillManualAndAutomatic, testSkyAndWindMatchWebApp, testURLAndParsing
+HTTPClientTests.swift 6 = http_client_test.dart 6: testDoesNotRetryClientErrors, testGivesUpAfterRetries, testOpenMeteoThroughTheStub, testRetriesTransientThenSucceeds, testSuccessAndHeaders, testTransportErrorsMapAndRetry
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart: every Swift source file of TrapWeather has its Dart file
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/gate_test.dart: nothing from pub.dev, no Flutter, and the only host named is api.open-meteo.com
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testSuccessAndHeaders
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testRetriesTransientThenSucceeds
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testDoesNotRetryClientErrors
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testGivesUpAfterRetries
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testTransportErrorsMapAndRetry
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: testOpenMeteoThroughTheStub
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_weather/test/http_client_test.dart: the dart:io transport against a loopback server: status, body, headers, and a timeout
+00:02 +14: All tests passed!

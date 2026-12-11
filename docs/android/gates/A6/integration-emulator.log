@@ -1,0 +1,16 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/integration_test/a6_test.dart
+Running Gradle task 'assembleDebug'...                              9.1s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,687ms
+00:00 +0: <project>/ligowsky/ligowsky_flutter/app/integration_test/a6_test.dart: demo mode: Rounds, exports, Analysis, Schemes and a final of 30 targets
+A6 on the device: exports written and read back: {LIGOWSKY-16-11-2026-09-00am-DKSR-scorecard.png: 319692, LIGOWSKY-16-11-2026-09-00am-DKSR-scorecard.pdf: 136043, LIGOWSKY-16-11-2026-09-00am-DKSR.csv: 5867, LIGOWSKY-backup-2026-11-20.trapbackup.json: 53000, LIGOWSKY-analysis-20261120-1645.pdf: 108601, LIGOWSKY-20-11-2026-04-45pm-KRC-final.pdf: 29616}
+00:14 +1: <project>/ligowsky/ligowsky_flutter/app/integration_test/a6_test.dart: (tearDownAll)
+00:14 +1: loading <project>/ligowsky/ligowsky_flutter/app/integration_test/round_test.dart
+Running Gradle task 'assembleDebug'...                              8.5s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,040ms
+00:27 +1: <project>/ligowsky/ligowsky_flutter/app/integration_test/round_test.dart: demo mode: 25 targets timed and recorded end to end
+A5 row 5: 25 targets recorded, score 21 of 25, stations 3 4 5 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5 1 2
+00:54 +2: <project>/ligowsky/ligowsky_flutter/app/integration_test/round_test.dart: (tearDownAll)
+00:54 +2: All tests passed!
+exit 0

@@ -1,0 +1,56 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/test/a7_screens_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: gate A7 row 2 on this PC: create account, sign out, sign in, delete account, on the screens the whole round of sign-in, with nothing but the in-memory store
+[auth] account created
+[auth] signed out
+[auth] sign-in failed inARow=1
+[auth] signed in
+[auth] account removed from this device
+[auth] signed out
+[auth] sign-in failed
+00:01 +1: gate A7 row 2 on this PC: create account, sign out, sign in, delete account, on the screens a relaunch reopens the session through the splash, straight to Home
+[auth] account created
+00:01 +2: gate A7 row 2 on this PC: create account, sign out, sign in, delete account, on the screens Forgot password: the owner check comes first; a refusal is a line
+[auth] account created
+[auth] signed out
+[auth] account removed from this device
+00:01 +3: gate A7 row 12: every Settings row of SettingsScreen.swift exists and works Account, Shooter, New rounds, Shot timer, Break distance, Weather and reminders, Data, About
+00:02 +4: gate A7 row 12: every Settings row of SettingsScreen.swift exists and works Account → Profile: the page saves role and details; weapon make and model become the Gun
+[auth] role details saved
+00:02 +5: gate A7 row 12: every Settings row of SettingsScreen.swift exists and works the support bundle: device, build, audio line, storage; no name, email, round or session id
+[data] round saved id=r0000 session=20260101-0000-MT shooter=mt@example.com
+00:02 +6: the weather fill (gate A7 rows 4 and 5 on this PC) automatic fill: once per round, before the first target, only without Data Saver
+00:03 +7: the weather fill (gate A7 rows 4 and 5 on this PC) a failure is a line of text, never a dialog; no connection says so before trying
+[network] weather fill failed error=Could not reach the weather service.
+[network] weather fill failed error=Location is off for this app.
+00:03 +8: the weather fill (gate A7 rows 4 and 5 on this PC) the app at launch makes no weather call and asks for no location
+00:03 +9: the unfinished-round reminder (ADR-011, gate A7 row 8 on this PC) asked at the first target, scheduled when the app leaves mid-round, cancelled when it comes back
+00:03 +10: the unfinished-round reminder (ADR-011, gate A7 row 8 on this PC) a refusal is final: no reminder, and the app works the same
+00:03 +11: the power advice is a line on Timer (battery saver, low battery, heat)
+00:03 +12: demo mode: the account on Home, and the coach request (debug build) answered from its sheet
+00:03 +13: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone 360 x 800, light, 100 %: no overflow, labels, targets
+00:03 +14: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone 360 x 800, light, 200 %: no overflow, labels, targets
+00:03 +15: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone 360 x 800, dark, 100 %: no overflow, labels, targets
+00:03 +16: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone 360 x 800, dark, 200 %: no overflow, labels, targets
+00:04 +17: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone landscape 800 x 360, light, 100 %: no overflow, labels, targets
+00:04 +18: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone landscape 800 x 360, light, 200 %: no overflow, labels, targets
+00:04 +19: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone landscape 800 x 360, dark, 100 %: no overflow, labels, targets
+00:05 +20: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % phone landscape 800 x 360, dark, 200 %: no overflow, labels, targets
+00:05 +21: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 600 x 960, light, 100 %: no overflow, labels, targets
+00:05 +22: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 600 x 960, light, 200 %: no overflow, labels, targets
+00:05 +23: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 600 x 960, dark, 100 %: no overflow, labels, targets
+00:05 +24: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 600 x 960, dark, 200 %: no overflow, labels, targets
+00:06 +25: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet landscape 960 x 600, light, 100 %: no overflow, labels, targets
+00:06 +26: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet landscape 960 x 600, light, 200 %: no overflow, labels, targets
+00:06 +27: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet landscape 960 x 600, dark, 100 %: no overflow, labels, targets
+00:06 +28: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet landscape 960 x 600, dark, 200 %: no overflow, labels, targets
+00:06 +29: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 1100 x 800, light, 100 %: no overflow, labels, targets
+00:06 +30: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 1100 x 800, light, 200 %: no overflow, labels, targets
+00:07 +31: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 1100 x 800, dark, 100 %: no overflow, labels, targets
+00:07 +32: gate A7 layout: Sign in, Create account, Profile, Settings at five windows, light and dark, 100 and 200 % tablet 1100 x 800, dark, 200 %: no overflow, labels, targets
+00:07 +33: release logs: a private value is never written, in the console or the bundle
+00:07 +34: Profile: the photo is picked, redrawn and shown; Delete account removes it with the account
+[auth] account removed from this device
+[auth] signed out
+00:07 +35: (tearDownAll)
+00:07 +35: All tests passed!

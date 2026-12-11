@@ -1,0 +1,56 @@
+# Release APK of phase A7 (the last build: the reminder allowed while idle, owner's decision 20 Nov 2026), read 2026-11-20T14:53Z with aapt2 37.0.0
+# ligowsky_flutter/app/build/app/outputs/flutter-apk/app-release.apk, 63050467 bytes, sha256 c03d814396c3ae4de65d59292b83c2012c3c4f91e39949640c199833a2df8c78
+
+$ aapt2 dump permissions app-release.apk
+package: com.yugan.ligowsky
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.USE_BIOMETRIC'
+permission: com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+
+$ aapt2 dump badging app-release.apk | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|application-label)"
+package: name='com.yugan.ligowsky' versionCode='1' versionName='1.0.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.USE_BIOMETRIC'
+uses-permission: name='com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'LIGOWSKY'
+
+$ aapt2 dump xmltree --file AndroidManifest.xml app-release.apk  (components: element, name, exported)
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" (Raw: "com.yugan.ligowsky.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+          E: activity (line=66)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.MainActivity" (Raw: "com.yugan.ligowsky.MainActivity")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="io.flutter.embedding.android.NormalTheme" (Raw: "io.flutter.embedding.android.NormalTheme")
+          E: provider (line=97)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.core.content.FileProvider" (Raw: "androidx.core.content.FileProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+          E: receiver (line=117)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.yugan.ligowsky.trap_platform.ReminderReceiver" (Raw: "com.yugan.ligowsky.trap_platform.ReminderReceiver")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.window.extensions" (Raw: "androidx.window.extensions")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.window.sidecar" (Raw: "androidx.window.sidecar")
+          E: provider (line=128)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.startup.InitializationProvider" (Raw: "androidx.startup.InitializationProvider")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=false
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.lifecycle.ProcessLifecycleInitializer" (Raw: "androidx.lifecycle.ProcessLifecycleInitializer")
+                A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.ProfileInstallerInitializer" (Raw: "androidx.profileinstaller.ProfileInstallerInitializer")
+          E: receiver (line=140)
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.ProfileInstallReceiver" (Raw: "androidx.profileinstaller.ProfileInstallReceiver")
+            A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.INSTALL_PROFILE" (Raw: "androidx.profileinstaller.action.INSTALL_PROFILE")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.SKIP_FILE" (Raw: "androidx.profileinstaller.action.SKIP_FILE")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.SAVE_PROFILE" (Raw: "androidx.profileinstaller.action.SAVE_PROFILE")
+                    A: http://schemas.android.com/apk/res/android:name(0x01010003)="androidx.profileinstaller.action.BENCHMARK_OPERATION" (Raw: "androidx.profileinstaller.action.BENCHMARK_OPERATION")
+
+$ ... | grep -ciE "E: service|foregroundServiceType|FOREGROUND_SERVICE"
+0

@@ -1,0 +1,241 @@
+
+==== flutter --version (pinned to 3.50.0 by pubspec.yaml)
+Flutter 3.50.0 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision ab2912035e (10 days ago) • 2026-11-09 08:50:21 -0800
+Engine • hash bf601093ad255aaf5c6d0fc5c4f9acfa60943b2a (revision 371f77202a) (10 days ago) • 2026-11-09 15:57:36.000Z
+Tools • Dart 3.14.0 • DevTools 2.61.0
+
+==== flutter pub get --enforce-lockfile
+Resolving dependencies...
+Downloading packages...
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.15 available)
+Got dependencies!
+2 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+
+==== dart format --set-exit-if-changed
+Formatted 57 files (0 changed) in 0.13 seconds.
+
+==== dart analyze --fatal-infos
+Analyzing app, packages, tool, test...
+No issues found!
+
+==== flutter analyze (whole workspace)
+Analyzing ligowsky_flutter...                                   
+No issues found! (ran in 1.4s)
+
+==== hard-coded colours, fonts and sizes outside trap_design
+check_hardcoded: 27 files in 7 folders, no hard-coded colours, fonts or sizes
+
+==== flutter test: workspace tools
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: hard-coded colours are found
+00:00 +1: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: hard-coded fonts are found
+00:00 +2: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: hard-coded sizes are found
+00:00 +3: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: tokens, zero, infinity and factors of a token pass
+00:00 +4: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: comments and strings are not code
+00:00 +5: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: findings carry file, line, kind and the code
+00:00 +6: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +7: <project>/ligowsky/ligowsky_flutter/test/check_hardcoded_test.dart: the workspace is clean: app/lib and every package except trap_design
+00:00 +8: <project>/ligowsky/ligowsky_flutter/test/lcov_summary_test.dart: the script exits 1 under the minimum, 0 at or over it, 2 without a file
+00:01 +9: <project>/ligowsky/ligowsky_flutter/test/lcov_summary_test.dart: the script exits 1 under the minimum, 0 at or over it, 2 without a file
+00:02 +10: All tests passed!
+
+==== flutter test: app
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/test/gallery_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: dark 360 dp: phone, one column, no overflow
+00:00 389:49 +9: <project>/ligowsky/ligowsky_flutter/test/lcov_summary_test.dart: the script exits 1 under the minimum, 0 at or over it, 2 without a file - did not complete [E]
+389:49 +9: Some tests failed.
+
+Failing tests:
+  <project>/ligowsky/ligowsky_flutter/test/lcov_summary_test.dart: the script exits 1 under the minimum, 0 at or over it, 2 without a file (did not complete)
+ystem is on the gallery
+00:01 +10: phone: the bottom nav selects, More opens its menu, buttons count taps
+00:01 +11: (tearDownAll)
+00:01 +11: All tests passed!
+
+==== flutter test: packages/trap_audio (empty until its phase, no tests yet)
+
+==== flutter test --coverage: packages/trap_core
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testResultsDirectionStationAndBlocks
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testLostTrapsWorstFirst
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testTimingLeavesOutMisTriggers
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testBreaksMatchTheBreakDistance
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testBreakPointAgreesWithDistance
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: AnalysisReportTests testScopes
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/analysis_report_test.dart: RoundTitleTests testTitleUsesTheRangeCode
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.number follows the Swift rules outside the usual range
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed prints the exact binary value
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: number text JSText.fixed agrees with toStringAsFixed on a spread of values
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakDistanceMatchesWebApp
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testBreakDistanceMatchesWebApp
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStationsFromEveryStartingPosition
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testAnalysisMatchesWebApp
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testAnalysisMatchesWebApp
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: copies and equality small value types compare by value
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testStagesEliminationAndUndo
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testSessionIdsMatchWebApp
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: copies and equality snapshots and undo entries compare by value
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testMedalsAfterThirty
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testMedalsAfterThirty
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: errors every RoundSessionError has a message
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/document_and_export_test.dart: DocumentAndExportTests testNewRoundHasWebAppShapes
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsRoundTests testCodableRoundTrip
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: errors every ValidationIssue has a message
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testOneFinalEveryStage
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges what is not JSON is refused, not written
+00:00 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/finals_round_test.dart: FinalsAnalysisTests testEliminatedEarlyAndSeveralFinals
+00:00 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges keys are sorted, and the pretty form reads back the same
+00:00 +37: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges nulls and wrong types in a document
+00:00 +38: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: round document edges dates and ids
+00:00 +39: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves next, previous and select wrap and reopen
+00:00 +40: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves the session works on its own copy of the round
+00:00 +41: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves skip, re-time and timing outside the round
+00:00 +42: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves NO TARGET on a complete round reopens it, and undo completes it again
+00:00 +43: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: RoundSession moves undo of the entry that completed the round reopens it
+00:00 +44: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: break distance edges settings as JSON, with the keys Swift writes
+00:00 +45: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: break distance edges what cannot be computed is null
+00:00 +46: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: exports and reports a NO TARGET press alone makes a CSV row; an empty target does not
+00:00 +47: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: exports and reports report scope titles
+00:00 +48: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: every Swift test of TrapCoreTests has a Dart twin of the same name
+00:00 +49: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: every Swift test of TrapCoreTests has a Dart twin of the same name
+00:00 +50: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: every Swift test of TrapCoreTests has a Dart twin of the same name
+AnalysisReportTests.swift 7 = analysis_report_test.dart 7
+DocumentAndExportTests.swift 8 = document_and_export_test.dart 8
+FinalsRoundTests.swift 7 = finals_round_test.dart 7
+ResultTimingTests.swift 5 = result_timing_test.dart 5
+RoundSessionTests.swift 6 = round_session_test.dart 6
+SchemeAndRuleTests.swift 3 = scheme_and_rule_test.dart 3
+TrapAnalysisTests.swift 3 = trap_analysis_test.dart 3
+ValidationAndPerformanceTests.swift 9 = validation_and_performance_test.dart 9
+Swift tests 48, Dart twins 48
+00:00 +51: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: finals edges JSON has the shape of the Swift Codable
+00:00 +52: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: trap_core imports nothing but dart:core, dart:convert, dart:math and dart:typed_data
+00:00 +53: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/gate_test.dart: trap_core imports nothing but dart:core, dart:convert, dart:math and dart:typed_data
+19 files in lib; libraries imported: dart:convert, dart:math, dart:typed_data
+00:00 +54: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/dart_only_test.dart: finals edges analysis of no final, and a final still running
+00:00 +55: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testAveragesPerResult
+00:00 +56: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testAcrossRoundsAndInAnalysisReport
+00:00 +57: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testNoTimesGivesNil
+00:00 +58: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: ResultTimingTests testSecondShotAfterAHitIsKeptApart
+00:00 +59: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/result_timing_test.dart: AfterHitAnalyticsTests testAnalysisReportLeavesAfterHitShotsOut
+00:00 +60: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testStartGuardsSetup
+00:00 +61: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testEntryAdvancesAndCompletes
+00:00 +62: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testStationQuotaGuard
+00:00 +63: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testNoTargetAndUndo
+00:00 +64: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testUndoStackIsBounded
+00:00 +65: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/round_session_test.dart: RoundSessionTests testInitFromExistingRound
+00:00 +66: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/scheme_and_rule_test.dart: SchemeAndRuleTests testSchemesMatchWebApp
+00:00 +67: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/scheme_and_rule_test.dart: SchemeAndRuleTests testRoundRulesMatchWebApp
+00:00 +68: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/scheme_and_rule_test.dart: SchemeAndRuleTests testStationOrder
+00:00 +69: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testTrapAnalysisMatchesWebApp
+00:00 +70: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testSolve3AndHelpers
+00:00 +71: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/trap_analysis_test.dart: TrapAnalysisTests testFixedMatchesJavaScriptToFixed
+00:00 +72: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testCleanRoundHasNoIssues
+00:01 +73: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testIssuesAreFound
+00:01 +74: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testSanitizedFixesWhatItCan
+00:01 +75: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testCSVFormulaInjectionIsNeutralised
+00:01 +76: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testSafeIntegersAndSharedEnums
+00:01 +77: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testDisplayError
+00:01 +78: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testAnalysisOfAThousandRoundsIsFast
+analysis of 1000 rounds: 18.1 ms average of 10 runs
+00:01 +79: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testCSVOfAThousandRoundsIsFast
+CSV of 1000 rounds: 72.5 ms average of 10 runs
+00:01 +80: <project>/ligowsky/ligowsky_flutter/packages/trap_core/test/validation_and_performance_test.dart: ValidationAndPerformanceTests testDocumentRoundTripIsFast
+document round trip of 200 rounds: 9.8 ms average of 10 runs
+00:02 +81: All tests passed!
+
+==== line coverage of packages/trap_core (minimum 90 %)
+100.0 %    93 / 93    lib/src/analysis.dart
+100.0 %   200 / 200   lib/src/analysis_report.dart
+100.0 %   105 / 105   lib/src/break_distance.dart
+100.0 %    26 / 26    lib/src/csv_export.dart
+100.0 %     9 / 9     lib/src/direction.dart
+100.0 %    17 / 17    lib/src/errors.dart
+100.0 %    65 / 65    lib/src/finals_analysis.dart
+ 99.4 %   170 / 171   lib/src/finals_round.dart
+100.0 %    46 / 46    lib/src/result_timing.dart
+100.0 %    98 / 98    lib/src/round.dart
+100.0 %   122 / 122   lib/src/round_document.dart
+100.0 %   106 / 106   lib/src/round_rules.dart
+100.0 %   167 / 167   lib/src/round_session.dart
+100.0 %    34 / 34    lib/src/schemes.dart
+100.0 %    42 / 42    lib/src/session_id.dart
+100.0 %    80 / 80    lib/src/shared.dart
+100.0 %   238 / 238   lib/src/trap_analysis.dart
+100.0 %   102 / 102   lib/src/validation.dart
+ 99.9 %  1720 / 1721  total
+
+==== flutter test: packages/trap_data (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_design
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: width classes: phone under 600, small tablet 600 to 1099, large tablet from 1100
+00:00 +1: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: layout values per class
+00:00 +2: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: AdaptiveSplit needs a phone-width master column
+00:00 +3: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/breakpoints_test.dart: phone shows the master alone
+00:00 +4: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +5: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +6: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: light: every text token is at least 4.5:1 on its backgrounds
+light: 36 pairs, lowest 4.53:1 (onDestructive on destructive)
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +7: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: dark: every text token is at least 4.5:1 on its backgrounds
+dark: 36 pairs, lowest 4.83:1 (onDestructive on destructive)
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +8: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/contrast_test.dart: the table is written to build/contrast-table.md
+light: targetNumber on surface 4.18:1 (not used there, not asserted)
+light: stationNumber on surface 4.57:1 (not used there, not asserted)
+dark: targetNumber on surface 12.58:1 (not used there, not asserted)
+dark: stationNumber on surface 10.92:1 (not used there, not asserted)
+00:00 +9: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +10: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +11: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +12: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +13: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +14: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/token_test.dart: the table is written to build/token-table.md
+tokens 111, same value 111, different 0
+00:00 +15: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme bwThemeData carries the palette of its brightness
+00:00 +16: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme without the extension BW.of follows the theme brightness
+00:00 +17: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme lerp ends at the two palettes
+00:00 +18: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme shadows double the Swift radius for Flutter and tint it
+00:00 +19: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: theme weights above 600 fall back to SemiBold, below 500 to Regular
+00:00 +20: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons every button has a 48 dp tap target; the drawn sizes are the tokens
+00:00 +21: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons tap, Enter and Space call onPressed; a disabled button does nothing
+00:00 +22: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons semantics: a button with its label, enabled or not
+00:00 +23: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons pressed: shrinks to 0.98, fades to 0.9
+00:00 +24: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: buttons pressed: no shrink under reduced motion, fades to 0.9
+00:00 +25: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: text scale at 200 % buttons, chips, tiles, fields and the table lay out without overflow
+00:00 +26: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: text scale fixed text ignores the text scale
+00:00 +27: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label title on the centre line with the control on the right edge while both fit
+00:00 +28: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label left-aligned when asked
+00:00 +29: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label the control drops below the title when they do not fit
+00:00 +30: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: section label it is a header for screen readers
+00:00 +31: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav tapping an item selects it; the selected one is marked for screen readers
+00:00 +32: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav More opens a menu; the slot takes the open item's title
+00:00 +33: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: bottom nav every slot is at least 48 dp; labels stop growing at 130 % text
+00:00 +34: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: ink panel and table the panel is black with white text in both themes
+00:00 +35: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: ink panel and table rows are zebra; fixed-width columns keep their width
+00:01 +36: <project>/ligowsky/ligowsky_flutter/packages/trap_design/test/components_test.dart: (tearDownAll)
+00:01 +36: All tests passed!
+
+==== flutter test: packages/trap_platform (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_reports (empty until its phase, no tests yet)
+
+==== flutter test: packages/trap_weather (empty until its phase, no tests yet)
+
+==== all steps passed
+exit 0

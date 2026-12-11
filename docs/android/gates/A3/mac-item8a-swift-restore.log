@@ -1,0 +1,22 @@
+# mac-notes item 8 (a): a Dart-made backup restored by the Swift code (30 Nov 2026, Xcode 27.2, Swift 6.4.2)
+$ cd ligowsky_flutter/packages/trap_data && dart run tool/make_backup.dart
+../../build/a3/dart-made.trapbackup.json: 12 rounds, 2 finals, 38965 characters
+rounds: r1abc r2abc r3abc r4abc r5abc r6abc r7abc m00000 m00001 m00002 m00003 m00004
+finals: fdart1 Gold 26/30, fdart2 5th–6th 8/15
+
+$ swift test --package-path Packages/TrapData --filter A3Item8TemporaryTests   # the temporary test of mac-notes "Item 8 (a)", file A3Item8TemporaryTests.swift (not committed)
+Building for debugging...
+Build complete! (0.63 secs)
+Test Suite 'Selected tests' started at 1948-09-09 08:18:27.044.
+Test Suite 'TrapDataTests.xctest' started at 1948-09-09 08:18:27.045.
+Test Suite 'A3Item8TemporaryTests' started at 1948-09-09 08:18:27.045.
+Test Case '-[TrapDataTests.A3Item8TemporaryTests testDartBackupRestores]' started.
+Test Case '-[TrapDataTests.A3Item8TemporaryTests testDartBackupRestores]' passed (0.010 seconds).
+Test Suite 'A3Item8TemporaryTests' passed at 1948-09-09 08:18:27.055.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'TrapDataTests.xctest' passed at 1948-09-09 08:18:27.055.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.010 (0.010) seconds
+Test Suite 'Selected tests' passed at 1948-09-09 08:18:27.055.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.010 (0.011) seconds
+A3-8 12 added, 0 replaced, 0 already present. 1 with values to check. ["r6abc": ["Station 2 has more of one direction than the rule allows."]]
+A3-8 finals ["fdart1 Optional(TrapCore.FinalsFinish.gold) hits 26 shot 30", "fdart2 Optional(TrapCore.FinalsFinish.eliminated(after: 15)) hits 8 shot 15"]

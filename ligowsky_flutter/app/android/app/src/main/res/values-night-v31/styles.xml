@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 and later draw their own launch screen (the app icon on a plain ground). "Night" here is the
+         app's own night mode, which the app sets from its Dark theme setting (trap_platform, `setLaunchDark`), so
+         this dark ground shows only when the app itself is dark and flows into the logo animation (ADR-029). -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/launch_background_dark</item>
+        <item name="android:windowSplashScreenBackground">@color/launch_background_dark</item>
+        <!-- the launcher icon with a light crosshair: the dark grey one is lost on black -->
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launch_dark</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>

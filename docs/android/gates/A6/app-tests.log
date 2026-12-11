@@ -1,0 +1,86 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart
+00:00 +0: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds: the first screen is one page of 60 summaries and a count; no round is loaded
+00:00 +1: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time search and filters go to the query, and each change starts again at the first page
+00:00 +2: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time an answer that arrives after a newer request is dropped
+00:00 +3: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time delete reads the one round it removes, and Undo puts it back
+00:00 +4: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +4: <project>/ligowsky/ligowsky_flutter/app/test/gate_test.dart: every Swift test of TrapAppTests that belongs to phases A5 and A6 has a Dart twin of the same name
+RecordFlowTests.swift 9 = record_flow_test.dart 9
+TrapAppTests.swift 4 = trap_app_test.dart 4
+MachineLabelTests.swift 5 = machine_label_test.dart 5
+AuthAndHomeTests.swift (HomeStatsTests) 2 = home_stats_test.dart 2; its other 20 tests are sign-in, phase A7
+ReportExportRun.swift 1 = report_export_run_test.dart 1
+Swift tests of phases A5 and A6 21, Dart twins 21; Swift tests left for A7 20
+00:00 +5: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +6: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +7: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +8: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +9: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +10: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+00:00 +11: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 1: the Rounds list reads summaries, a page at a time 2,000 rounds in the database on this PC: the first page, timed (a PC reading, not the phone)
+A6 row 1, this PC: first page of 2,000 rounds (60 summaries + count), median of 5: 0.7 ms; fastest 0.4 ms
+00:00 +12: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +12: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: gate A6 row 2: the CSV each fixture round exported through the share button is the fixture CSV, byte for byte
+A6 row 2: 7 fixture rounds exported; each file equals rounds.json[n].csv byte for byte
+00:00 +13: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +14: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +15: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +15: <project>/ligowsky/ligowsky_flutter/app/test/report_export_run_test.dart: testWriteAllAnalysisPDFs
+testWriteAllAnalysisPDFs: 16 PDFs written, pages 14 14 14 14 14 14 5 5 5 5 1 1 1 1 1 1
+00:00 +16: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +17: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +18: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +19: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +20: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +21: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:00 +22: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +23: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +24: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +25: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +26: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +26: <project>/ligowsky/ligowsky_flutter/app/test/library_test.dart: finals a final that cannot be written is said in a line
+final not saved: FileSystemException
+00:01 +27: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +28: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list 200 rounds: a page of summaries, more as the list scrolls, and no full round is loaded
+00:01 +29: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list search, the three filters, delete with Undo, and an empty list is a line of text
+00:01 +30: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list a round opens its page with the scorecard; back closes it; Open in Record opens it there
+00:02 +31: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the round shared from its page: image, PDF and CSV are offered, and the file is made
+00:07 +32: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 1 on the screen: the Rounds list the Data card: backup, CSV of everything, import with its result as a line
+00:12 +33: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen analysis.json set 0, "six full scheme 2 + partial + other scheme + untimed"
+00:12 +34: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen analysis.json set 1, "two rounds, no fit"
+00:12 +35: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen analysis.json set 2, "empty"
+00:12 +36: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen analysis.json set 3, "other scheme only"
+A6 row 5 finding: set 3 trap 12: the screen shows 0.768 s, the page 0.769 s (fixture avg 0.7685000000000001)
+00:13 +37: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen filters, scope, the tables and the PDF of what is on the screen
+00:16 +38: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 5: every number on the Analysis screen Finals: every final, the latest, one final with its strip; the PDF
+00:19 +39: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 7: the schemes all 10 schemes × 15 machines show the fixture values
+A6 row 7: 150 machines (10 schemes × 15) compared with schemes.json on the Schemes screen
+00:19 +40: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 8: a final through the buttons Type → Finals, range data, 30 targets with every stage, Gold, share, and it is in Rounds
+00:22 +41: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 8: a final through the buttons eliminated at a stage: the place, and the rest of the strip dimmed
+00:23 +42: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 100 %
+00:23 +43: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, dark, text 200 %
+00:24 +44: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, light, text 100 %
+00:24 +45: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone 360 x 800, light, text 200 %
+00:24 +46: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, dark, text 100 %
+00:25 +47: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, dark, text 200 %
+00:25 +48: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, light, text 100 %
+00:26 +49: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text phone landscape 800 x 360, light, text 200 %
+00:26 +50: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, dark, text 100 %
+00:26 +51: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, dark, text 200 %
+00:27 +52: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, light, text 100 %
+00:27 +53: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 600 x 960, light, text 200 %
+00:27 +54: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, dark, text 100 %
+00:28 +55: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, dark, text 200 %
+00:28 +56: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 100 %
+00:28 +57: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet landscape 960 x 600, light, text 200 %
+00:29 +58: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, dark, text 100 %
+00:29 +59: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, dark, text 200 %
+00:29 +60: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, light, text 100 %
+00:30 +61: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text tablet 1100 x 800, light, text 200 %
+00:30 +62: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text every control of the new screens is at least 48 dp high and wide, and has a label on its own node
+00:30 +63: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: gate A6 row 10: every new screen at every size, light and dark, at 100 % and 200 % text Reduce Motion: the new screens draw and answer with animations off
+00:30 +64: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: the Timer offers the round audio it saved, and shares that file
+00:31 +65: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: a backup written by this app names its format and version
+00:31 +66: <project>/ligowsky/ligowsky_flutter/app/test/a6_screens_test.dart: (tearDownAll)
+00:31 +66: All tests passed!
+app exit 0

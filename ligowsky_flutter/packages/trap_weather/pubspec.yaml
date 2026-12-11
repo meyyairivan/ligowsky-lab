@@ -1,0 +1,20 @@
+name: trap_weather
+description: "LIGOWSKY Android: Weather: Open-Meteo client, sky and wind mapping, the fill rules, one-shot location interface (mirrors TrapWeather)."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+# No pub.dev package: dart:io's HttpClient is the HTTP client (phase A7, owner's decision 20 Nov 2026).
+dependencies:
+  trap_io:
+    path: ../trap_io
+  trap_core:
+    path: ../trap_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0

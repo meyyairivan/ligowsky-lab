@@ -1,0 +1,21 @@
+name: trap_data
+description: "LIGOWSKY Android: Storage: repository, summaries, saveMany, backup, 7.x importer, finals store (mirrors TrapData)."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  drift: 2.35.4 # exact; audited in docs/android/packages.md
+  sqlite3: 3.9.1 # exact; audited in docs/android/packages.md
+  trap_io:
+    path: ../trap_io
+  trap_core:
+    path: ../trap_core
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0

@@ -1,0 +1,75 @@
+==== 1. LIGOWSKY_KEY_PROPERTIES not set: flutter build apk --release
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+LIGOWSKY release signing: LIGOWSKY_KEY_PROPERTIES is not set. Point it at your key.properties outside the repository. A release is never signed with the debug key. See docs/android/release.md.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 4s
+Running Gradle task 'assembleRelease'...                            4.8s
+Gradle task assembleRelease failed with exit code 1
+exit 1
+
+==== 2. LIGOWSKY_KEY_PROPERTIES names a file that does not exist: flutter build apk --release
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+LIGOWSKY release signing: LIGOWSKY_KEY_PROPERTIES names C:/Users/admin/AppData/Local/Temp/claude/0248804d6b510979/f93a2f6e-ee25-4059-aa50-936348a98441/scratchpad/throwaway-key/no-such-key.properties, which is not a file. A release is never signed with the debug key. See docs/android/release.md.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1s
+Running Gradle task 'assembleRelease'...                         1,768ms
+Gradle task assembleRelease failed with exit code 1
+exit 1
+
+==== 3. key.properties inside the repository (dummy values, removed after): flutter build apk --release
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+LIGOWSKY release signing: key.properties (<project>/ligowsky/ligowsky_flutter/app/build/inside-repo-key.properties) is inside the repository (<project>\ligowsky). Move it outside. A release is never signed with the debug key. See docs/android/release.md.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1s
+Running Gradle task 'assembleRelease'...                         1,766ms
+Gradle task assembleRelease failed with exit code 1
+exit 1
+
+==== 4. key.properties outside the repository naming a keystore that does not exist: flutter build apk --release
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+LIGOWSKY release signing: the keystore named in key.properties (C:\Users\admin\AppData\Local\Temp\claude\0248804d6b510979\f93a2f6e-ee25-4059-aa50-936348a98441\scratchpad\throwaway-key\missing.jks) is not a file. A release is never signed with the debug key. See docs/android/release.md.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1s
+Running Gradle task 'assembleRelease'...                         1,935ms
+Gradle task assembleRelease failed with exit code 1
+exit 1

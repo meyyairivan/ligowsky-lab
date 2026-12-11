@@ -1,0 +1,34 @@
+name: trap_reports
+description: "LIGOWSKY Android: Reports: scorecard, analysis and finals PDF/PNG, exporter factory (mirrors TrapReports)."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+# No pub.dev package (phase A6, owner's decision of 20 Nov 2026): the PDF is written by lib/src/pdf_render.dart, the
+# PNG by dart:ui, the charts are drawn by hand. See docs/android/packages.md.
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.11.1 # exact; audited in docs/android/packages.md
+  trap_io:
+    path: ../trap_io
+  trap_core:
+    path: ../trap_core
+  trap_data:
+    path: ../trap_data
+  trap_design:
+    path: ../trap_design
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  uses-material-design: true
+  # A byte-identical copy of Packages/TrapReports/Sources/TrapReports/Resources/ligowsky-logo.png.
+  assets:
+    - assets/ligowsky-logo.png

@@ -1,0 +1,15 @@
+# Mac Session 3, 29 Nov 2026: mac-notes item 17, the average first shot of trap 12, set "other scheme only" of analysis.json, scheme 7
+# Temporary tests, removed afterwards: Packages/TrapCore/Tests/TrapCoreTests/TempPrintForAndroidTests.swift and
+# ligowsky_flutter/packages/trap_core/test/temp_print_test.dart.
+
+$ cd Packages/TrapCore && swift test --filter TempPrintForAndroidTests/testPrintTrap12AverageForAndroid
+# the Analysis screen's path: fetchAll (newest first), then ReportScope.apply (oldest first), then AnalysisReport
+A6-17 screen path: rounds ["r5abc", "rmabc"] trap 12 times [0.648, 0.822, 0.857, 0.747] avg 0.76849999999999996 fixed3 0.768
+# Analysis.trapAnalysis on the rounds in the fixture's order (what the golden test and the 7.0.7 page use)
+A6-17 trapAnalysis(fixture order) 12 times [0.857, 0.747, 0.648, 0.822] avg 0.76850000000000007 fixed3 0.769
+	 Executed 1 test, with 0 failures (0 unexpected)
+
+$ cd ligowsky_flutter/packages/trap_core && flutter test test/temp_print_test.dart
+DART trap 12 times [0.857, 0.747, 0.648, 0.822] avg 0.7685000000000001 fixed3 0.769
+DART reversed times [0.648, 0.822, 0.857, 0.747] avg 0.7685 fixed3 0.768
+00:00 +1: All tests passed!

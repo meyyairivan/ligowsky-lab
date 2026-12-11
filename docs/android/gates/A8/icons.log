@@ -1,0 +1,23 @@
+source <project>\ligowsky\LIGOWSKY\Assets.xcassets\AppIcon.appiconset\AppIcon-1024.png
+sha256 433c4862b4c04362c2fe941a6238b3292486e2ca9d635177e901770ebad21b58
+background #FFFFFF
+ligowsky_flutter/app/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png (108, 108)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.png (108, 108)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png (48, 48)
+ligowsky_flutter/packages/trap_platform/android/src/main/res/drawable-mdpi/ligowsky_stat_reminder.png (24, 24)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png (162, 162)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.png (162, 162)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png (72, 72)
+ligowsky_flutter/packages/trap_platform/android/src/main/res/drawable-hdpi/ligowsky_stat_reminder.png (36, 36)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png (216, 216)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png (216, 216)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png (96, 96)
+ligowsky_flutter/packages/trap_platform/android/src/main/res/drawable-xhdpi/ligowsky_stat_reminder.png (48, 48)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png (324, 324)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png (324, 324)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png (144, 144)
+ligowsky_flutter/packages/trap_platform/android/src/main/res/drawable-xxhdpi/ligowsky_stat_reminder.png (72, 72)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png (432, 432)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png (432, 432)
+ligowsky_flutter/app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png (192, 192)
+ligowsky_flutter/packages/trap_platform/android/src/main/res/drawable-xxxhdpi/ligowsky_stat_reminder.png (96, 96)

@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # Nothing CI builds or tests reads these; a push that changes only them skips the 20-minute run.
+    paths-ignore:
+      - 'docs/**'
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fixtures-current:
+    name: Golden fixtures match the JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node Tools/golden/generate.js Tools/golden/reference/index-7.0.7.html Packages/TrapCore/Tests/TrapCoreTests/Fixtures
+      - run: git diff --exit-code -- Packages/TrapCore/Tests/TrapCoreTests/Fixtures
+
+  packages-macos:
+    name: swift test (TrapCore, TrapData, TrapWeather)
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s /Applications/Xcode.app
+      - run: swift --version
+      - name: TrapCore
+        shell: bash
+        run: swift test --package-path Packages/TrapCore --parallel 2>&1 | tee "$RUNNER_TEMP/TrapCore.log"
+      - name: TrapData
+        shell: bash
+        run: swift test --package-path Packages/TrapData 2>&1 | tee "$RUNNER_TEMP/TrapData.log"
+      - name: TrapWeather
+        shell: bash
+        run: swift test --package-path Packages/TrapWeather 2>&1 | tee "$RUNNER_TEMP/TrapWeather.log"
+      # Annotations are readable without signing in, unlike job logs; repeat the failing lines there.
+      - name: Annotate test failures
+        if: failure()
+        shell: bash
+        run: |
+          lines=$(grep -hE "error:|failed|Fatal error" "$RUNNER_TEMP"/*.log | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=swift test failures::${lines:-no error lines found}"
+
+  ios:
+    name: iOS build and simulator tests
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s /Applications/Xcode.app
+      - name: App builds (native root from the TrapApp package)
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/App.log" | xcpretty
+      - name: TrapPlatform tests (iOS only package)
+        if: success() || failure()          # run every package so one CI run shows every error
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          cd Packages/TrapPlatform
+          xcodebuild -scheme TrapPlatform -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapPlatform.log" | xcpretty
+      - name: ShotTimer tests (iOS only package)
+        if: success() || failure()          # run every package so one CI run shows every error
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          cd Packages/ShotTimer
+          xcodebuild -scheme ShotTimer -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/ShotTimer.log" | xcpretty
+      - name: TrapReports tests (iOS only package)
+        if: success() || failure()          # run every package so one CI run shows every error
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          cd Packages/TrapReports
+          xcodebuild -scheme TrapReports -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapReports.log" | xcpretty
+      - name: TrapApp tests (screens, models, timing flow)
+        if: success() || failure()          # run every package so one CI run shows every error
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          cd Packages/TrapApp
+          xcodebuild -scheme TrapApp -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapApp.log" | xcpretty
+      - name: TrapDesign tests (the logo's opening animation, ADR-029)
+        if: success() || failure()          # run every package so one CI run shows every error
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          (cd Packages/TrapDesign && xcodebuild -scheme TrapDesign -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapDesign.log" | xcpretty)
+      - name: UI test (range flow through the scripted timer, demo mode)
+        if: success() || failure()
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
+            -destination 'platform=iOS Simulator,name=iPhone 16' -only-testing:LIGOWSKYUITests \
+            CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/UITests.log" | xcpretty
+      - name: Annotate simulator test failures
+        if: failure()
+        shell: bash
+        run: |
+          lines=$(grep -hE "error:|failed|Fatal error" "$RUNNER_TEMP"/*.log 2>/dev/null | sort -u | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=simulator test failures::${lines:-no error lines found}"
+
+  # Android (Flutter, ADR-019), phase A1: format, analyze, the hard-coded-value check, every package's tests and a
+  # debug APK. The steps live in ligowsky_flutter/tool/ci.sh so the same check runs locally.
+  flutter-android:
+    name: Flutter (Android) format, analyze, tests, debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FLUTTER_VERSION: 3.50.0          # pinned; the same value as `environment: flutter:` in ligowsky_flutter/pubspec.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Flutter ${{ env.FLUTTER_VERSION }} (from the Flutter repository, no third-party action)
+        shell: bash
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: No analytics from the tools
+        run: flutter --disable-analytics && dart --disable-analytics
+      - name: Format, analyze, hard-coded-value check, tests, debug APK
+        shell: bash
+        run: bash ligowsky_flutter/tool/ci.sh 2>&1 | tee "$RUNNER_TEMP/flutter-ci.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ligowsky-debug-apk
+          path: ligowsky_flutter/app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+      - name: Annotate failures
+        if: failure()
+        shell: bash
+        run: |
+          lines=$(grep -hE "error|\[E\]|FAILED|Some tests failed|hard-coded" "$RUNNER_TEMP/flutter-ci.log" 2>/dev/null | head -60 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Flutter checks::${lines:-no error lines found}"
+

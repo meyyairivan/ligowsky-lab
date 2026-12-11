@@ -1,0 +1,13 @@
+name: trap_core
+description: "LIGOWSKY Android: Pure Dart round logic: rules, schemes, codec, break distance, CSV, analysis, finals, validation (mirrors TrapCore)."
+publish_to: none
+version: 1.0.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: 6.0.0

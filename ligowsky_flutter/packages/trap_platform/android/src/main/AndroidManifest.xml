@@ -1,0 +1,20 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Phase A7, the owner's agreed list (20 Nov 2026). INTERNET, for the weather fill, is declared by the app
+         itself (app/android/app/src/main/AndroidManifest.xml), beside the code that uses it. -->
+
+    <!-- The network the weather fill would use: reachable, metered, Data Saver. No dialog. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- One rough position for the weather, kilometre accuracy. Asked at the first weather action, never at
+         launch; no fine (GPS) location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <!-- The reminder for an unfinished round (Android 13 and later ask). Asked at the first target of a round. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <application>
+        <!-- Posts the unfinished-round reminder when its alarm goes off. Not exported: only this app's own alarm
+             can reach it. -->
+        <receiver
+            android:name="com.arthagnanam.ligowsky.trap_platform.ReminderReceiver"
+            android:exported="false"/>
+    </application>
+</manifest>

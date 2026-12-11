@@ -1,0 +1,73 @@
+00:00 +0: loading <project>/ligowsky/ligowsky_flutter/app/integration_test/a7_test.dart
+Running Gradle task 'assembleDebug'...                              8.1s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,128ms
+00:00 +0: the real app: create account, sign out, sign in, delete account; the accounts file is sealed
+[auth] signed out
+A7 launch: Sign in shown, no permission asked by the app (a dialog would be a system window over it)
+[auth] account created
+A7 create account through the screen (PBKDF2 600,000 rounds in an isolate + Keystore write): 2479 ms
+A7 accounts file: /data/user/0/com.yugan.ligowsky/files/secrets/accounts.v1.bin, 403 bytes, sealed (no email, name, password or JSON keys in it); 12-byte IV ac2b179d143d60285ac56f92
+[auth] signed out
+[auth] sign-in failed inARow=1
+A7 before sign-in: signin.email holds 19 characters, equal to the account: true
+A7 before sign-in: signin.password holds 8 characters, equal to the account: true
+[auth] signed in
+A7 sign in (Keystore read + PBKDF2 600,000 rounds): 1249 ms
+[auth] account removed from this device
+[auth] signed out
+[auth] sign-in failed
+A7 delete account: signed out, and signing in again says the email or the password is wrong
+00:10 +1: the keystore box, the device facts, the network and the power readings on this device
+A7 keystore box: set, read back equal, removed
+A7 PBKDF2 600,000 rounds in an isolate on this device: 528 ms (this test build is JIT; the release build is compiled ahead of time)
+A7 device: Google sdk_gphone64_x86_64, Android 17 (API 37); app 1.0.0 (1); free 4250984448 bytes; last exits [2026-11-20T13:47:40.119Z closed by the user]
+A7 network: reachable true, metered false, Data Saver false, wifi; automatic fetch allowed true
+A7 power: level 1.0, unplugged, battery saver false, thermal nominal; advice normal
+00:13 +2: the support bundle on this device: device, build, audio line, storage, no personal data
+WARNING (drift): It looks like you've created the database class TrapDatabase multiple times. When these two databases use the same QueryExecutor, race conditions will occur and might corrupt the database. 
+Try to follow the advice at https://drift.simonbinder.eu/faq/#using-the-database or, if you know what you're doing, set driftRuntimeOptions.dontWarnAboutMultipleDatabases = true
+Here is the stacktrace from when the database was opened a second time:
+#0      GeneratedDatabase._handleInstantiated (package:drift/src/runtime/api/db_base.dart:96:30)
+#1      GeneratedDatabase._whenConstructed (package:drift/src/runtime/api/db_base.dart:73:12)
+#2      new GeneratedDatabase (package:drift/src/runtime/api/db_base.dart:64:5)
+#3      new TrapDatabase (package:trap_data/src/schema.dart)
+#4      new TrapDatabase.open (package:trap_data/src/schema.dart:104:7)
+#5      openApp (package:ligowsky/bootstrap.dart:80:56)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///<project>/ligowsky/ligowsky_flutter/app/integration_test/a7_test.dart:193:17)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#9      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+This warning will only appear on debug builds.
+[data] round saved round=secret-round-id range=Secret Range
+A7 support bundle (875 characters):
+LIGOWSKY support bundle
+Generated: 2026-11-20T13:47:56.499760Z
+App: LIGOWSKY 1.0.0 (1) Debug
+Device: Google sdk_gphone64_x86_64, Android 17 (API 37)
+Audio: Audio in: No input · 0 kHz · 0 ch · NO AUDIO
+Storage: store 74 KB, recordings 0 files Zero KB, free 4.25 GB
+Network: wifi
+Power: normal
+
+--- last exits ---
+2026-11-20T13:47:40.119Z closed by the user
+
+--- log, last 60 minutes ---
+2026-11-20T13:47:43.908917Z [auth] signed out
+2026-11-20T13:47:47.763382Z [auth] account created
+2026-11-20T13:47:49.807039Z [auth] signed out
+2026-11-20T13:47:51.186347Z [auth] sign-in failed inARow=1
+2026-11-20T13:47:52.465542Z [auth] signed in
+2026-11-20T13:47:53.286214Z [auth] account removed from this device
+2026-11-20T13:47:53.294450Z [auth] signed out
+2026-11-20T13:47:53.835323Z [auth] sign-in failed
+2026-11-20T13:47:56.496030Z [data] round saved round=<private> range=<private>
+A7 end of support bundle
+00:13 +3: (tearDownAll)
+00:13 +3: All tests passed!

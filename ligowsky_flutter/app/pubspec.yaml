@@ -1,0 +1,44 @@
+name: ligowsky
+description: "LIGOWSKY for Android: screens, models, TimingFlow, navigation (mirrors TrapApp). The shell, Home, Record and Timer since A5."
+publish_to: none
+version: 1.0.0+3
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: 1.11.1 # exact; audited in docs/android/packages.md
+  trap_audio:
+    path: ../packages/trap_audio
+  trap_io:
+    path: ../packages/trap_io
+  trap_core:
+    path: ../packages/trap_core
+  trap_data:
+    path: ../packages/trap_data
+  trap_design:
+    path: ../packages/trap_design
+  trap_platform:
+    path: ../packages/trap_platform
+  trap_reports:
+    path: ../packages/trap_reports
+  trap_weather:
+    path: ../packages/trap_weather
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test: # part of the Flutter SDK, pinned with it; dev only (docs/android/packages.md, phase A5)
+    sdk: flutter
+  flutter_lints: 6.0.0
+
+flutter:
+  uses-material-design: true
+  # The LIGOWSKY logo of Sign in and the splash, light and dark: byte-identical copies of the Swift asset
+  # Packages/TrapApp/Sources/TrapApp/Resources/Brand.xcassets/LigowskyLogo.imageset (docs/android/packages.md, A7).
+  assets:
+    - assets/brand/ligowsky-logo.png
+    - assets/brand/ligowsky-logo-dark.png
