@@ -148,7 +148,10 @@ void main() {
       expect(path('Kongunadu (KRC) / 3'), '/r/LIGOWSKY-LAB-Kongunadu-KRC-3-090507.m4a');
       expect(path(''), '/r/LIGOWSKY-LAB-round-090507.m4a');
       expect(path('../../etc'), '/r/LIGOWSKY-LAB--etc-090507.m4a', reason: 'no path can be made from a name');
-      expect(path('a', {'/r/LIGOWSKY-LAB-a-090507.m4a', '/r/LIGOWSKY-LAB-a-090507-2.m4a'}), '/r/LIGOWSKY-LAB-a-090507-3.m4a');
+      expect(
+        path('a', {'/r/LIGOWSKY-LAB-a-090507.m4a', '/r/LIGOWSKY-LAB-a-090507-2.m4a'}),
+        '/r/LIGOWSKY-LAB-a-090507-3.m4a',
+      );
       expect(RecordingFiles.jsonPath('/r/LIGOWSKY-LAB-a-090507.m4a'), '/r/LIGOWSKY-LAB-a-090507.json');
     });
 

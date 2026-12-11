@@ -96,6 +96,12 @@ SwiftTokens readSwiftTokens({String folder = swiftDesignFolder}) {
         tabular: bebas.group(3) != null,
       );
     }
+    final product = RegExp(r'^(\w+) \* (\d+(?:\.\d+)?)$').firstMatch(e);
+    if (product != null) {
+      // a multiple of another number in the same type: `readoutLargeSize = readoutSize * 4`
+      final base = double.tryParse(eval(scope, product.group(1)!, seen) ?? '');
+      return base == null ? null : num(base * double.parse(product.group(2)!));
+    }
     if (RegExp(r'^\w+$').hasMatch(e)) {
       // an alias of another token in the same type: `accent = brandBlue`, `hitFirst = success`
       final target = '$scope.$e';
@@ -111,7 +117,11 @@ SwiftTokens readSwiftTokens({String folder = swiftDesignFolder}) {
     if (notTokens.contains(key)) continue;
     final isDefault = key.contains('(');
     final scope = isDefault ? '' : key.substring(0, key.lastIndexOf('.'));
-    final value = isDefault || key.startsWith('BWFont.size.')
+    // a default argument that names a token of its own type (`size: CGFloat = readoutSize`) is that token's value
+    final type = isDefault ? key.substring(0, key.lastIndexOf('.', key.indexOf('('))) : '';
+    final value = isDefault && raw.containsKey('$type.${entry.value}')
+        ? eval(type, entry.value)
+        : isDefault || key.startsWith('BWFont.size.')
         ? entry.value.replaceFirst(RegExp(r'^\.'), '')
         : eval(key.startsWith('BWMetrics.Shadow.') ? 'BWMetrics.Shadow' : scope, entry.value);
     if (value == null) {

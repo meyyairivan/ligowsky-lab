@@ -147,6 +147,8 @@ Map<String, String> dartTokens() => {
   'BWFont.value(_).style': _sizeName(BWFont.value().fontSize!),
   'BWFont.value(_).weight': _weight(BWFont.value().fontWeight),
   'BWFont.valueLarge': _font(BWFont.valueLarge),
+  'BWFont.readoutSize': num(BWFont.readoutSize),
+  'BWFont.readoutLargeSize': num(BWFont.readoutLargeSize),
   'BWFont.readout(size).size': num(BWFont.readout().fontSize! / BWFont.bebasScale),
   'BWTracking.display': num(BWTracking.display),
   'BWTracking.brand': num(BWTracking.brand),

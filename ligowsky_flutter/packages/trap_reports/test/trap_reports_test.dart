@@ -24,7 +24,10 @@ void main() {
       ..sessionId = ''
       ..place = '';
     expect(Exporters.reportBase(noSession), 'LIGOWSKY-LAB-22-10-2026 | 09:30am');
-    expect(Exporters.safeFilename('LIGOWSKY-LAB-22-10-2026 | 09:30am | KRC.csv'), 'LIGOWSKY-LAB-22-10-2026-09-30am-KRC.csv');
+    expect(
+      Exporters.safeFilename('LIGOWSKY-LAB-22-10-2026 | 09:30am | KRC.csv'),
+      'LIGOWSKY-LAB-22-10-2026-09-30am-KRC.csv',
+    );
   });
 
   test('testCSVAndBackupExporters', () async {
