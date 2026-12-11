@@ -17,11 +17,11 @@ concurrency:
 
 jobs:
   screenshots:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s /Applications/Xcode.app
+      - run: sudo xcode-select -s /Applications/Xcode.app
       - name: Build for the simulator
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |

@@ -27,11 +27,11 @@ jobs:
 
   packages-macos:
     name: swift test (TrapCore, TrapData, TrapWeather)
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s /Applications/Xcode.app
+      - run: sudo xcode-select -s /Applications/Xcode.app
       - run: swift --version
       - name: TrapCore
         shell: bash
@@ -52,11 +52,11 @@ jobs:
 
   ios:
     name: iOS build and simulator tests
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: sudo xcode-select -s /Applications/Xcode_16.4.app || sudo xcode-select -s /Applications/Xcode.app
+      - run: sudo xcode-select -s /Applications/Xcode.app
       - name: App builds (native root from the TrapApp package)
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
@@ -67,36 +67,36 @@ jobs:
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           cd Packages/TrapPlatform
-          xcodebuild -scheme TrapPlatform -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapPlatform.log" | xcpretty
+          xcodebuild -scheme TrapPlatform -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test | tee "$RUNNER_TEMP/TrapPlatform.log" | xcpretty
       - name: ShotTimer tests (iOS only package)
         if: success() || failure()          # run every package so one CI run shows every error
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           cd Packages/ShotTimer
-          xcodebuild -scheme ShotTimer -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/ShotTimer.log" | xcpretty
+          xcodebuild -scheme ShotTimer -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test | tee "$RUNNER_TEMP/ShotTimer.log" | xcpretty
       - name: TrapReports tests (iOS only package)
         if: success() || failure()          # run every package so one CI run shows every error
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           cd Packages/TrapReports
-          xcodebuild -scheme TrapReports -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapReports.log" | xcpretty
+          xcodebuild -scheme TrapReports -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test | tee "$RUNNER_TEMP/TrapReports.log" | xcpretty
       - name: TrapApp tests (screens, models, timing flow)
         if: success() || failure()          # run every package so one CI run shows every error
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           cd Packages/TrapApp
-          xcodebuild -scheme TrapApp -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapApp.log" | xcpretty
+          xcodebuild -scheme TrapApp -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test | tee "$RUNNER_TEMP/TrapApp.log" | xcpretty
       - name: TrapDesign tests (the logo's opening animation, ADR-029)
         if: success() || failure()          # run every package so one CI run shows every error
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
-          (cd Packages/TrapDesign && xcodebuild -scheme TrapDesign -destination 'platform=iOS Simulator,name=iPhone 16' test | tee "$RUNNER_TEMP/TrapDesign.log" | xcpretty)
+          (cd Packages/TrapDesign && xcodebuild -scheme TrapDesign -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test | tee "$RUNNER_TEMP/TrapDesign.log" | xcpretty)
       - name: UI test (range flow through the scripted timer, demo mode)
         if: success() || failure()
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
-            -destination 'platform=iOS Simulator,name=iPhone 16' -only-testing:LIGOWSKYUITests \
+            -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:LIGOWSKYUITests \
             CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/UITests.log" | xcpretty
       - name: Annotate simulator test failures
         if: failure()
