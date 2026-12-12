@@ -8,6 +8,24 @@ BUNDLE=com.arthagnanam.ligowsky
 SECTIONS="record timer rounds analysis schemes settings"
 mkdir -p "$OUT"
 
+BOOT_LIMIT=${BOOT_LIMIT:-300}   # seconds for a simulator to finish booting
+STEP_LIMIT=${STEP_LIMIT:-120}   # seconds for any other simctl call
+
+log() { echo "[$(date +%H:%M:%S)] $*"; }
+
+# Run a command with a time limit, so a simulator that never answers fails the job with a message
+# instead of hanging until the job limit. macOS has no `timeout`; perl's alarm survives the exec.
+limit() {  # seconds what command...
+  local secs="$1" what="$2"; shift 2
+  local rc=0
+  perl -e 'alarm shift; exec @ARGV or die "exec: $!\n"' "$secs" "$@" || rc=$?
+  if [ "$rc" -eq 142 ]; then
+    log "FAILED: $what did not finish within ${secs}s"
+    exit 1
+  fi
+  return "$rc"
+}
+
 udid() {  # first available simulator whose name matches $1, else the first matching $2
   xcrun simctl list devices available | grep -m1 -E "$1" | grep -oE '[0-9A-F-]{36}' || \
   xcrun simctl list devices available | grep -m1 -E "$2" | grep -oE '[0-9A-F-]{36}'
@@ -15,25 +33,30 @@ udid() {  # first available simulator whose name matches $1, else the first matc
 
 shoot() {  # device-udid label
   local dev="$1" label="$2"
-  xcrun simctl boot "$dev" 2>/dev/null || true
-  xcrun simctl bootstatus "$dev" -b >/dev/null
-  xcrun simctl status_bar "$dev" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
-  xcrun simctl install "$dev" "$APP"
+  [ -n "$dev" ] || { log "FAILED: no $label simulator on this machine"; xcrun simctl list devices available; exit 1; }
+  log "$label: $(xcrun simctl list devices | grep "$dev" | sed -E 's/^ *//')"
+  log "$label: booting"
+  limit "$STEP_LIMIT" "booting the $label simulator" xcrun simctl boot "$dev" 2>/dev/null || true
+  limit "$BOOT_LIMIT" "waiting for the $label simulator to boot" xcrun simctl bootstatus "$dev" -b >/dev/null
+  log "$label: booted"
+  limit "$STEP_LIMIT" "status bar override" xcrun simctl status_bar "$dev" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+  log "$label: installing the app"
+  limit "$STEP_LIMIT" "installing the app on the $label" xcrun simctl install "$dev" "$APP"
   for look in light dark; do
-    xcrun simctl ui "$dev" appearance "$look"
+    limit "$STEP_LIMIT" "switching the $label to $look" xcrun simctl ui "$dev" appearance "$look"
     for s in $SECTIONS; do
-      xcrun simctl terminate "$dev" "$BUNDLE" 2>/dev/null || true
-      xcrun simctl launch "$dev" "$BUNDLE" -demo -state.section "$s" >/dev/null
+      limit "$STEP_LIMIT" "closing the app" xcrun simctl terminate "$dev" "$BUNDLE" 2>/dev/null || true
+      limit "$STEP_LIMIT" "launching $s on the $label" xcrun simctl launch "$dev" "$BUNDLE" -demo -state.section "$s" >/dev/null
       sleep 6
-      xcrun simctl io "$dev" screenshot --type=png "$OUT/$label-$look-$s.png" >/dev/null
-      echo "$label $look $s"
+      limit "$STEP_LIMIT" "screenshot of $s on the $label" xcrun simctl io "$dev" screenshot --type=png "$OUT/$label-$look-$s.png" >/dev/null
+      log "$label $look $s"
     done
   done
-  xcrun simctl shutdown "$dev" || true
+  limit "$STEP_LIMIT" "shutting down the $label" xcrun simctl shutdown "$dev" || true
 }
 
-shoot "$(udid 'iPhone 16 Pro \(' 'iPhone')" iphone
-shoot "$(udid 'iPad Pro 13-inch' 'iPad')" ipad
+shoot "$(udid 'iPhone 16 Pro \(' 'iPhone' || true)" iphone
+shoot "$(udid 'iPad Pro 13-inch' 'iPad' || true)" ipad
 
 # a page that shows them all on GitHub
 {
