@@ -104,7 +104,8 @@ final class DisclaimerTests: XCTestCase {
             XCTAssertEqual(d.sections[0].paragraphs, d.paragraphs)
             XCTAssertEqual(d.paragraphs.last, "Questions: ligowskylab@meyyairivan.com")
         }
-        XCTAssertEqual(LegalDocument.terms.paragraphs.count, 4)
+        XCTAssertEqual(LegalDocument.terms.paragraphs.count, 5)
+        XCTAssertEqual(LegalDocument.terms.paragraphs[3], "Termination: you may stop using the app at any time by deleting your account, erasing the data or deleting the app. There is no fee or notice period, because nothing is sold. Your rounds and account are kept on your device, so there is no data for us to return. We may modify, suspend or discontinue the app or any feature as the platform develops (Disclaimer, section 6). The Disclaimer, including its acknowledgement, continues to apply to your earlier use of the app.")
         XCTAssertEqual(LegalDocument.privacy.paragraphs.count, 8)
         XCTAssertTrue(try source("AuthScreens.swift").contains("I accept the Terms of service and the Privacy policy. *"))
         XCTAssertEqual(AuthError.termsNotAccepted.message, "Accept the terms and the privacy policy to continue.")
