@@ -99,12 +99,6 @@ final class Round {
   /// Ammunition.
   String ammo = '';
 
-  /// First barrel choke.
-  String choke1 = '';
-
-  /// Second barrel choke.
-  String choke2 = '';
-
   /// Version of the app that wrote the round.
   String appVersion = '';
 
@@ -166,8 +160,6 @@ final class Round {
     ..notes = notes
     ..weapon = weapon
     ..ammo = ammo
-    ..choke1 = choke1
-    ..choke2 = choke2
     ..appVersion = appVersion
     ..directions = List.of(directions, growable: false)
     ..results = List.of(results, growable: false)
@@ -201,8 +193,6 @@ final class Round {
       other.notes == notes &&
       other.weapon == weapon &&
       other.ammo == ammo &&
-      other.choke1 == choke1 &&
-      other.choke2 == choke2 &&
       other.appVersion == appVersion &&
       listEquals(other.directions, directions) &&
       listEquals(other.results, results) &&

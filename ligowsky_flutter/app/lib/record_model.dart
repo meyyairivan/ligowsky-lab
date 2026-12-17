@@ -257,8 +257,6 @@ class RecordModel extends ChangeNotifier {
       ..shooter = settings.profile.name
       ..weapon = settings.profile.weapon
       ..ammo = settings.profile.ammo
-      ..choke1 = settings.profile.choke1
-      ..choke2 = settings.profile.choke2
       ..scheme = settings.defaultScheme
       ..type = settings.defaultType
       ..appVersion = AppInfo.version;

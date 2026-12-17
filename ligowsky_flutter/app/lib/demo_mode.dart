@@ -169,9 +169,7 @@ abstract final class DemoMode {
         ..temperature = (24 + k % 9).toDouble()
         ..humidity = (35 + (k * 7) % 30).toDouble()
         ..weapon = 'Perazzi MX8'
-        ..ammo = 'RC4 Champion 24 g 7.5'
-        ..choke1 = '3/4'
-        ..choke2 = 'Full';
+        ..ammo = 'RC4 Champion 24 g 7.5';
       // each station gets R, R, S, L, L in a shuffled order
       for (var s = 0; s < Round.stationCount; s++) {
         final slots = [

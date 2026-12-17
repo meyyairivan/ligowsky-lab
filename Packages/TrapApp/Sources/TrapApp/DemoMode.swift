@@ -114,7 +114,7 @@ enum DemoMode {
             r.wind = Wind.allCases[k % 3].rawValue
             r.temperature = Double(24 + k % 9)
             r.humidity = Double(35 + (k * 7) % 30)
-            r.weapon = "Perazzi MX8"; r.ammo = "RC4 Champion 24 g 7.5"; r.choke1 = "3/4"; r.choke2 = "Full"
+            r.weapon = "Perazzi MX8"; r.ammo = "RC4 Champion 24 g 7.5"
             // each station gets R, R, S, L, L in a shuffled order
             for s in 0..<Round.stationCount {
                 let slots = (0..<Round.targetCount).filter { r.stationIndex(at: $0) == s }

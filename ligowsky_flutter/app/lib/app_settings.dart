@@ -34,9 +34,7 @@ final class Profile {
       ..name = s('name')
       ..dateOfBirth = s('dateOfBirth')
       ..weapon = s('weapon')
-      ..ammo = s('ammo')
-      ..choke1 = s('choke1')
-      ..choke2 = s('choke2');
+      ..ammo = s('ammo');
   }
 
   /// Full name.
@@ -51,21 +49,8 @@ final class Profile {
   /// Ammunition.
   String ammo = '';
 
-  /// First barrel choke.
-  String choke1 = '';
-
-  /// Second barrel choke.
-  String choke2 = '';
-
   /// The keys Swift's `Codable` writes.
-  Map<String, Object?> toJson() => {
-    'name': name,
-    'dateOfBirth': dateOfBirth,
-    'weapon': weapon,
-    'ammo': ammo,
-    'choke1': choke1,
-    'choke2': choke2,
-  };
+  Map<String, Object?> toJson() => {'name': name, 'dateOfBirth': dateOfBirth, 'weapon': weapon, 'ammo': ammo};
 }
 
 /// Everything the shooter sets once and keeps: profile, timer, break distance, weather, reminders.

@@ -176,7 +176,9 @@ void main() {
       }
       expect(compared, 7);
       // ignore: avoid_print
-      print('A6 row 2: $compared fixture rounds exported; each file equals rounds.json[n].csv byte for byte');
+      print(
+        'A6 row 2: $compared fixture rounds exported; each file equals rounds.json[n].csv less choke, byte for byte',
+      );
     });
 
     test('the column layout is the fixture header, and a cell that starts a formula is made text', () async {

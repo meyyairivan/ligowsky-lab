@@ -171,7 +171,7 @@ private struct AccountSection: View {
     }
 }
 
-/// Defaults for new rounds: gun, ammunition and chokes.
+/// Defaults for new rounds: gun and ammunition.
 @MainActor
 private struct ShooterSection: View {
     @Environment(AppModel.self) private var app
@@ -180,10 +180,8 @@ private struct ShooterSection: View {
         Section {
             TextField("Gun", text: s(\.profile.weapon))
             TextField("Ammunition", text: s(\.profile.ammo))
-            TextField("Choke 1", text: s(\.profile.choke1))
-            TextField("Choke 2", text: s(\.profile.choke2))
         } header: { Text("Gun and ammunition") } footer: {
-            Text("Gun, ammunition and chokes fill new rounds.")
+            Text("Gun and ammunition fill new rounds.")
         }
     }
 }

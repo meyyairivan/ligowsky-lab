@@ -154,21 +154,8 @@ abstract final class Scorecard {
         Paper.muted,
         sideW,
       );
-      if (round.choke1.isNotEmpty || round.choke2.isNotEmpty) {
-        ly += 3;
-        ly += p.paragraph(
-          'Choke   1st barrel: ${round.choke1.isEmpty ? '–' : round.choke1}    '
-          '2nd barrel: ${round.choke2.isEmpty ? '–' : round.choke2}',
-          _margin,
-          ly,
-          Face.regular,
-          10,
-          Paper.muted,
-          sideW,
-        );
-      }
       if (total > 0) {
-        // a little right of centre, without taking width from the gun and choke lines
+        // a little right of centre, without taking width from the gun line
         final px = _margin + sideW + 8 + 50;
         const r = 29.0;
         var from = 0.0;

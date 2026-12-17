@@ -41,8 +41,6 @@ abstract final class RoundDocument {
     r.notes = str('notes') ?? r.notes;
     r.weapon = str('weapon') ?? r.weapon;
     r.ammo = str('ammo') ?? r.ammo;
-    r.choke1 = str('choke1') ?? r.choke1;
-    r.choke2 = str('choke2') ?? r.choke2;
     r.appVersion = str('ver') ?? r.appVersion;
 
     final session = number('session'); // session is an integer count
@@ -146,8 +144,6 @@ abstract final class RoundDocument {
       'notes': r.notes,
       'weapon': r.weapon,
       'ammo': r.ammo,
-      'choke1': r.choke1,
-      'choke2': r.choke2,
       'dirs': [for (final d in r.directions) d?.rawValue ?? '-'].join(),
       'res': [for (final s in r.results) s?.rawValue ?? '-'].join(),
       't1': [for (final v in r.firstShot) opt(v)],

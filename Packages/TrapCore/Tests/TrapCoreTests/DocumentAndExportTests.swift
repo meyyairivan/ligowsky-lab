@@ -27,6 +27,17 @@ final class DocumentAndExportTests: XCTestCase {
         }
     }
 
+    /// Choke is gone (ADR‑035): a document that still has it opens, and what the app writes has none.
+    func testChokeInAnOldDocumentIsIgnored() throws {
+        let src = try XCTUnwrap(try Fixtures.array("rounds").first?["round"] as? [String: Any])
+        XCTAssertEqual(src["choke1"] as? String, "3/4", "the fixture holds a choke")
+        let r = fixtureRound(src)
+        XCTAssertEqual(r.weapon, src["weapon"] as? String)
+        XCTAssertEqual(r.ammo, src["ammo"] as? String)
+        XCTAssertFalse(RoundDocument.document(of: r).keys.contains { $0.hasPrefix("choke") })
+        XCTAssertFalse(CSVExport.header.contains { $0.hasPrefix("choke") })
+    }
+
     func testBreakDistanceMatchesWebApp() throws {
         let fx = try Fixtures.dict("break")
         let tables = try XCTUnwrap(fx["shotTime"] as? [String: [String: Any]])
@@ -62,7 +73,7 @@ final class DocumentAndExportTests: XCTestCase {
                 if let a = ours, let b = theirs { XCTAssertEqual(a, b, accuracy: 1e-9, "round \(ri) target \(i)") } else { XCTAssertEqual(ours, theirs, "round \(ri) target \(i)") }
             }
             let csv = CSVExport.csv(rounds: [r], breakModel: model)
-            let theirs = fx["csv"] as! String
+            let theirs = withoutChokeColumns(fx["csv"] as! String)
             let a = csv.split(separator: "\n", omittingEmptySubsequences: false), b = theirs.split(separator: "\n", omittingEmptySubsequences: false)
             XCTAssertEqual(a.count, b.count, "round \(ri) csv line count")
             for (n, (x, y)) in zip(a, b).enumerated() where x != y {

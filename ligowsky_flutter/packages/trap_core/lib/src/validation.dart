@@ -159,8 +159,6 @@ abstract final class Validation {
       ('Place', r.place),
       ('Weapon', r.weapon),
       ('Ammunition', r.ammo),
-      ('1st choke', r.choke1),
-      ('2nd choke', r.choke2),
       ('Type', r.type),
     ];
     for (final (name, value) in texts) {
@@ -202,8 +200,6 @@ abstract final class Validation {
     r.place = clean(r.place, textLimit);
     r.weapon = clean(r.weapon, textLimit);
     r.ammo = clean(r.ammo, textLimit);
-    r.choke1 = clean(r.choke1, textLimit);
-    r.choke2 = clean(r.choke2, textLimit);
     r.type = clean(r.type, textLimit);
     r.notes = clean(r.notes, notesLimit);
     final t = r.temperature;

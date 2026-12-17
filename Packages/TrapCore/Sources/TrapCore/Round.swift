@@ -30,8 +30,6 @@ public struct Round: Equatable, Sendable {
     public var notes: String = ""
     public var weapon: String = ""
     public var ammo: String = ""
-    public var choke1: String = ""
-    public var choke2: String = ""
     public var appVersion: String = ""
 
     public var directions: [Direction?]

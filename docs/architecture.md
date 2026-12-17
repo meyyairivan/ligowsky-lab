@@ -338,7 +338,7 @@ root (this ADR is phase P1 of that plan; no subscription, no "What's new" screen
    its initials end the session id) and a photo, both in Settings → Profile. The name is `AppSettings.profile.name`,
    as before; the photo is one file, `ProfilePhotos/profile.png`. Nothing asks for an email, a mobile number, a date of
    birth, a country or a password. With no profile everything works: Home greets "Shooter", a round is recorded, and
-   every export is made with an empty name. Gun, ammunition and chokes stay in Settings as defaults for new rounds.
+   every export is made with an empty name. Gun and ammunition stay in Settings as defaults for new rounds (the chokes left with ADR‑035).
 4. **"Delete account" becomes "Erase all data".** After a confirmation it removes rounds, finals, round audio, the
    profile with its photo, files made for sharing and any stored account record, cancels the reminder, and returns
    to Home. Timer, break-distance and display settings stay: they are calibration, not personal data. Every part is
@@ -713,3 +713,13 @@ session of 11 Dec, on the owner's document "LIGOWSKY LAB Disclaimer" (last updat
    device", "provides shooting performance records and analysis" and "reliance on automated analysis", and section 1 no longer lists "recommendations". Everything
    else is the document word for word. `testNamesOnlyWhatTheAppDoes` keeps it so; if an AI feature is ever
    added, the original sentences come back with it. The author of the legal document should agree to the wording.
+
+**ADR‑035 Choke is removed (17 Dec 2026).** Owner's decision, in both apps:
+1. **Gone:** the Choke 1 and Choke 2 fields in Settings → Gun and ammunition, the choke line on the scorecard, the CSV
+   columns `choke_1st` and `choke_2nd`, and the document keys `choke1` and `choke2` in saved rounds and backups.
+2. **The CSV has 39 columns, not 41.** Every column after `ammo` moves two places to the left; a sheet that reads
+   columns by position has to be adjusted once. The other columns, their names and their format are unchanged.
+3. **Old files still open.** A round or a backup that holds a choke is read and the choke is ignored; it leaves the
+   stored round the next time that round is saved. The document version stays 2.
+4. **Golden tests.** The fixtures and the 7.0.7 reference are unchanged. The CSV tests leave the page's two choke
+   columns out and compare everything else byte for byte.

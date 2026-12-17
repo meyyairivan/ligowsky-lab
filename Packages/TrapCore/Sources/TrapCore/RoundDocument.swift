@@ -26,8 +26,6 @@ public enum RoundDocument {
         if let v = str("notes") { r.notes = v }
         if let v = str("weapon") { r.weapon = v }
         if let v = str("ammo") { r.ammo = v }
-        if let v = str("choke1") { r.choke1 = v }
-        if let v = str("choke2") { r.choke2 = v }
         if let v = str("ver") { r.appVersion = v }
 
         if let v = num("session"), let i = JSMath.safeInt(v) { r.session = i }   // session is an integer count
@@ -90,7 +88,7 @@ public enum RoundDocument {
             "date": r.date, "startTime": r.startTime, "startStn": r.startStation, "session": r.session, "sessionId": r.sessionId,
             "type": r.type, "scheme": r.scheme, "field": optInt(r.field), "sky": r.sky, "wind": r.wind,
             "temp": opt(r.temperature), "hum": opt(r.humidity),
-            "shooter": r.shooter, "place": r.place, "notes": r.notes, "weapon": r.weapon, "ammo": r.ammo, "choke1": r.choke1, "choke2": r.choke2,
+            "shooter": r.shooter, "place": r.place, "notes": r.notes, "weapon": r.weapon, "ammo": r.ammo,
             "dirs": String(r.directions.map { $0?.rawValue.first ?? "-" }),
             "res": String(r.results.map { $0?.rawValue.first ?? "-" }),
             "t1": r.firstShot.map(opt), "t2": r.secondShot.map(opt), "call": r.callLevel.map(opt),

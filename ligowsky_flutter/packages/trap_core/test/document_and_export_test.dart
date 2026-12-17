@@ -1,4 +1,4 @@
-// Twin of Packages/TrapCore/Tests/TrapCoreTests/DocumentAndExportTests.swift (8 tests).
+// Twin of Packages/TrapCore/Tests/TrapCoreTests/DocumentAndExportTests.swift (9 tests).
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trap_core/trap_core.dart';
@@ -31,6 +31,17 @@ void main() {
         expectDocument(RoundDocument.document(r), out, ignoring: const {'updatedAt', 'v'});
         expect(r.appVersion, out['ver'], reason: id);
       }
+    });
+
+    // Choke is gone (ADR-035): a document that still has it opens, and what the app writes has none.
+    test('testChokeInAnOldDocumentIsIgnored', () {
+      final src = object(Fixtures.array('rounds').first['round']);
+      expect(src['choke1'], '3/4', reason: 'the fixture holds a choke');
+      final r = fixtureRound(src);
+      expect(r.weapon, src['weapon']);
+      expect(r.ammo, src['ammo']);
+      expect(RoundDocument.document(r).keys.where((k) => k.startsWith('choke')), isEmpty);
+      expect(CSVExport.header.where((k) => k.startsWith('choke')), isEmpty);
     });
 
     test('testBreakDistanceMatchesWebApp', () {
@@ -77,7 +88,7 @@ void main() {
           expectOptional(r.breakDistance(i, model), optDouble(brk[i]), 'round $ri target $i');
         }
         final csv = CSVExport.csv(rounds: [r], breakModel: model);
-        final theirs = fx['csv']! as String;
+        final theirs = withoutChokeColumns(fx['csv']! as String);
         final a = csv.split('\n'), b = theirs.split('\n');
         expect(a.length, b.length, reason: 'round $ri csv line count');
         for (var n = 0; n < a.length; n++) {

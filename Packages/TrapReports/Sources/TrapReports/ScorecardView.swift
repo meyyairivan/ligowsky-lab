@@ -77,9 +77,6 @@ public struct ScorecardView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(round.shooter.isEmpty ? "Shooter" : round.shooter).font(BWFont.inter(fixed: 22, weight: .semibold)).foregroundStyle(ink).lineLimit(1)
                 Text([round.weapon, round.ammo].filter { !$0.isEmpty }.joined(separator: "  ·  ")).font(BWFont.inter(fixed: 10)).foregroundStyle(muted)
-                if !round.choke1.isEmpty || !round.choke2.isEmpty {
-                    Text("Choke   1st barrel: \(round.choke1.isEmpty ? "–" : round.choke1)    2nd barrel: \(round.choke2.isEmpty ? "–" : round.choke2)").font(BWFont.inter(fixed: 10)).foregroundStyle(muted)
-                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             resultPie
@@ -116,7 +113,7 @@ public struct ScorecardView: View {
                 }
             }
             .fixedSize()
-            .offset(x: 50)   // a little right of centre, without taking width from the gun and choke lines
+            .offset(x: 50)   // a little right of centre, without taking width from the gun line
             .accessibilityElement(children: .combine)
         }
     }

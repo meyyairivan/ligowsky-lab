@@ -51,7 +51,7 @@ public enum Validation {
         if !(1...5).contains(r.startStation) { out.append(.badStartStation(r.startStation)) }
         if !Schemes.isValid(r.scheme) { out.append(.badScheme(r.scheme)) }
         if r.session < 1 { out.append(.badSession(r.session)) }
-        for (name, value) in [("Shooter", r.shooter), ("Place", r.place), ("Weapon", r.weapon), ("Ammunition", r.ammo), ("1st choke", r.choke1), ("2nd choke", r.choke2), ("Type", r.type)] where value.count > textLimit {
+        for (name, value) in [("Shooter", r.shooter), ("Place", r.place), ("Weapon", r.weapon), ("Ammunition", r.ammo), ("Type", r.type)] where value.count > textLimit {
             out.append(.textTooLong(field: name, limit: textLimit))
         }
         if r.notes.count > notesLimit { out.append(.textTooLong(field: "Notes", limit: notesLimit)) }
@@ -76,7 +76,7 @@ public enum Validation {
             return t.count > limit ? String(t.prefix(limit)) : t
         }
         r.shooter = clean(r.shooter, textLimit); r.place = clean(r.place, textLimit); r.weapon = clean(r.weapon, textLimit)
-        r.ammo = clean(r.ammo, textLimit); r.choke1 = clean(r.choke1, textLimit); r.choke2 = clean(r.choke2, textLimit)
+        r.ammo = clean(r.ammo, textLimit)
         r.type = clean(r.type, textLimit); r.notes = clean(r.notes, notesLimit)
         if let t = r.temperature { r.temperature = t.isFinite ? min(60, max(-50, t)) : nil }
         if let h = r.humidity { r.humidity = h.isFinite ? min(100, max(0, h)) : nil }

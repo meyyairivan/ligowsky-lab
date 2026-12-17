@@ -247,9 +247,12 @@ void main() {
       await type(tester, 'settings.name', 'Sm Yugan');
       expect(app.settings.profile.name, 'Sm Yugan');
       expect(app.shooterName, 'Sm Yugan');
-      // Gun and ammunition: four fields that fill new rounds
-      for (final k in ['gun', 'ammo', 'choke1', 'choke2']) {
+      // Gun and ammunition: two fields that fill new rounds; choke is gone (ADR-035)
+      for (final k in ['gun', 'ammo']) {
         expect(control('settings.$k'), findsOneWidget, reason: k);
+      }
+      for (final k in ['choke1', 'choke2']) {
+        expect(control('settings.$k'), findsNothing, reason: k);
       }
       await type(tester, 'settings.gun', 'Beretta DT11');
       expect(app.settings.profile.weapon, 'Beretta DT11');

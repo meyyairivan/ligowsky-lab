@@ -191,7 +191,7 @@ void main() {
         'weatherAutoFill',
       ]);
       expect(j['timing'], {'startSignal': 'beep', 'arming': 'tap'});
-      expect((j['profile']! as Map).keys.toList(), ['name', 'dateOfBirth', 'weapon', 'ammo', 'choke1', 'choke2']);
+      expect((j['profile']! as Map).keys.toList(), ['name', 'dateOfBirth', 'weapon', 'ammo']);
       expect(AppSettings.fromJson(j), s);
       expect(s.copy(), s);
       expect(s.copy()..roundAudio = false, isNot(s));

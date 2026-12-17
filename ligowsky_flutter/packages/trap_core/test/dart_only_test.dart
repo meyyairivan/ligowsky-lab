@@ -522,10 +522,10 @@ void main() {
       final r = _round()..noTarget[6] = 2;
       final lines = CSVExport.csv(rounds: [r], breakModel: BreakDistanceModel()).split('\n');
       expect(lines.length, 2);
-      expect(lines[0].split(',').length, 41);
+      expect(lines[0].split(',').length, 39);
       final cells = lines[1].split(',');
-      expect(cells.length, 41);
-      expect((cells[20], cells[21], cells[22], cells[40]), ('7', '2', '', '2'));
+      expect(cells.length, 39);
+      expect((cells[18], cells[19], cells[20], cells[38]), ('7', '2', '', '2'));
       expect(CSVExport.cell(true), 'true');
       expect(CSVExport.cell('\tx'), "'\tx");
       expect(CSVExport.cell('two\nlines'), '"two\nlines"');

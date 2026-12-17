@@ -11,8 +11,6 @@ public struct AppSettings: Equatable, Codable, Sendable {
         public var dateOfBirth = ""
         public var weapon = ""
         public var ammo = ""
-        public var choke1 = ""
-        public var choke2 = ""
         public init() {}
     }
 

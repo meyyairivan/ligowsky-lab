@@ -8,8 +8,9 @@ import 'package:trap_data/trap_data.dart';
 
 import 'stores.dart';
 
-/// Document keys that are not compared: `updatedAt` is the time of the export, by design.
-const notCompared = {'updatedAt'};
+/// Document keys that are not compared: `updatedAt` is the time of the export, by design, and a backup made before
+/// ADR-035 still holds the two chokes, which the app drops.
+const notCompared = {'updatedAt', 'choke1', 'choke2'};
 
 Map<String, Map<String, Object?>> _docsById(Object? backup, List<String> problems, String side) {
   final out = <String, Map<String, Object?>>{};

@@ -559,7 +559,7 @@ class _EraseCardState extends State<_EraseCard> {
 
 // MARK: Gun and ammunition
 
-/// Gun, ammunition and chokes: they fill new rounds.
+/// Gun and ammunition: they fill new rounds.
 class _ShooterCard extends StatelessWidget {
   const _ShooterCard();
 
@@ -581,14 +581,10 @@ class _ShooterCard extends StatelessWidget {
         );
         return _Card(
           title: 'Gun and ammunition',
-          footer: 'Gun, ammunition and chokes fill new rounds.',
+          footer: 'Gun and ammunition fill new rounds.',
           children: [
             field('gun', 'Gun', p.weapon, (p, v) => p.weapon = v),
             field('ammo', 'Ammunition', p.ammo, (p, v) => p.ammo = v),
-            FieldPair(
-              field('choke1', 'Choke 1', p.choke1, (p, v) => p.choke1 = v),
-              field('choke2', 'Choke 2', p.choke2, (p, v) => p.choke2 = v),
-            ),
           ],
         );
       },

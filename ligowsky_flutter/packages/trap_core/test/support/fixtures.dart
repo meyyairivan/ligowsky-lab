@@ -72,6 +72,36 @@ bool jsonEquals(Object? a, Object? b) {
   return a == b;
 }
 
+/// The page's CSV without its `choke_1st` and `choke_2nd` columns, which the app no longer writes (ADR-035). Every
+/// other cell keeps its text, so the comparison with our export stays byte for byte.
+String withoutChokeColumns(String csv) {
+  final rows = [
+    [StringBuffer()],
+  ];
+  var quoted = false;
+  for (final c in csv.split('')) {
+    if (c == '"') quoted = !quoted;
+    if (c == ',' && !quoted) {
+      rows.last.add(StringBuffer());
+    } else if (c == '\n' && !quoted) {
+      rows.add([StringBuffer()]);
+    } else {
+      rows.last.last.write(c);
+    }
+  }
+  final keep = [
+    for (final (n, name) in rows.first.indexed)
+      if (!'$name'.startsWith('choke_')) n,
+  ];
+  return [
+    for (final row in rows)
+      [
+        for (final n in keep)
+          if (n < row.length) row[n],
+      ].join(','),
+  ].join('\n');
+}
+
 /// Compares our document with the JavaScript one key by key, with a useful message per key.
 void expectDocument(Json ours, Json theirs, {Set<String> ignoring = const {'updatedAt'}}) {
   for (final MapEntry(key: k, value: v) in ours.entries) {

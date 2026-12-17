@@ -105,7 +105,6 @@ final class RecordModel {
         var r = (try? repository.makeRound(now: Date(), shooter: settings.profile.name)) ?? Round.new()
         r.shooter = settings.profile.name
         r.weapon = settings.profile.weapon; r.ammo = settings.profile.ammo
-        r.choke1 = settings.profile.choke1; r.choke2 = settings.profile.choke2
         r.scheme = settings.defaultScheme; r.type = settings.defaultType
         r.appVersion = AppInfo.version
         return r
