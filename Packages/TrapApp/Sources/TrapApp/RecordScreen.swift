@@ -58,7 +58,7 @@ private struct RoundHeader: View {
                 Text(r.displayTitle.isEmpty ? "New round" : r.displayTitle).bwDisplay(.title3)
                     .lineLimit(1).minimumScaleFactor(0.5)                  // an id never breaks mid-way
                     .animation(nil, value: r.place)
-                Text("\(r.date) · \(r.startTime) · Scheme \(r.scheme) · \(r.type)")
+                Text("Scheme \(r.scheme) · \(r.type)")   // the title above has the date and time
                     .font(BWFont.secondary).foregroundStyle(BW.textSecondary)
             }
             Spacer()

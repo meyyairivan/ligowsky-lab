@@ -83,10 +83,8 @@ class _RoundHeader extends StatelessWidget {
                   child: BWDisplayText(title.isEmpty ? 'New round' : title, style: BWTextSize.title3),
                 ),
                 const SizedBox(height: BWMetrics.s1),
-                Text(
-                  '${r.date} · ${r.startTime} · Scheme ${r.scheme} · ${r.type}',
-                  style: BWFont.secondary.copyWith(color: bw.textSecondary),
-                ),
+                // the title above has the date and time
+                Text('Scheme ${r.scheme} · ${r.type}', style: BWFont.secondary.copyWith(color: bw.textSecondary)),
               ],
             ),
           ),
