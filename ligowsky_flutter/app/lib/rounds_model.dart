@@ -51,8 +51,9 @@ class RoundsModel extends ChangeNotifier {
   /// The last deleted round, kept for Undo.
   Round? get deleted => _deleted;
 
-  /// The filter in force.
-  RoundFilter get filter => RoundFilter(scheme: _scheme, type: _type, fullOnly: _fullOnly, text: _text);
+  /// The filter in force. A round is listed once something is entered for a target; a blank one stays out.
+  RoundFilter get filter =>
+      RoundFilter(scheme: _scheme, type: _type, fullOnly: _fullOnly, startedOnly: true, text: _text);
 
   /// True while more rows can be loaded.
   bool get hasMore => _rows.length < _total;

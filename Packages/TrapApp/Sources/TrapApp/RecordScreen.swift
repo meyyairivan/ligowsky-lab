@@ -38,7 +38,8 @@ struct RecordScreen: View {
             Button("New round") { model.newRound() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("This round stays saved in Rounds.")
+            // a blank round is not listed in Rounds
+            if !model.round.isBlank { Text("This round stays saved in Rounds.") }
         }
         .task(id: model.round.id) {
             app.weather.autoFill(model, enabled: app.settings.weatherAutoFill, network: app.network)

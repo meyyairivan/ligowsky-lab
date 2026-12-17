@@ -181,6 +181,10 @@ extension RoundRules on Round {
     return false;
   }
 
+  /// Nothing entered for any target, not even a NO TARGET: a round that was opened and left. Range data may be
+  /// filled in.
+  bool get isBlank => !hasData && noTarget.every((n) => n <= 0);
+
   /// True while target [i] lacks a direction or a result.
   bool isIncomplete(int i) => directions[i] == null || results[i] == null;
 

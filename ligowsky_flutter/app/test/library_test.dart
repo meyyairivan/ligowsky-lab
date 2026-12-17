@@ -69,6 +69,26 @@ void main() {
       expect(t.repository.called('fetchSummaries'), 3);
     });
 
+    test('a round that was opened and never used is not listed; one with an entry is', () async {
+      final t = await testApp(rounds: manyRounds(3));
+      final model = RoundsModel(repository: t.repository);
+      await t.app.record.newRound();
+      await model.reload();
+      expect(model.total, 3);
+      expect(await t.repository.inner.count(), 4, reason: 'saved, so it is there when the app opens again');
+      await t.app.record.updateSetup(
+        (r) => r
+          ..place = 'Kongunadu (KRC)'
+          ..field = 1,
+      );
+      await model.reload();
+      expect(model.total, 3, reason: 'range data alone does not list it');
+      await t.app.record.start();
+      await t.app.record.record(direction: Direction.left);
+      await model.reload();
+      expect(model.total, 4);
+    });
+
     test('search and filters go to the query, and each change starts again at the first page', () async {
       final t = await testApp(rounds: manyRounds(300));
       final model = RoundsModel(repository: t.repository);
@@ -86,7 +106,10 @@ void main() {
       expect(model.rows.every((r) => r.isFull), isTrue);
       expect(model.total, model.rows.length, reason: 'fewer than a page are left');
       expect(model.hasMore, isFalse);
-      expect(model.filter, RoundFilter(scheme: 7, type: 'Training', fullOnly: true, text: 'kongunadu'));
+      expect(
+        model.filter,
+        RoundFilter(scheme: 7, type: 'Training', fullOnly: true, startedOnly: true, text: 'kongunadu'),
+      );
       // setting a filter to what it is asks nothing
       final before = t.repository.called('fetchSummaries');
       await model.setScheme(7);

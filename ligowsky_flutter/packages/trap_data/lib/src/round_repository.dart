@@ -101,7 +101,11 @@ final class InMemoryRoundRepository implements RoundRepository {
   @override
   Future<List<RoundSummary>> fetchSummaries({RoundFilter? filter, int? limit, int offset = 0}) async {
     final f = filter ?? RoundFilter.all;
-    final rows = _newestFirst().map(RoundSummary.of).where(f.matches).skip(offset < 0 ? 0 : offset);
+    final rows = _newestFirst()
+        .where((r) => !(f.startedOnly && r.isBlank))
+        .map(RoundSummary.of)
+        .where(f.matches)
+        .skip(offset < 0 ? 0 : offset);
     return (limit == null ? rows : rows.take(limit < 0 ? 0 : limit)).toList();
   }
 

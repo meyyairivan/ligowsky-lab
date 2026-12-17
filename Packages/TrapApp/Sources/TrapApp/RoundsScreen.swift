@@ -25,7 +25,8 @@ final class RoundsModel {
     @ObservationIgnored let repository: RoundRepository
     init(repository: RoundRepository) { self.repository = repository }
 
-    var filter: RoundFilter { RoundFilter(scheme: scheme, type: type, fullOnly: fullOnly, text: text) }
+    /// A round is listed once something is entered for a target; a blank one stays out.
+    var filter: RoundFilter { RoundFilter(scheme: scheme, type: type, fullOnly: fullOnly, startedOnly: true, text: text) }
     var hasMore: Bool { rows.count < total }
 
     func reload() {

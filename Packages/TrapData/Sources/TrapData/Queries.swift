@@ -34,14 +34,18 @@ public struct RoundFilter: Equatable, Sendable {
     public var dateFrom: String?
     public var dateTo: String?
     public var fullOnly = false
+    /// Leaves out blank rounds (`Round.isBlank`), which are saved when a round is opened and nothing is entered.
+    public var startedOnly = false
     /// Case‑insensitive search in range name and session id.
     public var text: String?
-    public init(scheme: Int? = nil, type: String? = nil, dateFrom: String? = nil, dateTo: String? = nil, fullOnly: Bool = false, text: String? = nil) {
+    public init(scheme: Int? = nil, type: String? = nil, dateFrom: String? = nil, dateTo: String? = nil, fullOnly: Bool = false, startedOnly: Bool = false, text: String? = nil) {
         self.scheme = scheme; self.type = type; self.dateFrom = dateFrom; self.dateTo = dateTo; self.fullOnly = fullOnly
+        self.startedOnly = startedOnly
         self.text = text.flatMap { t in let s = t.trimmingCharacters(in: .whitespaces); return s.isEmpty ? nil : s }
     }
     public static let all = RoundFilter()
 
+    /// Every part but `startedOnly`, which a list row cannot answer: the repository does.
     func matches(_ s: RoundSummary) -> Bool {
         if let v = scheme, s.scheme != v { return false }
         if let v = type, s.type != v { return false }
@@ -56,7 +60,7 @@ public struct RoundFilter: Equatable, Sendable {
 public extension RoundRepository {
     /// Defaults: everything through `fetchAll`. SwiftData overrides these with column fetches and one transaction.
     func summaries(filter: RoundFilter, limit: Int?, offset: Int) throws -> [RoundSummary] {
-        let all = try fetchAll().map(RoundSummary.init).filter(filter.matches)
+        let all = try fetchAll().filter { !(filter.startedOnly && $0.isBlank) }.map(RoundSummary.init).filter(filter.matches)
         let sliced = all.dropFirst(offset)
         return limit.map { Array(sliced.prefix($0)) } ?? Array(sliced)
     }
@@ -71,7 +75,15 @@ public extension RoundRepository {
 }
 
 public extension SwiftDataRoundRepository {
-    private func descriptor(_ f: RoundFilter) -> FetchDescriptor<RoundRecord> {
+    /// The blank rounds. Only rows without a result are read, a handful at most: the columns cannot tell a blank round
+    /// from one that has a time or a direction but no result yet.
+    private func blankIDs() throws -> [String] {
+        let d = FetchDescriptor<RoundRecord>(predicate: #Predicate { $0.recorded == 0 })
+        return try context.fetch(d).filter { (try? $0.round())?.isBlank ?? false }.map(\.id)
+    }
+
+    private func descriptor(_ f: RoundFilter) throws -> FetchDescriptor<RoundRecord> {
+        let blank = f.startedOnly ? try blankIDs() : []
         // Optionals become inclusive bounds so the predicate stays small enough for the type checker:
         // a missing scheme is the full range, a missing date is "" … "9999-99-99", a missing type matches "".
         let schemeLo = f.scheme ?? Int.min, schemeHi = f.scheme ?? Int.max
@@ -82,13 +94,13 @@ public extension SwiftDataRoundRepository {
         if let text = f.text {
             predicate = #Predicate { r in
                 r.scheme >= schemeLo && r.scheme <= schemeHi && (anyType || r.type == type) &&
-                r.date >= from && r.date <= to && r.recorded >= recordedMin &&
+                r.date >= from && r.date <= to && r.recorded >= recordedMin && !blank.contains(r.id) &&
                 (r.place.localizedStandardContains(text) || r.sessionId.localizedStandardContains(text))
             }
         } else {
             predicate = #Predicate { r in
                 r.scheme >= schemeLo && r.scheme <= schemeHi && (anyType || r.type == type) &&
-                r.date >= from && r.date <= to && r.recorded >= recordedMin
+                r.date >= from && r.date <= to && r.recorded >= recordedMin && !blank.contains(r.id)
             }
         }
         var d = FetchDescriptor<RoundRecord>(predicate: predicate, sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
@@ -97,7 +109,7 @@ public extension SwiftDataRoundRepository {
     }
 
     func summaries(filter: RoundFilter, limit: Int?, offset: Int) throws -> [RoundSummary] {
-        var d = descriptor(filter)
+        var d = try descriptor(filter)
         d.fetchOffset = offset
         if let limit { d.fetchLimit = limit }
         return try context.fetch(d).map {
@@ -105,7 +117,7 @@ public extension SwiftDataRoundRepository {
         }
     }
 
-    func countRounds(filter: RoundFilter) throws -> Int { try context.fetchCount(descriptor(filter)) }
+    func countRounds(filter: RoundFilter) throws -> Int { try context.fetchCount(try descriptor(filter)) }
 
     /// One transaction: autosave off, every row applied, one save; on any error the context is rolled back.
     func saveMany(_ rounds: [Round]) throws {

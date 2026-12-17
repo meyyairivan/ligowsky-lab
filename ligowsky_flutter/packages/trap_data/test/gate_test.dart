@@ -52,6 +52,6 @@ void main() {
     final perStore = RegExp(r"test\('(test\w+)'").allMatches(inLoop).length;
     // ignore: avoid_print
     print('$perStore twins run once for each of: ${implementations.join(', ')}');
-    expect(perStore, 5);
+    expect(perStore, 6);
   });
 }

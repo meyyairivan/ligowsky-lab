@@ -89,8 +89,15 @@ final class RoundSummary {
 /// A WHERE clause for rounds. All parts optional and ANDed.
 final class RoundFilter {
   /// A filter; a [text] of spaces only is no text filter.
-  RoundFilter({this.scheme, this.type, this.dateFrom, this.dateTo, this.fullOnly = false, String? text})
-    : text = _searchText(text);
+  RoundFilter({
+    this.scheme,
+    this.type,
+    this.dateFrom,
+    this.dateTo,
+    this.fullOnly = false,
+    this.startedOnly = false,
+    String? text,
+  }) : text = _searchText(text);
 
   /// No filter: every round.
   static final RoundFilter all = RoundFilter();
@@ -110,6 +117,9 @@ final class RoundFilter {
   /// Only rounds with all 25 targets recorded.
   final bool fullOnly;
 
+  /// Leaves out blank rounds ([RoundRules.isBlank]), which are saved when a round is opened and nothing is entered.
+  final bool startedOnly;
+
   /// Case-insensitive search in range name and session id; trimmed, null when empty.
   final String? text;
 
@@ -119,7 +129,8 @@ final class RoundFilter {
     return s.isEmpty ? null : s;
   }
 
-  /// True when [s] passes every part of the filter.
+  /// True when [s] passes every part of the filter but [startedOnly], which a list row cannot answer: the repository
+  /// does.
   bool matches(RoundSummary s) {
     if (scheme != null && s.scheme != scheme) return false;
     if (type != null && s.type != type) return false;
@@ -139,10 +150,11 @@ final class RoundFilter {
       other.dateFrom == dateFrom &&
       other.dateTo == dateTo &&
       other.fullOnly == fullOnly &&
+      other.startedOnly == startedOnly &&
       other.text == text;
 
   @override
-  int get hashCode => Object.hash(scheme, type, dateFrom, dateTo, fullOnly, text);
+  int get hashCode => Object.hash(scheme, type, dateFrom, dateTo, fullOnly, startedOnly, text);
 }
 
 /// The text search of the Rounds list. One function, used by the in-memory filter and, registered as an SQL

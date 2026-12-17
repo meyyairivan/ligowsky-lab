@@ -60,6 +60,8 @@ public extension Round {
         for i in 0..<Round.targetCount where directions[i] != nil || results[i] != nil || firstShot[i] != nil || secondShot[i] != nil { return true }
         return false
     }
+    /// Nothing entered for any target, not even a NO TARGET: a round that was opened and left. Range data may be filled in.
+    var isBlank: Bool { !hasData && noTarget.allSatisfy { $0 <= 0 } }
     func isIncomplete(at i: Int) -> Bool { directions[i] == nil || results[i] == nil }
     func nextIncomplete(after from: Int) -> Int {
         for k in 1...Round.targetCount { let j = (from + k) % Round.targetCount; if isIncomplete(at: j) { return j } }

@@ -1,4 +1,4 @@
-// Twin of Packages/TrapData/Tests/TrapDataTests/TrapDataTests.swift: the same seven tests under the same names.
+// Twin of Packages/TrapData/Tests/TrapDataTests/TrapDataTests.swift: the same eight tests under the same names.
 //
 // A test that uses a round repository runs once against every implementation in `stores` (gate A3, row 1); the
 // Swift tests name one implementation each. `testBackupRoundTrip` and `testFinalsTravelInTheirOwnSection` use no
@@ -18,6 +18,33 @@ Future<List<String>> _ids(Future<List<RoundSummary>> rows) async => [for (final 
 void main() {
   for (final store in stores) {
     group('TrapDataTests, ${store.name}', () {
+      // The Rounds list leaves out a round that was opened and never used, and nothing else.
+      test('testStartedOnlyLeavesOutBlankRoundsOnly', () async {
+        Round round(int n) => Round.create()
+          ..id = 'b$n'
+          ..createdAt = '2026-12-0${n}T07:00:00.000Z'
+          ..place = 'KRC';
+        final repo = await store.open();
+        await repo.saveMany([
+          round(1),
+          round(2)..directions[0] = Direction.left,
+          round(3)..firstShot[0] = 0.7,
+          round(4)..noTarget[0] = 1,
+          round(5)
+            ..directions[0] = Direction.left
+            ..results[0] = TargetResult.lost,
+          round(6)
+            ..notes = 'range data only'
+            ..field = 2,
+        ]);
+        final listed = RoundFilter(startedOnly: true);
+        expect(await _ids(repo.fetchSummaries(filter: listed)), ['b5', 'b4', 'b3', 'b2']);
+        expect(await repo.count(filter: listed), 4);
+        expect(await _ids(repo.fetchSummaries(filter: listed, limit: 2, offset: 2)), ['b3', 'b2'], reason: 'paging');
+        expect(await repo.count(filter: RoundFilter(startedOnly: true, text: 'krc')), 4);
+        expect(await repo.count(), 6, reason: 'hidden, not deleted');
+      });
+
       test('testInMemoryRepository', () async {
         final repo = await store.open();
         await repo.save(sample(1));

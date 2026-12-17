@@ -118,7 +118,10 @@ class _HeaderButtons extends StatelessWidget {
         backgroundColor: bw.paper,
         surfaceTintColor: bw.paper,
         title: Text('Start a new round?', style: BWFont.subheading.copyWith(color: bw.text)),
-        content: Text('This round stays saved in Rounds.', style: BWFont.body.copyWith(color: bw.textSecondary)),
+        // a blank round is not listed in Rounds
+        content: model.round.isBlank
+            ? null
+            : Text('This round stays saved in Rounds.', style: BWFont.body.copyWith(color: bw.textSecondary)),
         actions: [
           TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
           TextButton(

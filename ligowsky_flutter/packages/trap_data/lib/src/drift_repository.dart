@@ -78,8 +78,18 @@ final class DriftRoundRepository implements RoundRepository {
     return [for (final row in rows) (id: row.read<String>('id'), sessionId: row.read<String>('session_id'))];
   }
 
+  /// The blank rounds. Only rows without a result are read, a handful at most: the columns cannot tell a blank round
+  /// from one that has a time or a direction but no result yet.
+  Future<List<String>> _blankIds() async {
+    final rows = await db.customSelect('SELECT id, document FROM rounds WHERE recorded = 0').get();
+    return [
+      for (final row in rows)
+        if (_round(row)?.isBlank ?? false) row.read<String>('id'),
+    ];
+  }
+
   /// The WHERE clause of [f] and its values, in order.
-  static (String, List<Variable<Object>>) _where(RoundFilter f) {
+  Future<(String, List<Variable<Object>>)> _where(RoundFilter f) async {
     final parts = <String>[];
     final values = <Variable<Object>>[];
     void add(String sql, Variable<Object> value) {
@@ -93,6 +103,13 @@ final class DriftRoundRepository implements RoundRepository {
     if (from != null) add('date >= ?', Variable<String>(from));
     if (to != null) add('date <= ?', Variable<String>(to));
     if (f.fullOnly) add('recorded = ?', const Variable<int>(Round.targetCount));
+    if (f.startedOnly) {
+      final blank = await _blankIds();
+      if (blank.isNotEmpty) {
+        parts.add('id NOT IN (${List.filled(blank.length, '?').join(', ')})');
+        values.addAll(blank.map(Variable<String>.new));
+      }
+    }
     if (text != null) {
       const fn = TrapDatabase.containsFunction;
       parts.add('($fn(place, ?) OR $fn(session_id, ?))');
@@ -105,7 +122,7 @@ final class DriftRoundRepository implements RoundRepository {
 
   @override
   Future<List<RoundSummary>> fetchSummaries({RoundFilter? filter, int? limit, int offset = 0}) async {
-    final (where, values) = _where(filter ?? RoundFilter.all);
+    final (where, values) = await _where(filter ?? RoundFilter.all);
     final rows = await db
         .customSelect(
           'SELECT $_summaryColumns FROM rounds $where $_newestFirst LIMIT ? OFFSET ?',
@@ -134,7 +151,7 @@ final class DriftRoundRepository implements RoundRepository {
 
   @override
   Future<int> count({RoundFilter? filter}) async {
-    final (where, values) = _where(filter ?? RoundFilter.all);
+    final (where, values) = await _where(filter ?? RoundFilter.all);
     final row = await db.customSelect('SELECT COUNT(*) AS n FROM rounds $where', variables: values).getSingle();
     return row.read<int>('n');
   }

@@ -122,6 +122,26 @@ final class TrapDataTests: XCTestCase {
         XCTAssertEqual(try mem.fetchSummaries(limit: 2, offset: 2).map(\.id), try repo.fetchSummaries(limit: 2, offset: 2).map(\.id))
     }
 
+    /// The Rounds list leaves out a round that was opened and never used, and nothing else.
+    func testStartedOnlyLeavesOutBlankRoundsOnly() throws {
+        func round(_ n: Int, _ change: (inout Round) -> Void) -> Round {
+            var r = Round.new(); r.id = "b\(n)"; r.createdAt = "2026-12-0\(n)T07:00:00.000Z"; r.place = "KRC"; change(&r); return r
+        }
+        let rounds = [round(1) { _ in }, round(2) { $0.directions[0] = .left }, round(3) { $0.firstShot[0] = 0.7 },
+                      round(4) { $0.noTarget[0] = 1 }, round(5) { $0.directions[0] = .left; $0.results[0] = .lost },
+                      round(6) { $0.notes = "range data only"; $0.field = 2 }]
+        let stores: [RoundRepository] = [InMemoryRoundRepository(), SwiftDataRoundRepository(context: ModelContext(try SwiftDataRoundRepository.container(inMemory: true)))]
+        for repo in stores {
+            try repo.saveMany(rounds)
+            let listed = RoundFilter(startedOnly: true)
+            XCTAssertEqual(try repo.fetchSummaries(listed).map(\.id), ["b5", "b4", "b3", "b2"])
+            XCTAssertEqual(try repo.count(listed), 4)
+            XCTAssertEqual(try repo.fetchSummaries(listed, limit: 2, offset: 2).map(\.id), ["b3", "b2"], "paging")
+            XCTAssertEqual(try repo.count(RoundFilter(startedOnly: true, text: "krc")), 4)
+            XCTAssertEqual(try repo.count(), 6, "hidden, not deleted")
+        }
+    }
+
     func testSaveManyIsAllOrNothing() throws {
         let container = try SwiftDataRoundRepository.container(inMemory: true)
         let repo = SwiftDataRoundRepository(context: container.mainContext)
