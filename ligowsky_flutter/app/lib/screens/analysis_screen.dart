@@ -106,12 +106,12 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   }
 
   AnalysisReport _reportOf(List<Round> chosen, int scheme, BreakDistanceModel? model) {
-    final delayMs = _app!.settings.breakDistance.releaseDelayMs;
-    final key = (identityHashCode(_rounds), _scope, _range, _type, scheme, model?.settings, delayMs);
+    final offsetMs = _app!.settings.breakDistance.timingOffsetMs;
+    final key = (identityHashCode(_rounds), _scope, _range, _type, scheme, model?.settings, offsetMs);
     final cached = _report;
     if (cached != null && key == _reportKey) return cached;
     _reportKey = key;
-    return _report = AnalysisReport(rounds: chosen, scheme: scheme, breakModel: model, releaseDelayMs: delayMs);
+    return _report = AnalysisReport(rounds: chosen, scheme: scheme, breakModel: model, timingOffsetMs: offsetMs);
   }
 
   @override

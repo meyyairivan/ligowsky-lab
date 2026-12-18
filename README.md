@@ -71,7 +71,7 @@ import a backup**. Rounds you already have are never replaced.
 - Hits only. A 1st shot time alone gives the 1st shot break. 1st and 2nd shot times give the 2nd shot break. A lost target has no break.
 - Model: your Trap Trajectory clay path (scheme angle and height, station, machine position) plus the shot flight time with air drag.
 - Timer tab > **Break distance**: timing offset **150 ms** (ADR‑025; 50 ms before 7 Dec 2026), clay speed **28 m/s**, shot speed V1 **415 m/s** (RC4 Champion Excellence 24 g), shot size **7.5**.
-- CSV adds `break_m`, `break_shot`, `release_delay_ms`, `shot_v1_ms`, `shot_size`.
+- CSV adds `break_m`, `break_shot`, `timing_offset_ms`, `shot_v1_ms`, `shot_size`.
 
 **Ver 7.0.6 call onset fix (detector v3.1).**
 - The timer now starts at the true start of your voice. Before, ordinary background noise before a call was sometimes counted as part of the call, so some times read up to 55 ms long.

@@ -53,12 +53,12 @@ Future<(AppModel, ScriptedTimer, NoScreenAwake, NoHaptics)> emptyApp({List<Round
     sharing: RecordingFileSharing(),
     picker: ScriptedFilePicking(),
     reports: testReports(),
-    // the 7.0.7 page's clock (times from the call): these screens are checked against it; release times (ADR-026)
+    // the 7.0.7 page's clock (times from the call): these screens are checked against it; offset times (ADR-026)
     // are tested in timing_flow_test.dart
     settings: AppSettings()
       ..profile.name = 'Mohammad Tajudeen'
       ..timing.arming = Arming.auto
-      ..breakDistance.releaseDelayMs = 0,
+      ..breakDistance.timingOffsetMs = 0,
     // signed in, so the shell opens (phase A7)
     authService: await DemoMode.inMemoryAuth(),
     account: Account(id: 'test', fullName: 'Mohammad Tajudeen', email: 'test@example.com'),
@@ -363,7 +363,7 @@ void main() {
       expect(control('timer.start'), findsOneWidget);
     });
 
-    testWidgets('Skip, Time T#, Undo and NO TARGET from their buttons', (tester) async {
+    testWidgets('Skip, Undo and NO TARGET from their buttons; no Time T# button', (tester) async {
       final (app, timer, _, _) = await emptyApp();
       final m = app.record;
       await startRound(m, startStation: 1);
@@ -394,11 +394,8 @@ void main() {
       expect(m.session.index, 1);
       await tapControl(tester, 'record.previous');
       expect(m.session.index, 0);
-      expect(find.text('Time T1'), findsOneWidget);
-      m.clock = () => DateTime.now().add(const Duration(seconds: 1));
-      await tapControl(tester, 'record.retime');
-      expect(m.round.firstShot[0], isNull);
-      expect(m.flow.phase, TimingPhase.armed);
+      expect(find.byKey(const ValueKey('record.retime')), findsNothing);
+      expect(find.text('Time T1'), findsNothing);
       await tapControl(tester, 'record.next');
       expect(m.session.index, 1);
 
@@ -516,7 +513,6 @@ void main() {
           'Hit 2nd',
           'Lost',
           'NO TARGET',
-          'Time T1',
           'Undo',
           'Range data',
           'New round',

@@ -59,8 +59,8 @@ struct TimingFlow: Equatable {
     /// Tap arming: when the 12 s after the tap end. Nil when the timer is not listening on a tap (ADR‑030).
     private(set) var listenUntil: Date?
     var preferences = TimingPreferences()
-    /// Release delay, ms: the status line shows shot times from clay release (ADR‑026).
-    var releaseDelayMs: Double = 0
+    /// Timing offset, ms: the status line shows shot times less this figure (ADR‑026).
+    var timingOffsetMs: Double = 0
 
     // MARK: rules
 
@@ -87,7 +87,7 @@ struct TimingFlow: Equatable {
         switch p {
         case .done: return "All 25 targets recorded."
         case .entry: return "Target \(i + 1)" + (s.round.firstShot[i] != nil ? " timed." : ": no time.") + " Enter direction and result. The timer then arms for the next target."
-        case .review: return "Target \(i + 1) is complete. Tap Time T\(i + 1) to time it again, or go to an open target."
+        case .review: return "Target \(i + 1) is complete. Go to an open target."
         default: return "Start the round. Timing begins at the first call."
         }
     }
@@ -139,9 +139,9 @@ struct TimingFlow: Equatable {
         status = (timingFor.map { "Target \($0 + 1): " } ?? "") + "1st shot " + shown(ms / 1000) + " s. Waiting for a 2nd shot."
     }
 
-    /// A call-to-shot time as the status line shows it: from clay release, "–" when not after the release.
+    /// A call-to-shot time as the status line shows it: less the timing offset, "–" when not longer than the offset.
     private func shown(_ seconds: Double) -> String {
-        ReleaseTime.of(seconds, delayMs: releaseDelayMs).map { JSText.fixed($0, 3) } ?? "–"
+        OffsetTime.of(seconds, offsetMs: timingOffsetMs).map { JSText.fixed($0, 3) } ?? "–"
     }
 
     /// Where a finished target's times go. Nil means: drop them and re-arm (`.arm` in the returned command).

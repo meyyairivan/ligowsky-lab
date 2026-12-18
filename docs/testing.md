@@ -38,6 +38,6 @@ CI runs the same (`.github/workflows/ci.yml`) plus a check that the fixtures are
 launch argument `-uitest` answers every arm 0.4 s later with `firstShot` 612 ms and a `target` 612 / 1034 ms, so the
 test can assert that the readout shows the time and that direction and result land in the ledger. Accessibility
 identifiers follow `screen.element.name`: `record.direction.left`, `record.result.hitFirst`, `record.noTarget`,
-`record.skip`, `record.retime`, `record.undo`, `record.previous`, `record.next`, `record.start`, `record.newRound`,
+`record.skip`, `record.undo`, `record.previous`, `record.next`, `record.start`, `record.newRound`,
 `record.target.N` (ledger rows, 1-based), `timer.start`, `timer.arm`, `timer.stop`, `timer.readout`. The tests live in
 `LIGOWSKYUITests/` and run on an iPhone simulator through the app scheme (`-only-testing:LIGOWSKYUITests`).

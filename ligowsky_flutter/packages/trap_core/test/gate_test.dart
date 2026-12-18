@@ -13,7 +13,7 @@ const twins = {
   'AnalysisReportTests.swift': 'analysis_report_test.dart',
   'DocumentAndExportTests.swift': 'document_and_export_test.dart',
   'FinalsRoundTests.swift': 'finals_round_test.dart',
-  'ReleaseTimeTests.swift': 'release_time_test.dart',
+  'OffsetTimeTests.swift': 'offset_time_test.dart',
   'ResultTimingTests.swift': 'result_timing_test.dart',
   'RoundSessionTests.swift': 'round_session_test.dart',
   'SchemeAndRuleTests.swift': 'scheme_and_rule_test.dart',

@@ -60,7 +60,7 @@ final class DocumentAndExportTests: XCTestCase {
     }
 
     func testBreakPerTargetAndCSVMatchWebApp() throws {
-        // The page's own break settings (BRK_DEF, release delay 50 ms), not the app's default, which is 150 ms since
+        // The page's own break settings (BRK_DEF, timing offset 50 ms), not the app's default, which is 150 ms since
         // ADR-025: the fixture was computed with these.
         let model = BreakDistanceModel(settings: breakSettings(try XCTUnwrap(try Fixtures.dict("break")["defaults"] as? [String: Any])))
         for (ri, fx) in try Fixtures.array("rounds").enumerated() {
@@ -143,7 +143,7 @@ final class DocumentAndExportTests: XCTestCase {
     /// Break settings from the page's `BRK` object as the fixture stores it (`delay`, `v`, `vs`, `size`).
     private func breakSettings(_ st: [String: Any]) -> BreakSettings {
         var s = BreakSettings()
-        s.releaseDelayMs = num(st["delay"])!; s.claySpeed = num(st["v"])!; s.shotSpeed = num(st["vs"])!
+        s.timingOffsetMs = num(st["delay"])!; s.claySpeed = num(st["v"])!; s.shotSpeed = num(st["vs"])!
         s.shotSize = ShotSize(rawValue: st["size"] as! String)!
         return s
     }

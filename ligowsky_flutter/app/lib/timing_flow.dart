@@ -193,12 +193,12 @@ final class TimingFlow {
   /// Start signal and arming.
   TimingPreferences preferences = TimingPreferences();
 
-  /// Release delay, ms: the status line shows shot times from clay release (ADR-026).
-  double releaseDelayMs = 0;
+  /// Timing offset, ms: the status line shows shot times less this figure (ADR-026).
+  double timingOffsetMs = 0;
 
-  /// A call-to-shot time as the status line shows it: from clay release, '–' when not after the release.
+  /// A call-to-shot time as the status line shows it: less the timing offset, '–' when not longer than the offset.
   String _shown(double seconds) {
-    final t = ReleaseTime.of(seconds, delayMs: releaseDelayMs);
+    final t = OffsetTime.of(seconds, offsetMs: timingOffsetMs);
     return t == null ? '–' : JSText.fixed(t, 3);
   }
 
@@ -241,7 +241,7 @@ final class TimingFlow {
         return 'Target ${i + 1}${s.round.firstShot[i] != null ? ' timed.' : ': no time.'}'
             ' Enter direction and result. The timer then arms for the next target.';
       case TimingPhase.review:
-        return 'Target ${i + 1} is complete. Tap Time T${i + 1} to time it again, or go to an open target.';
+        return 'Target ${i + 1} is complete. Go to an open target.';
       case TimingPhase.off || TimingPhase.wait || TimingPhase.idle || TimingPhase.armed || TimingPhase.timing:
         return 'Start the round. Timing begins at the first call.';
     }

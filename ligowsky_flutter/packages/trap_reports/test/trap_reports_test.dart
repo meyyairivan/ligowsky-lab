@@ -229,7 +229,7 @@ void main() {
     ).data(fullRound(id: 't', lostAt: [0, 6]));
     final reader = PdfReader(pdf);
     final text = reader.textRuns(reader.pages.first).join(' ');
-    // shot times from clay release: 0.720 s after the call shows as 0.570 with the 150 ms default (ADR-026)
+    // shot times less the timing offset: 0.720 s after the call shows as 0.570 with the 150 ms default (ADR-026)
     for (final expected in [
       '17-10-2026 | 03:10pm',
       '2026-10-17',

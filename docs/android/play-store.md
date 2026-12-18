@@ -58,7 +58,7 @@ TIME EVERY TARGET
 RECORD YOUR ROUND
 • 25 targets, station by station, in the correct order
 • Direction and result for every target: hit with the first or second barrel, or lost
-• NO TARGET when the clay does not come; undo and re-time when you need to
+• NO TARGET when the clay does not come; undo when you need to
 
 SEE WHERE YOU LOSE TARGETS
 • Analysis by station, direction and trap
@@ -82,8 +82,9 @@ LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 ```
 
 - **Checked against the Android app** (by reading the screens' code, 11 Dec 2026; the app was not run for this
-  step): call to first and second shot on Timer and Record; "12 Seconds" and "Automatic" in Settings; "NO TARGET",
-  "Undo" and "Time T#" (re-time) on Record; the analysis sections by direction, station and trap; break distance;
+  step): call to first and second shot on Timer and Record; "12 Seconds" and "Automatic" in Settings; "NO TARGET"
+  and "Undo" on Record ("Time T#" was removed on 18 Dec 2026); the analysis sections by direction, station and trap;
+  break distance;
   weather with the Open-Meteo credit; Share round as "Image, PDF or CSV"; "Back up all rounds" and "Restore or
   import a backup" in Settings. Check every line again before each update.
 - **No keyword field.** Google Play reads the name, the short description and the description. The App Store

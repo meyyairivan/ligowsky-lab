@@ -157,11 +157,11 @@ public struct AnalysisReport: Equatable, Sendable {
     public static let conditionTitles = ["Angle", "Height at 10 m", "Sky", "Wind", "Temperature", "Humidity"]
     public static let blockLabels = ["1–5", "6–10", "11–15", "16–20", "21–25"]
 
-    /// `releaseDelayMs`: shot times in the trap analysis and the timing sections are counted from clay release
+    /// `timingOffsetMs`: shot times in the trap analysis and the timing sections are shown less the timing offset
     /// (ADR‑026); break distances still come from the call‑to‑shot times.
-    public init(rounds list: [Round], scheme: Int, breakModel: BreakDistanceModel?, releaseDelayMs: Double = 0) {
+    public init(rounds list: [Round], scheme: Int, breakModel: BreakDistanceModel?, timingOffsetMs: Double = 0) {
         let tables = Analysis.tables(list)
-        let timed = list.map { $0.fromRelease(delayMs: releaseDelayMs) }
+        let timed = list.map { $0.lessOffset(offsetMs: timingOffsetMs) }
         func rows(_ title: String, rename: (String) -> String = { $0 }) -> [SplitRow] {
             (tables.first { $0.title == title }?.rows ?? []).map { r in
                 SplitRow(label: rename(r.key), split: ResultSplit(first: r.firstShotHits, second: r.hits - r.firstShotHits, lost: r.targets - r.hits))

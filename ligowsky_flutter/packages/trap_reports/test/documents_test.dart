@@ -154,7 +154,7 @@ void main() {
       final reader = PdfReader(exporter.data(round));
       expect(reader.textRuns(reader.pages.first), page.textRuns);
       expect(page.textRuns, containsAllInOrder(['SCORECARD', 'Mohammad Tajudeen', '23', '/25', 'ROUND', 'RESULT']));
-      // the footer says the shot times are from clay release (ADR-026)
+      // the footer says the shot times are less the timing offset (ADR-026)
       expect(
         page.textRuns.last,
         'Shot times: call to shot less 150 ms offset  ·  Created with LIGOWSKY LAB Ver 1.0.0  ·  2026-11-20',

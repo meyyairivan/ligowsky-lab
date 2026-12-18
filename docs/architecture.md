@@ -1,4 +1,4 @@
-# LIGOWSKY architecture
+# LIGOWSKY LAB architecture
 
 System design of the native app, with the decisions that shaped it. Companion to `docs/native-plan.md` (what and when)
 and `docs/design-system.md` (how it looks). `CLAUDE.md` carries the rules in short form.
@@ -483,9 +483,9 @@ Alternatives considered: keep the Premium code unreachable for a later paid rele
 would stay in the Android build); keep Premium with a paid Open‑Meteo plan (rejected by the owner's decision).
 
 
-**ADR‑025 The release delay defaults to 150 ms (7 Dec 2026).** Owner's decision, branch `delay-time-150ms`.
+**ADR‑025 The timing offset defaults to 150 ms (7 Dec 2026).** Owner's decision, branch `delay-time-150ms`.
 
-1. **What changes.** `BreakSettings.releaseDelayMs` (Swift, `TrapCore/BreakDistance.swift`) and its Dart port
+1. **What changes.** `BreakSettings.timingOffsetMs` (saved as `releaseDelayMs`) (Swift, `TrapCore/BreakDistance.swift`) and its Dart port
    (`trap_core/lib/src/break_distance.dart`) default to 150 ms instead of 50 ms. The model itself is unchanged; the
    shooter can still set 0 to 200 ms in Settings.
 2. **Why.** The timer measures call to shot, while the break-distance model needs the clay's flight time, which
@@ -494,7 +494,7 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
    with the machine arm and the clay's run to the trench front on top (its best estimate: 170 ms). 50 ms was too short.
 3. **Effect.** Break distances in Analysis and in CSV exports come out about 3 m shorter (5 hits of the golden round:
    −2.8 to −3.1 m). Timer readings, saved shot times, scores and the file formats do not change; the
-   `release_delay_ms` CSV column carries the value used.
+   `timing_offset_ms` CSV column (named `release_delay_ms` until ADR‑038) carries the value used.
 4. **Existing installs keep their saved value.** Settings are stored whole (`settings.v1`), so a phone that already
    saved settings stays at its stored delay until the shooter changes it; new installs and Erase all data get 150 ms.
 5. **Golden tests.** The fixtures are unchanged. The tests that compare break distances and the CSV with the page
@@ -508,21 +508,21 @@ first range round with 150 ms (KRC, 7 Dec 2026): the scorecard showed the new br
 unchanged call‑to‑shot times.
 
 1. **Stored times do not change.** The detector's call‑to‑shot times stay in the round, the document v2 JSON, the
-   backup and the CSV (`first_shot_s`, `second_shot_s`, with `release_delay_ms` in the same row). The
+   backup and the CSV (`first_shot_s`, `second_shot_s`, with `timing_offset_ms` in the same row; `release_delay_ms` until ADR‑038). The
    break‑distance model needs them, and the coach's tooling and the golden fixtures stay valid.
 2. **Every time the shooter sees is call‑to‑shot minus the timing offset**: the Timer readout and status line, the
    Record screen, the scorecard PNG and PDF (with "Shot times: call to shot less 150 ms offset" in the footer), and
    the Analysis screen and PDF (timing by result, distribution, spreads, the trap analysis' averages and fit). One
-   function does it in each app: `ReleaseTime.of` / `Round.fromRelease(delayMs:)` in TrapCore and its Dart twin in
-   `trap_core/lib/src/release_time.dart`. Spreads, splits and per‑trap deviations are unchanged by a constant
+   function does it in each app: `OffsetTime.of` / `Round.lessOffset(offsetMs:)` in TrapCore and its Dart twin in
+   `trap_core/lib/src/offset_time.dart`. Spreads, splits and per‑trap deviations are unchanged by a constant
    shift; only absolute times move. A time shorter than the offset shows as "–".
 3. **One setting.** The timing offset in Settings → Break distance (default 150 ms, ADR‑025) sets both the shown
    times and the break model, so a different figure later (for example 170 ms) moves old and new rounds together.
 4. **Golden tests.** `Analysis.trapAnalysis` and the other golden‑tested functions are unchanged and still get the
-   call‑to‑shot times in their tests; `AnalysisReport` takes `releaseDelayMs` (default 0) and feeds them the shifted
-   copy. `ReleaseTimeTests` (Swift) and `release_time_test.dart` (Dart) cover the rule.
+   call‑to‑shot times in their tests; `AnalysisReport` takes `timingOffsetMs` (default 0) and feeds them the shifted
+   copy. `OffsetTimeTests` (Swift) and `offset_time_test.dart` (Dart) cover the rule.
 
-Alternatives considered: storing release times (rejected: breaks the break model, the formats and every saved
+Alternatives considered: storing the times less the offset (rejected: breaks the break model, the formats and every saved
 round); showing both times side by side (rejected: no room on the scorecard and two numbers for one shot confuse).
 
 **ADR‑027 The Windows desktop app is removed (8 Dec 2026, withdraws ADR‑020).** Owner's decision, branch
@@ -736,3 +736,24 @@ session of 11 Dec, on the owner's document "LIGOWSKY LAB Disclaimer" (last updat
    a voice call.
 5. **The Android timer check screen too.** `timer_debug_main.dart` (its own entry point, not the app) loses its
    "Start by: beep" switch and its "Beep now (speaker)" button; it times from the call only.
+
+**ADR‑037 The "Time T#" (Re‑time) button is removed from Record (18 Dec 2026).** Owner's decision, in both apps:
+1. **Gone:** the "Time T#" button between Skip and Undo, and its mention in the status line of a complete target
+   ("Target N is complete. Go to an open target."). The row is Skip and Undo, each half of the width.
+2. **Why.** The button could only give a new time if a call and a shot followed the press; after the shot it only
+   cleared the time. A wrong time is taken back with Undo, then "12 Seconds" is tapped again.
+3. **Accepted loss.** Undo works in order: a wrong time on an earlier target is reached by undoing back to it, and
+   undoing a time after direction and result were entered takes those back first.
+4. **The logic stays.** `retime` in `RoundSession`, `RecordModel` and `TimingFlow` (and the Dart ports) is kept with
+   its tests; no screen calls it. Amends CLAUDE.md rule 6.
+
+**ADR‑038 The CSV column `release_delay_ms` is renamed `timing_offset_ms` (18 Dec 2026).** Owner's decision, in both apps:
+1. **What changes.** Only the header name of that one column. Its place in the row, its value (the timing offset in
+   ms, ADR‑025/026) and every other column are as before. In code `ReleaseTime` is `OffsetTime` and the setting is
+   `timingOffsetMs`.
+2. **Why.** The old names called the offset a release time, the opposite of what the Settings screen says.
+3. **What stays.** The saved setting key is still `releaseDelayMs`, so settings and backups from earlier builds load.
+   The golden fixtures are not regenerated: the test helper reads the page's `release_delay_ms` header as
+   `timing_offset_ms`, as it already drops the choke columns (ADR‑035).
+4. **Cost.** Tooling that reads the CSV by column name must use the new name; tooling that reads by position is
+   unaffected.

@@ -1,4 +1,4 @@
-# LIGOWSKY Android — release key and release build (phase A8)
+# LIGOWSKY LAB Android — release key and release build (phase A8)
 
 The release build is signed with **your** key. It is never in this repository and never typed, stored or printed by
 a Claude session: you make it once, by hand, with the steps below. Without it a release build stops with the reason

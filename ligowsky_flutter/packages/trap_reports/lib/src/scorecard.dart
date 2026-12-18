@@ -69,9 +69,9 @@ abstract final class Scorecard {
       for (var i = 0; i < Round.targetCount; i++) round.firstShot[i] != null || round.secondShot[i] != null,
     ].any((t) => t);
     final showBreak = timing && breakModel.settings.enabled;
-    // shot times are shown from clay release (ADR-026); break distances use `round`
-    final shown = round.fromRelease(delayMs: breakModel.settings.releaseDelayMs);
-    final delayMs = breakModel.settings.releaseDelayMs.round();
+    // shot times are shown less the timing offset (ADR-026); break distances use `round`
+    final shown = round.lessOffset(offsetMs: breakModel.settings.timingOffsetMs);
+    final offsetMs = breakModel.settings.timingOffsetMs.round();
     final counts = round.counts;
     final resultRows = [
       (Paper.first, '${counts.hitFirst} first barrel', TargetResult.hitFirst, counts.hitFirst),
@@ -461,7 +461,7 @@ abstract final class Scorecard {
       final day = today ?? DateText.day(DateTime.now());
       final h = p.lineHeight(Face.regular, 8);
       p.text(
-        '${timing && delayMs != 0 ? 'Shot times: call to shot less $delayMs ms offset  ·  ' : ''}'
+        '${timing && offsetMs != 0 ? 'Shot times: call to shot less $offsetMs ms offset  ·  ' : ''}'
         'Created with ${AppConstants.displayName} Ver $appVersion  ·  $day',
         0,
         pageH - 8 - h,

@@ -76,7 +76,7 @@ void main() {
     });
 
     test('testBreakPerTargetAndCSVMatchWebApp', () {
-      // The page's own break settings (BRK_DEF, release delay 50 ms), not the app's default, which is 150 ms since
+      // The page's own break settings (BRK_DEF, timing offset 50 ms), not the app's default, which is 150 ms since
       // ADR-025: the fixture was computed with these.
       final model = BreakDistanceModel(settings: _breakSettings(object(Fixtures.dict('break')['defaults'])));
       for (final (ri, fx) in Fixtures.array('rounds').indexed) {
@@ -176,7 +176,7 @@ void main() {
 
 /// Break settings from the page's `BRK` object as the fixture stores it (`delay`, `v`, `vs`, `size`).
 BreakSettings _breakSettings(Json st) => BreakSettings()
-  ..releaseDelayMs = num_(st['delay'])!
+  ..timingOffsetMs = num_(st['delay'])!
   ..claySpeed = num_(st['v'])!
   ..shotSpeed = num_(st['vs'])!
   ..shotSize = ShotSize.fromRaw(st['size']! as String)!;

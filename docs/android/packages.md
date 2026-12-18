@@ -1,4 +1,4 @@
-# LIGOWSKY Android — audited packages
+# LIGOWSKY LAB Android — audited packages
 
 Rule 5 of `docs/android/phases.md` and ADR‑019: nothing from pub.dev is added before it is audited and listed here
 with its version pinned. Vendored C code is listed with its version and SHA‑256.

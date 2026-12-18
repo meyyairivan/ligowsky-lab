@@ -5,7 +5,7 @@ import 'dart:math';
 import 'analysis.dart';
 import 'break_distance.dart';
 import 'direction.dart';
-import 'release_time.dart';
+import 'offset_time.dart';
 import 'result_timing.dart';
 import 'round.dart';
 import 'round_rules.dart';
@@ -362,16 +362,16 @@ final class ReportScope {
 /// Everything the Analysis screen and the Analysis PDF show, worked out once from a list of rounds.
 final class AnalysisReport {
   /// The report of [rounds]; the trap analysis is of [scheme]; no breaks without a [breakModel]. Shot times in the
-  /// trap analysis and the timing sections are counted from clay release, [releaseDelayMs] after the call
+  /// trap analysis and the timing sections are shown less the timing offset, [timingOffsetMs]
   /// (ADR-026); break distances still come from the call-to-shot times.
   factory AnalysisReport({
     required List<Round> rounds,
     required int scheme,
     BreakDistanceModel? breakModel,
-    double releaseDelayMs = 0,
+    double timingOffsetMs = 0,
   }) {
     final list = rounds;
-    final timed = [for (final r in list) r.fromRelease(delayMs: releaseDelayMs)];
+    final timed = [for (final r in list) r.lessOffset(offsetMs: timingOffsetMs)];
     final tables = Analysis.tables(list);
     List<SplitRow> rows(String title, {String Function(String key)? rename}) {
       for (final t in tables) {

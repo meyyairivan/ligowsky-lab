@@ -40,7 +40,7 @@ final class RecordFlowUITests: XCTestCase {
     }
 
     /// Start the timer on the Timer screen; the scripted timer answers the arm with a 612 ms first shot and the
-    /// readout shows it from clay release (0.462 with the 150 ms default, ADR-026). Then the result entry arms the
+    /// readout shows it less the timing offset (0.462 with the 150 ms default, ADR-026). Then the result entry arms the
     /// next target and the readout returns to 0.000.
     func testScriptedTimerTimesATarget() {
         // Relaunch straight onto the Timer screen (the same launch argument the screenshot script uses), which

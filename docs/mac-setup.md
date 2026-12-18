@@ -1,4 +1,4 @@
-# Mac setup for building LIGOWSKY with Claude Code
+# Mac setup for building LIGOWSKY LAB with Claude Code
 
 ## Once
 

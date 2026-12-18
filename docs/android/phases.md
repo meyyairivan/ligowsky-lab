@@ -1,4 +1,4 @@
-# LIGOWSKY Android — plan by phase, with 100 % gates
+# LIGOWSKY LAB Android — plan by phase, with 100 % gates
 
 Flutter + Dart app, Dart shot detector, audio capture in C (miniaudio) through `dart:ffi`, and a thin Kotlin plugin
 for the three things Android only offers through its own API. One phase per chat session.

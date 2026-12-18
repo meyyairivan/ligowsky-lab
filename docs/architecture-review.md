@@ -1,4 +1,4 @@
-# LIGOWSKY — Senior architect's evaluation
+# LIGOWSKY LAB — Senior architect's evaluation
 
 *22 October 2026 · repository state: 13 commits, 7 Swift packages, nothing compiled yet*
 

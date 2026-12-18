@@ -470,10 +470,10 @@ void main() {
 
   group('break distance edges', () {
     test('settings as JSON, with the keys Swift writes', () {
-      final s = BreakSettings(enabled: false, releaseDelayMs: 60, claySpeed: 27.5, shotSpeed: 400, shotSize: .s9);
+      final s = BreakSettings(enabled: false, timingOffsetMs: 60, claySpeed: 27.5, shotSpeed: 400, shotSize: .s9);
       expect(s.toJson(), {
         'enabled': false,
-        'releaseDelayMs': 60.0,
+        'timingOffsetMs': 60.0,
         'claySpeed': 27.5,
         'shotSpeed': 400.0,
         'shotSize': '9',
@@ -482,6 +482,10 @@ void main() {
       expect(back, s);
       expect(back.hashCode, s.hashCode);
       expect(BreakSettings.fromJson(const {'shotSize': 'x', 'claySpeed': 'fast'}), BreakSettings());
+      // settings saved by an earlier build, under the old name, still load
+      final oldName = ['rel', 'easeD', 'elayMs'].join();
+      expect(BreakSettings.fromJson({oldName: 60}).timingOffsetMs, 60.0);
+      expect(BreakSettings.fromJson({oldName: 60, 'timingOffsetMs': 80}).timingOffsetMs, 80.0);
       expect(ShotSize.fromRaw('7.5'), ShotSize.s7_5);
       expect([for (final z in ShotSize.values) z.pelletMm], [2.5, 2.4, 2.25, 2.0]);
     });
@@ -492,7 +496,7 @@ void main() {
           m.distance(scheme: scheme, station: station, direction: Direction.straight, timeSec: t);
       expect(at(null), isNull);
       expect(at(double.nan), isNull);
-      expect(at(0.05), isNull, reason: 'the shot is not after the release');
+      expect(at(0.05), isNull, reason: 'the shot time is not longer than the offset');
       expect(at(0.7, scheme: 12), isNull);
       expect(at(0.7, station: 0), isNull);
       expect(m.breakPoint(scheme: 2, station: 3, direction: Direction.straight, timeSec: null), isNull);

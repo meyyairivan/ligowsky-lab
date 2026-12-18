@@ -187,7 +187,7 @@ final class TrapReportsTests: XCTestCase {
         BWFont.registerFonts()
         let pdf = try ScorecardPDFExporter(breakModel: BreakDistanceModel(), appVersion: "1.0.0").data(for: fullRound(id: "t", lostAt: [0, 6]))
         let text = try XCTUnwrap(PDFDocument(data: pdf)?.page(at: 0)?.string)
-        // shot times from clay release: 0.720 s after the call shows as 0.570 with the 150 ms default (ADR-026)
+        // shot times less the timing offset: 0.720 s after the call shows as 0.570 with the 150 ms default (ADR-026)
         for expected in ["17-10-2026 | 03:10pm", "2026-10-17", "0.570", "T1", "2.50 m", "Ver 1.0.0",
                          "Shot times: call to shot less 150 ms offset"] {
             XCTAssertTrue(text.contains(expected), "\"\(expected)\" missing from the PDF text")

@@ -116,7 +116,7 @@ final class ScreenTourUITests: XCTestCase {
         wait(0.3)
         shot("timer-listening")
         let readout = app.descendants(matching: .any)["timer.readout"].firstMatch
-        _ = waitFor(readout, label: "First shot 0.462", timeout: 6)   // 612 ms after the call, 150 ms release delay (ADR-026)
+        _ = waitFor(readout, label: "First shot 0.462", timeout: 6)   // 612 ms after the call, 150 ms timing offset (ADR-026)
         shot("shot-timed")
         app.swipeUp(); wait(0.5)
         shot("level-meter-and-audio-check")

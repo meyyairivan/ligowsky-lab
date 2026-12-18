@@ -205,7 +205,7 @@ abstract final class LibraryActions {
       rounds: chosen,
       scheme: scheme,
       breakModel: AnalysisFilters.breakModel(app.settings),
-      releaseDelayMs: app.settings.breakDistance.releaseDelayMs,
+      timingOffsetMs: app.settings.breakDistance.timingOffsetMs,
     ),
     shooter: shooter(app),
     scopeTitle: _scopeTitle(all, chosen, scope, range, type),

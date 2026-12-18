@@ -110,8 +110,8 @@ void main() {
       await tapControl(tester, 'record.arm');
       await pumpUntil(tester, find.byWidgetPredicate((_) => m.isTimerRunning && m.flow.phase != TimingPhase.idle));
       expect(control('record.arm'), findsNothing, reason: 'listening: no second tap');
-      // the call and the shots of this target arrive from the timer; the screen shows them from clay release
-      // (612 / 1034 ms after the call, 150 ms release delay, ADR-026)
+      // the call and the shots of this target arrive from the timer; the screen shows them less the timing offset
+      // (612 / 1034 ms after the call, 150 ms timing offset, ADR-026)
       await pumpUntil(tester, find.text('1st 0.462 s · 2nd 0.884 s'));
       expect(m.flow.phase, TimingPhase.entry, reason: 'target ${i + 1} waits for its entry');
       expect(m.session.index, i);

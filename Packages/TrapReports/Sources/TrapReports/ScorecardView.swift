@@ -21,9 +21,9 @@ public struct ScorecardView: View {
 
     private var timing: Bool { (0..<Round.targetCount).contains { round.firstShot[$0] != nil || round.secondShot[$0] != nil } }
     private var showBreak: Bool { timing && breakModel.settings.enabled }
-    /// The round with its shot times counted from clay release (ADR‑026); break distances use `round`.
-    private var shown: Round { round.fromRelease(delayMs: breakModel.settings.releaseDelayMs) }
-    private var delayMs: Int { Int(breakModel.settings.releaseDelayMs.rounded()) }
+    /// The round with its shot times shown less the timing offset (ADR‑026); break distances use `round`.
+    private var shown: Round { round.lessOffset(offsetMs: breakModel.settings.timingOffsetMs) }
+    private var offsetMs: Int { Int(breakModel.settings.timingOffsetMs.rounded()) }
     // A printed page: white paper whatever the appearance; brand deep blue for the bands (white text at 5.7:1).
     private let paper = Color.white, ink = Color.black, muted = BW.brandGrey, band = Color(hex: 0xF3F3F3), line = Color(hex: 0xE2E1E1)
     private let brand = BW.brandBlueDeep
@@ -41,7 +41,7 @@ public struct ScorecardView: View {
             .padding(.horizontal, 30)
             .padding(.top, 14)
             Spacer(minLength: 10)   // the average rows never touch the footer
-            Text((timing && delayMs != 0 ? "Shot times: call to shot less \(delayMs) ms offset  ·  " : "")
+            Text((timing && offsetMs != 0 ? "Shot times: call to shot less \(offsetMs) ms offset  ·  " : "")
                  + "Created with \(AppConstants.displayName) Ver \(appVersion)  ·  \(today)")
                 .font(BWFont.inter(fixed: 8)).foregroundStyle(muted)
                 .frame(maxWidth: .infinity).padding(.bottom, 8)

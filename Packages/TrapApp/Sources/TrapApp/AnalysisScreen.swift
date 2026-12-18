@@ -35,7 +35,7 @@ struct AnalysisScreen: View {
         let pick = scheme.flatMap { s in Analysis.schemeCounts(chosen)[s] != nil ? s : nil }
             ?? Analysis.dominantScheme(chosen) ?? Schemes.defaultScheme
         let report = TrapLog.measure("analysis report") { AnalysisReport(rounds: chosen, scheme: pick, breakModel: breakModel,
-                                    releaseDelayMs: app.settings.breakDistance.releaseDelayMs) }
+                                    timingOffsetMs: app.settings.breakDistance.timingOffsetMs) }
         ScreenScroll(title: "Analysis") {
             Picker("Analysis of", selection: $kind) {
                 ForEach(AnalysisKind.allCases) { Text($0.title).tag($0) }
@@ -145,7 +145,7 @@ struct AnalysisScreen: View {
             }
             ShareReportButton(input: {
                 AnalysisPDFInput(report: AnalysisReport(rounds: chosen, scheme: pick, breakModel: breakModel,
-                                    releaseDelayMs: app.settings.breakDistance.releaseDelayMs),
+                                    timingOffsetMs: app.settings.breakDistance.timingOffsetMs),
                                  shooter: shooter, scopeTitle: [scope.title(rounds), range, type].compactMap { $0 }.joined(separator: " · ") + " · " + "\(chosen.count) round\(chosen.count == 1 ? "" : "s")",
                                  details: details(chosen), breakNote: breakNote)
             })
@@ -172,7 +172,7 @@ struct AnalysisScreen: View {
     private var breakNote: String? {
         let b = app.settings.breakDistance
         guard b.enabled else { return nil }
-        return "Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time with the break-distance model: timing offset \(Int(b.releaseDelayMs)) ms, clay \(Int(b.claySpeed)) m/s, "
+        return "Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time with the break-distance model: timing offset \(Int(b.timingOffsetMs)) ms, clay \(Int(b.claySpeed)) m/s, "
             + "shot \(Int(b.shotSpeed)) m/s, size \(b.shotSize.rawValue). Change them in Timer, Break distance."
     }
 

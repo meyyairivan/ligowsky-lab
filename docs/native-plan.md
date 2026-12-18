@@ -1,4 +1,4 @@
-# LIGOWSKY → 100% native Apple app (local‑first, App Store next)
+# LIGOWSKY LAB → 100% native Apple app (local‑first, App Store next)
 
 Discussion and plan, based on a full read of the 7.0.7 iPhone project zip.
 
@@ -20,7 +20,7 @@ The page is the same PWA that runs on GitHub Pages; the iOS app only replaces th
 **Feature inventory** (what a native rewrite must reproduce):
 
 - **Record tab**: range data (date, time, session, type, scheme 1–10, field, place), conditions (sky, wind, temp, humidity, auto‑filled from location + Open‑Meteo), 25‑target entry (station 1–5, direction L/S/R, result G/Y/R = hit 1st barrel / hit 2nd barrel / lost), direction quota prediction, Skip, Re‑time, Undo, **NO TARGET** counter, scorecard, targets ledger, done card, share panel.
-- **Timer tab**: start/stop, input picker (phone mic vs DJI/Lark receiver, "System default" prefers external), audio‑in diagnostic line, live level meter, rejected‑sounds log, timer settings (call dB, shot dB, echo ms, offset, min call ms, 2nd‑shot window, call gate), **Break distance** model (release delay, clay speed, shot V1, shot size, with scheme angle/height and air drag), round audio record + share, "Time a recording" (offline analysis of an audio file), tap and beep arming modes.
+- **Timer tab**: start/stop, input picker (phone mic vs DJI/Lark receiver, "System default" prefers external), audio‑in diagnostic line, live level meter, rejected‑sounds log, timer settings (call dB, shot dB, echo ms, offset, min call ms, 2nd‑shot window, call gate), **Break distance** model (timing offset, clay speed, shot V1, shot size, with scheme angle/height and air drag), round audio record + share, "Time a recording" (offline analysis of an audio file), tap and beep arming modes.
 - **Rounds tab**: list, open, delete, per‑round exports.
 - **Analysis tab**: overview tiles, trend, 8 dimensions (direction, station, angle band, height band, position in round, scheme, sky, wind), per‑scheme trap analysis with a least‑squares geometry fit and plain‑language findings.
 - **Schemes tab**: ISSF scheme table (10 schemes × 5 stations × 3 machines: side, angle, height).

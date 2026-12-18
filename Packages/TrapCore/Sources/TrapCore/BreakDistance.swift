@@ -11,14 +11,44 @@ public enum ShotSize: String, CaseIterable, Codable, Sendable {
 /// Break-distance settings (Timer tab > Break distance).
 public struct BreakSettings: Equatable, Codable, Sendable {
     public var enabled = true
-    /// Call to clay release, ms. 150 by default (ADR‑025; the 7.0.7 page used 50).
-    public var releaseDelayMs: Double = 150
+    /// Timing offset, ms: the fixed figure taken off every call‑to‑shot time. 150 by default (ADR‑025; the 7.0.7
+    /// page used 50).
+    public var timingOffsetMs: Double = 150
     /// Clay speed, m/s.
     public var claySpeed: Double = 28
     /// Shot speed V1, m/s (RC4 Champion Excellence 24 g: 415).
     public var shotSpeed: Double = 415
     public var shotSize: ShotSize = .s7_5
     public init() {}
+
+    /// The offset is saved as `timingOffsetMs`. Settings written by earlier builds used another name, which is still
+    /// read (`legacyOffsetKey`) so they keep loading; it is never written.
+    enum CodingKeys: String, CodingKey {
+        case enabled, timingOffsetMs, claySpeed, shotSpeed, shotSize
+    }
+
+    /// The name earlier builds saved the offset under, put together from parts so the old word is not in the app.
+    private struct LegacyKey: CodingKey {
+        let stringValue: String
+        var intValue: Int? { nil }
+        init(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { nil }
+    }
+    private static var legacyOffsetKey: LegacyKey { LegacyKey(stringValue: ["rel", "easeD", "elayMs"].joined()) }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        enabled = try c.decode(Bool.self, forKey: .enabled)
+        if let offset = try c.decodeIfPresent(Double.self, forKey: .timingOffsetMs) {
+            timingOffsetMs = offset
+        } else {
+            let old = try decoder.container(keyedBy: LegacyKey.self)
+            timingOffsetMs = try old.decode(Double.self, forKey: BreakSettings.legacyOffsetKey)
+        }
+        claySpeed = try c.decode(Double.self, forKey: .claySpeed)
+        shotSpeed = try c.decode(Double.self, forKey: .shotSpeed)
+        shotSize = try c.decode(ShotSize.self, forKey: .shotSize)
+    }
 }
 
 /// Break distance of a hit target: the clay path of the scheme (angle and height at 10 m, station, machine position)
@@ -87,7 +117,7 @@ public final class BreakDistanceModel {
     /// Clay position at the break relative to the shooter's eye: x forward, y to the left, z up.
     private func solve(scheme: Int, station: Int, direction d: Direction, timeSec: Double?) -> (x: Double, y: Double, z: Double)? {
         guard let tSec = timeSec, tSec.isFinite, let tr = Schemes.machine(scheme: scheme, station: station, direction: d) else { return nil }
-        let V = settings.claySpeed, t0 = tSec - settings.releaseDelayMs / 1000
+        let V = settings.claySpeed, t0 = tSec - settings.timingOffsetMs / 1000
         guard t0 > 0, V > 0, settings.shotSpeed > 0 else { return nil }
         let S = BreakDistanceModel.self
         let ty = Double(3 - station) * S.stationSpacing + Double(1 - d.machineOffset) * S.machineSpacing

@@ -91,7 +91,9 @@ reference in `Tools/golden/reference/`; it is never shipped or extended. Progres
 5. **Olympic Trap facts are fixed**: 25 targets, 5 stations, order 3‑4‑5‑1‑2 from the chosen start station, each station
    gets 2 right, 1 straight, 2 left; results G/Y/R; direction codes R/S/L. Do not "simplify" these.
 6. **Keep the range flow**: call and shots → direction and result → arm the next target and reset to 0.000. Shots fired
-   while a result is being entered are ignored. Skip, Re‑time, Undo and NO TARGET must keep their 7.0.7 meaning.
+   while a result is being entered are ignored. Skip, Undo and NO TARGET must keep their 7.0.7 meaning.
+   **No Re‑time button (owner, 18 Dec 2026):** the "Time T#" button is removed from Record in both apps; the row is
+   Skip and Undo. A wrong time is taken back with Undo. Do not put the button back without a new owner's decision.
    **Arming (ADR‑030, 9 Dec 2026):** the default is "12 Seconds": one tap on "12 Seconds" on Record per target
    (the first tap starts the timer when it is off; Start timer on Timer still works); the timer listens for that one target and stops after 12 s without a shot.
    Automatic arming (the 7.0.7 flow, no limit) stays in Settings. The Timer screen has no arm button.

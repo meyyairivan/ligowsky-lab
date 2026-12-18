@@ -14,9 +14,9 @@ import 'support/scripted_timer.dart';
 Direction openDirection(Round r, int i) =>
     [Direction.right, Direction.straight, Direction.left].firstWhere((d) => !r.isFull(i, d));
 
-/// The 7.0.7 page's clock: times from the call, no release delay. These tests check the range flow against the
-/// page; the release-time display (ADR-026) has its own test at the end.
-void _page(AppSettings s) => s.breakDistance.releaseDelayMs = 0;
+/// The 7.0.7 page's clock: times from the call, no timing offset. These tests check the range flow against the
+/// page; the timing-offset display (ADR-026) has its own test at the end.
+void _page(AppSettings s) => s.breakDistance.timingOffsetMs = 0;
 
 void main() {
   group('gate A5 row 2: the range flow', () {
@@ -197,7 +197,7 @@ void main() {
       await m.record(direction: Direction.left, result: TargetResult.lost);
       m.select(0);
       expect(m.flow.phase, TimingPhase.review);
-      expect(m.flow.status, 'Target 1 is complete. Tap Time T1 to time it again, or go to an open target.');
+      expect(m.flow.status, 'Target 1 is complete. Go to an open target.');
 
       await m.retime();
       expect(m.round.firstShot[0], isNull);
@@ -405,9 +405,9 @@ void main() {
     });
   });
 
-  group('ADR-026: times are shown from clay release', () {
+  group('ADR-026: times are shown less the timing offset', () {
     test(
-      'with the 150 ms default the readout and the status line show release times; the round keeps call times',
+      'with the 150 ms default the readout and the status line show offset times; the round keeps call times',
       () async {
         final (m, timer) = await recording();
         timer.send(const TimerFirstShot(612.7));

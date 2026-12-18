@@ -1,4 +1,4 @@
-# LIGOWSKY Android and desktop — progress by gate row
+# LIGOWSKY LAB Android and desktop — progress by gate row
 
 One table of every gate row of `docs/android/phases.md`, phases A0–A9 and D0–D2, with its state as the gate record
 says it, and where the proof is. **Taken from the records as they are** (20 Nov 2026, end of the A8 build session):

@@ -1,4 +1,4 @@
-# LIGOWSKY — How to compile, test and ship without a Mac on your desk
+# LIGOWSKY LAB — How to compile, test and ship without a Mac on your desk
 
 *22 October 2026*
 

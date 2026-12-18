@@ -14,7 +14,7 @@ abstract final class CSVExport {
     'scheme', 'field', 'sky', 'wind', 'temp_c', 'humidity_pct', 'shooter', 'place', 'weapon', 'ammo',
     'seq', 'station', 'direction', 'trap', 'side', 'angle_deg', 'angle_signed_deg', 'height_m',
     'status', 'hit', 'first_shot_s', 'second_shot_s', 'notes', 'call_db', 'timer_mic', 'break_m', 'break_shot',
-    'release_delay_ms', 'shot_v1_ms', 'shot_size', 'no_target',
+    'timing_offset_ms', 'shot_v1_ms', 'shot_size', 'no_target',
   ];
 
   /// The CSV text of [rounds]: the header, then one line per target that has anything entered.
@@ -35,7 +35,7 @@ abstract final class CSVExport {
           r.sky, r.wind, r.temperature, r.humidity, r.shooter, r.place, r.weapon, r.ammo,
           i + 1, stn, d?.rawValue, t?.number, t?.side, t?.angle, t?.signedAngle, t?.height, st?.rawValue,
           st == null ? null : (st.isHit ? 1 : 0), r.firstShot[i], r.secondShot[i], r.notes, r.callLevel[i],
-          r.timerMic[i], brk, brk == null ? null : r.breakShot(i), b.releaseDelayMs, b.shotSpeed,
+          r.timerMic[i], brk, brk == null ? null : r.breakShot(i), b.timingOffsetMs, b.shotSpeed,
           b.shotSize.rawValue, r.noTargetCount(i),
         ];
         out.add(row.map(cell).join(','));

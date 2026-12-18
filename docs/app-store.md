@@ -47,7 +47,7 @@ LIGOWSKY LAB is a shot timer and scorecard for trap, a clay target shooting spor
 
 SIGN-IN: Not required. The app opens on Home and every feature works without an account. An account is optional (Settings → Account); it is stored on the device only, there is no server. Settings → Account → Delete account removes it. Settings → Erase all data removes everything the app has stored.
 
-MICROPHONE: Used only while the timer is on, to measure the time from the shooter's call to the shots. The sound is analysed on the device; nothing is uploaded. At a shooting range the shooter wears an external wireless microphone (for example a DJI Mic Mini 2, sold separately) and its receiver is plugged into the iPhone. You do not need one for this test: in a quiet room the iPhone's own microphone is enough.
+MICROPHONE: LIGOWSKY LAB uses an external wireless microphone worn by the athlete, or the iPhone's built-in microphone, solely while the timer is running, to detect the athlete's call and gunshots for call-to-shot timing. Audio is processed in real time in memory on the device and is never uploaded; nothing is saved unless the athlete turns on the optional "Round audio" switch, which saves audio on the device only. At a shooting range the shooter wears an external wireless microphone (for example a DJI Mic Mini 2, sold separately) and its receiver is plugged into the iPhone. You do not need one for this test: in a quiet room the iPhone's own microphone is enough.
 
 HOW TO TEST THE TIMER WITHOUT A RANGE:
 1. Open Record. Type any range name, pick Field 1 and tap "Start round".
@@ -111,7 +111,7 @@ TIME EVERY TARGET
 RECORD YOUR ROUND
 • 25 targets, station by station, in the correct order
 • Direction and result for every target: hit with the first or second barrel, or lost
-• NO TARGET when the clay does not come; undo and re-time when you need to
+• NO TARGET when the clay does not come; undo when you need to
 
 SEE WHERE YOU LOSE TARGETS
 • Analysis by station, direction and trap

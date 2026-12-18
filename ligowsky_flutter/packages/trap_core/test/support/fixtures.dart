@@ -89,6 +89,9 @@ String withoutChokeColumns(String csv) {
       rows.last.last.write(c);
     }
   }
+  // the page's `release_delay_ms` is the app's `timing_offset_ms` (ADR-038)
+  final renamed = rows.first.indexWhere((name) => '$name' == 'release_delay_ms');
+  if (renamed >= 0) rows.first[renamed] = StringBuffer('timing_offset_ms');
   final keep = [
     for (final (n, name) in rows.first.indexed)
       if (!'$name'.startsWith('choke_')) n,

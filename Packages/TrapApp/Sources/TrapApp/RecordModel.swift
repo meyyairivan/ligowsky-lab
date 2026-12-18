@@ -12,7 +12,7 @@ import TrapPlatform
 final class RecordModel {
     private(set) var session: RoundSession
     private(set) var flow = TimingFlow()
-    /// The last shot times shown on the readout, seconds from clay release (ADR‑026).
+    /// The last shot times shown on the readout, seconds, less the timing offset (ADR‑026).
     private(set) var readout: (first: Double, second: Double?)?
     /// One line of feedback under the entry (undo, NO TARGET, errors).
     private(set) var message: String?
@@ -45,7 +45,7 @@ final class RecordModel {
         let saved = defaults.string(forKey: AppState.currentRoundKey).flatMap { try? repository.fetch(id: $0) }
         session = RoundSession(round: saved ?? Round.new())
         flow.preferences = settings.timing
-        flow.releaseDelayMs = settings.breakDistance.releaseDelayMs
+        flow.timingOffsetMs = settings.breakDistance.timingOffsetMs
         if saved == nil { session = RoundSession(round: freshRound()) }
         syncGate(force: true)
         timer.onEvent = { [weak self] e in self?.handle(e) }
@@ -59,7 +59,7 @@ final class RecordModel {
     func apply(_ s: AppSettings) {
         settings = s
         flow.preferences = s.timing
-        flow.releaseDelayMs = s.breakDistance.releaseDelayMs
+        flow.timingOffsetMs = s.breakDistance.timingOffsetMs
         syncGate(force: true)
     }
 
@@ -235,8 +235,8 @@ final class RecordModel {
         command(c)
     }
 
-    /// A call-to-shot time as the screens show it: from clay release (ADR‑026).
-    func shownTime(_ t: Double?) -> Double? { ReleaseTime.of(t, delayMs: settings.breakDistance.releaseDelayMs) }
+    /// A call-to-shot time as the screens show it: less the timing offset (ADR‑026).
+    func shownTime(_ t: Double?) -> Double? { OffsetTime.of(t, offsetMs: settings.breakDistance.timingOffsetMs) }
 
     func handle(_ e: TimerEvent) {
         switch e {

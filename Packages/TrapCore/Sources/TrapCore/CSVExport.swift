@@ -4,7 +4,7 @@ import Foundation
 /// without its two choke columns (ADR‑035).
 public enum CSVExport {
     public static let header = ["round_id", "shooter_id", "date", "start_time", "start_station", "session", "session_id", "round_type", "scheme", "field", "sky", "wind", "temp_c", "humidity_pct", "shooter",
-                                "place", "weapon", "ammo", "seq", "station", "direction", "trap", "side", "angle_deg", "angle_signed_deg", "height_m", "status", "hit", "first_shot_s", "second_shot_s", "notes", "call_db", "timer_mic", "break_m", "break_shot", "release_delay_ms", "shot_v1_ms", "shot_size", "no_target"]
+                                "place", "weapon", "ammo", "seq", "station", "direction", "trap", "side", "angle_deg", "angle_signed_deg", "height_m", "status", "hit", "first_shot_s", "second_shot_s", "notes", "call_db", "timer_mic", "break_m", "break_shot", "timing_offset_ms", "shot_v1_ms", "shot_size", "no_target"]
 
     public static func csv(rounds: [Round], breakModel: BreakDistanceModel) -> String {
         var out = [header.joined(separator: ",")]
@@ -19,7 +19,7 @@ public enum CSVExport {
                 let row: [Any?] = [r.id, r.uid, r.date, r.startTime, r.startStation, r.session, r.sessionId, r.type, r.scheme, r.field, r.sky, r.wind, r.temperature, r.humidity, r.shooter,
                                    r.place, r.weapon, r.ammo, i + 1, stn, d?.rawValue, t?.number, t?.side, t?.angle, t?.signedAngle, t?.height,
                                    st?.rawValue, st.map { $0.isHit ? 1 : 0 }, r.firstShot[i], r.secondShot[i], r.notes, r.callLevel[i], r.timerMic[i],
-                                   brk, brk.map { _ in r.breakShot(at: i) }, b.releaseDelayMs, b.shotSpeed, b.shotSize.rawValue, r.noTargetCount(at: i)]
+                                   brk, brk.map { _ in r.breakShot(at: i) }, b.timingOffsetMs, b.shotSpeed, b.shotSize.rawValue, r.noTargetCount(at: i)]
                 out.append(row.map(cell).joined(separator: ","))
             }
         }

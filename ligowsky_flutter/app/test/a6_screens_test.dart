@@ -257,8 +257,8 @@ void main() {
   group('gate A6 row 5: every number on the Analysis screen', () {
     for (final (n, set) in analysisSets().indexed) {
       testWidgets('analysis.json set $n, "${set.name}"', (tester) async {
-        // analysis.json has the page's times, from the call: no release delay (ADR-026)
-        final t = await testApp(rounds: set.rounds, breakDistance: BreakSettings(releaseDelayMs: 0));
+        // analysis.json has the page's times, from the call: no timing offset (ADR-026)
+        final t = await testApp(rounds: set.rounds, breakDistance: BreakSettings(timingOffsetMs: 0));
         await pumpApp(tester, t.app, size: const Size(1100, 800), section: AppSection.analysis);
         final fx = set.fixture;
         final ov = fx['overview']! as Map<String, Object?>;
@@ -272,7 +272,7 @@ void main() {
         final report = AnalysisReport(
           rounds: chosen,
           scheme: dominant,
-          breakModel: BreakDistanceModel(settings: BreakSettings(releaseDelayMs: 0)),
+          breakModel: BreakDistanceModel(settings: BreakSettings(timingOffsetMs: 0)),
         );
 
         // overview: the page's own numbers

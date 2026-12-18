@@ -1,4 +1,4 @@
-# LIGOWSKY — App Store release review: India, EU, USA, local-first subscription
+# LIGOWSKY LAB — App Store release review: India, EU, USA, local-first subscription
 
 *Written 26 November 2026, from the repository as it is today (Swift app 8.0.0, `docs/app-store.md`,
 `LIGOWSKY/PrivacyInfo.xcprivacy`, `docs/privacy.md`, ADR‑018, `docs/release-2/`). This is engineering and product

@@ -1,4 +1,4 @@
-# LIGOWSKY Android — device checklist and the phone day (phase A8)
+# LIGOWSKY LAB Android — device checklist and the phone day (phase A8)
 
 This is the Android translation of the 18 iPhone rows of `.claude/skills/mac-device/SKILL.md`, row by row, plus every
 phone row still open in gates A0, A3, A4, A5, A6, A7 and A8, put in the order to run them so **one phone day** closes

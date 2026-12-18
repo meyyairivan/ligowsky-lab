@@ -1,4 +1,4 @@
-# LIGOWSKY — Master implementation plan, by phase
+# LIGOWSKY LAB — Master implementation plan, by phase
 
 The six pillars of the reference blueprint, translated to a native, local‑first iOS app, and the phases that deliver
 them. Every phase has an exit gate that is checked on a real iPhone, not only in the simulator.

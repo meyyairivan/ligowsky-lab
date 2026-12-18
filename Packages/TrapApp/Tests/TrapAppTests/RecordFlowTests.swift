@@ -123,7 +123,7 @@ final class RecordFlowTests: XCTestCase {
 
         timer.send(.firstShot(ms: 612.7))
         XCTAssertEqual(m.flow.phase, .timing)
-        // shown from clay release, 150 ms after the call (ADR-026); stored as measured from the call
+        // shown less the timing offset, 150 ms after the call (ADR-026); stored as measured from the call
         XCTAssertEqual(m.flow.status, "Target 1: 1st shot 0.463 s. Waiting for a 2nd shot.")
         timer.send(.target(TimedTarget(firstMs: 612.7, secondMs: 1034.0, callDb: 91.24)))
         XCTAssertEqual(m.round.firstShot[0], 0.613)

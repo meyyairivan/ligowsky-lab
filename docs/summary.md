@@ -1,4 +1,4 @@
-# LIGOWSKY — the four parts, in native iOS terms
+# LIGOWSKY LAB — the four parts, in native iOS terms
 
 One page. Every row points at code or a document in this repository.
 

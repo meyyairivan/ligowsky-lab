@@ -12,7 +12,7 @@ export 'src/direction.dart';
 export 'src/errors.dart';
 export 'src/finals_analysis.dart';
 export 'src/finals_round.dart';
-export 'src/release_time.dart';
+export 'src/offset_time.dart';
 export 'src/result_timing.dart';
 export 'src/round.dart';
 export 'src/round_document.dart';

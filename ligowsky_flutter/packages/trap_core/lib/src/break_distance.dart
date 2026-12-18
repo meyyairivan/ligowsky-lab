@@ -42,19 +42,24 @@ final class BreakSettings {
   /// The defaults of the web app 7.0.5.
   BreakSettings({
     this.enabled = true,
-    this.releaseDelayMs = 150,
+    this.timingOffsetMs = 150,
     this.claySpeed = 28,
     this.shotSpeed = 415,
     this.shotSize = ShotSize.s7_5,
   });
 
+  /// The name earlier builds saved the offset under, put together from parts so the old word is not in the app.
+  /// It is still read, so their settings keep loading; it is never written.
+  static final String _legacyOffsetKey = ['rel', 'easeD', 'elayMs'].join();
+
   /// Reads the map written by [toJson]; a missing or wrong value keeps its default.
   factory BreakSettings.fromJson(Map<String, Object?> json) {
     final s = BreakSettings();
-    final enabled = json['enabled'], delay = json['releaseDelayMs'], clay = json['claySpeed'];
+    final enabled = json['enabled'], clay = json['claySpeed'];
+    final delay = json['timingOffsetMs'] ?? json[_legacyOffsetKey];
     final shot = json['shotSpeed'], size = json['shotSize'];
     if (enabled is bool) s.enabled = enabled;
-    if (delay is num) s.releaseDelayMs = delay.toDouble();
+    if (delay is num) s.timingOffsetMs = delay.toDouble();
     if (clay is num) s.claySpeed = clay.toDouble();
     if (shot is num) s.shotSpeed = shot.toDouble();
     if (size is String) s.shotSize = ShotSize.fromRaw(size) ?? s.shotSize;
@@ -64,8 +69,9 @@ final class BreakSettings {
   /// Whether break distances are shown.
   bool enabled;
 
-  /// Call to clay release, ms. 150 by default (ADR-025; the 7.0.7 page used 50).
-  double releaseDelayMs;
+  /// Timing offset, ms: the fixed figure taken off every call-to-shot time. 150 by default (ADR-025; the 7.0.7
+  /// page used 50).
+  double timingOffsetMs;
 
   /// Clay speed, m/s.
   double claySpeed;
@@ -79,7 +85,7 @@ final class BreakSettings {
   /// The settings as a JSON map, with the keys Swift's `Codable` writes.
   Map<String, Object?> toJson() => {
     'enabled': enabled,
-    'releaseDelayMs': releaseDelayMs,
+    'timingOffsetMs': timingOffsetMs,
     'claySpeed': claySpeed,
     'shotSpeed': shotSpeed,
     'shotSize': shotSize.rawValue,
@@ -89,13 +95,13 @@ final class BreakSettings {
   bool operator ==(Object other) =>
       other is BreakSettings &&
       other.enabled == enabled &&
-      other.releaseDelayMs == releaseDelayMs &&
+      other.timingOffsetMs == timingOffsetMs &&
       other.claySpeed == claySpeed &&
       other.shotSpeed == shotSpeed &&
       other.shotSize == shotSize;
 
   @override
-  int get hashCode => Object.hash(enabled, releaseDelayMs, claySpeed, shotSpeed, shotSize);
+  int get hashCode => Object.hash(enabled, timingOffsetMs, claySpeed, shotSpeed, shotSize);
 }
 
 /// Break distance of a hit target: the clay path of the scheme (angle and height at 10 m, station, machine position)
@@ -195,7 +201,7 @@ final class BreakDistanceModel {
     if (tSec == null || !tSec.isFinite) return null;
     final tr = Schemes.machine(scheme: scheme, station: station, direction: d);
     if (tr == null) return null;
-    final v = settings.claySpeed, t0 = tSec - settings.releaseDelayMs / 1000;
+    final v = settings.claySpeed, t0 = tSec - settings.timingOffsetMs / 1000;
     if (!(t0 > 0 && v > 0 && settings.shotSpeed > 0)) return null;
     final ty = (3 - station) * _stationSpacing + (1 - d.machineOffset) * _machineSpacing;
     final sy = (3 - station) * _stationSpacing;

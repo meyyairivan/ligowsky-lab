@@ -178,11 +178,11 @@ void main() {
   group('gate A6 row 2: the CSV', () {
     test('each fixture round exported through the share button is the fixture CSV, byte for byte', () async {
       final fixtures = fixtureRounds();
-      // The page's release delay (50 ms, BRK_DEF), which the fixture CSV was written with; the app's default is
+      // The page's timing offset (50 ms, BRK_DEF), which the fixture CSV was written with; the app's default is
       // 150 ms since ADR-025.
       final t = await testApp(
         rounds: [for (final f in fixtures) f.round],
-        breakDistance: BreakSettings(releaseDelayMs: 50),
+        breakDistance: BreakSettings(timingOffsetMs: 50),
       );
       var compared = 0;
       for (final (n, f) in fixtures.indexed) {

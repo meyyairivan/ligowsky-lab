@@ -623,12 +623,6 @@ class _EntryPanelState extends State<_EntryPanel> {
                 onPressed: model.flow.slot(model.session) == null ? null : model.skip,
               ),
               BWSecondaryButton(
-                key: const ValueKey('record.retime'),
-                label: 'Time T${i + 1}',
-                semanticHint: "Clear this target's time and time it again.",
-                onPressed: () => unawaited(model.retime()),
-              ),
-              BWSecondaryButton(
                 key: const ValueKey('record.undo'),
                 label: 'Undo',
                 onPressed: model.session.canUndo ? () => unawaited(model.undo()) : null,

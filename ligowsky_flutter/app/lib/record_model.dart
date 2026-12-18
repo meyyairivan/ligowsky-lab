@@ -31,7 +31,7 @@ class RecordModel extends ChangeNotifier {
     required this._session,
   }) {
     _flow.preferences = _settings.timing.copy();
-    _flow.releaseDelayMs = _settings.breakDistance.releaseDelayMs;
+    _flow.timingOffsetMs = _settings.breakDistance.timingOffsetMs;
     _memory = _readMemory(_defaults);
     _syncGate(force: true);
     timer.onEvent = handle;
@@ -118,8 +118,8 @@ class RecordModel extends ChangeNotifier {
   /// The settings in force.
   AppSettings get settings => _settings;
 
-  /// A call-to-shot time as the screens show it: from clay release (ADR-026).
-  double? shownTime(double? t) => ReleaseTime.of(t, delayMs: _settings.breakDistance.releaseDelayMs);
+  /// A call-to-shot time as the screens show it: less the timing offset (ADR-026).
+  double? shownTime(double? t) => OffsetTime.of(t, offsetMs: _settings.breakDistance.timingOffsetMs);
 
   /// The round on screen.
   Round get round => _session.round;
@@ -140,7 +140,7 @@ class RecordModel extends ChangeNotifier {
   void apply(AppSettings s) {
     _settings = s;
     _flow.preferences = s.timing.copy();
-    _flow.releaseDelayMs = s.breakDistance.releaseDelayMs;
+    _flow.timingOffsetMs = s.breakDistance.timingOffsetMs;
     _syncGate(force: true);
     notifyListeners();
   }

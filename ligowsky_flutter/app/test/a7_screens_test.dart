@@ -289,7 +289,7 @@ void main() {
       expect(app.settings.breakDistance.enabled, isFalse);
       await tapControl(tester, 'settings.claySpeed.plus');
       expect(app.settings.breakDistance.claySpeed, 28.5);
-      for (final s in ['releaseDelay', 'shotSpeed']) {
+      for (final s in ['timingOffset', 'shotSpeed']) {
         expect(control('settings.$s.plus'), findsOneWidget, reason: s);
       }
       expect(control('settings.shotSize'), findsOneWidget);
