@@ -160,6 +160,61 @@ void main() {
         tester.getTopLeft(control('rounds.shotRecord')).dy,
         greaterThan(tester.getBottomLeft(control('rounds.scorecard')).dy),
       );
+
+      // the shot record is enlarged with two fingers, as the scorecard is
+      final viewer = find.ancestor(of: control('rounds.shotRecord'), matching: find.byType(InteractiveViewer));
+      await tester.ensureVisible(viewer);
+      await tester.pumpAndSettle();
+      final zoom = tester.widget<InteractiveViewer>(viewer).transformationController!;
+      final frame = tester.getRect(viewer);
+      final centre = Offset(frame.center.dx, frame.top + 100);
+      final one = await tester.startGesture(centre - const Offset(20, 0), pointer: 1);
+      final two = await tester.startGesture(centre + const Offset(20, 0), pointer: 2);
+      for (var i = 0; i < 6; i++) {
+        await one.moveBy(const Offset(-10, 0));
+        await two.moveBy(const Offset(10, 0));
+        await tester.pump();
+      }
+      await one.up();
+      await two.up();
+      await tester.pumpAndSettle();
+      expect(zoom.value.getMaxScaleOnAxis(), greaterThan(1.5));
+      expect(tester.getRect(viewer), frame);
+    });
+
+    testWidgets('the scorecard is enlarged with two fingers, then moved with one; the screen does not scroll', (
+      tester,
+    ) async {
+      final t = await testApp(rounds: manyRounds(6));
+      await pumpApp(tester, t.app, section: AppSection.rounds);
+      await openRow(tester, 'r0003');
+      final card = control('rounds.scorecard');
+      final viewer = find.ancestor(of: card, matching: find.byType(InteractiveViewer));
+      final zoom = tester.widget<InteractiveViewer>(viewer).transformationController!;
+      final frame = tester.getRect(viewer);
+      expect(zoom.value.getMaxScaleOnAxis(), 1);
+
+      final centre = Offset(frame.center.dx, frame.top + 100);
+      final one = await tester.startGesture(centre - const Offset(20, 0), pointer: 1);
+      final two = await tester.startGesture(centre + const Offset(20, 0), pointer: 2);
+      for (var i = 0; i < 6; i++) {
+        await one.moveBy(const Offset(-10, 0));
+        await two.moveBy(const Offset(10, 0));
+        await tester.pump();
+      }
+      await one.up();
+      await two.up();
+      await tester.pumpAndSettle();
+      expect(zoom.value.getMaxScaleOnAxis(), greaterThan(1.5));
+      expect(tester.getRect(viewer), frame); // the paper keeps its place on the screen
+
+      final scroll = tester.state<ScrollableState>(find.ancestor(of: card, matching: find.byType(Scrollable)).first);
+      final scrolled = scroll.position.pixels;
+      final moved = zoom.value.getTranslation().y;
+      await tester.dragFrom(centre, const Offset(0, -60));
+      await tester.pumpAndSettle();
+      expect(zoom.value.getTranslation().y, lessThan(moved));
+      expect(scroll.position.pixels, scrolled);
     });
 
     testWidgets('a round opens its page with the scorecard; back closes it; Open in Record opens it there', (

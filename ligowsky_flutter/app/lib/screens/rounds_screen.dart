@@ -7,6 +7,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/gestures.dart' show DeviceGestureSettings, kTouchSlop;
 import 'package:material_ui/material_ui.dart';
 import 'package:trap_core/trap_core.dart';
 import 'package:trap_data/trap_data.dart' show RoundSummary;
@@ -537,19 +538,25 @@ class _RoundDetailState extends State<RoundDetail> {
         // the pages as they are exported: white paper in light and dark
         _sheet(
           page,
-          ReportPageView(
-            key: const ValueKey('rounds.scorecard'),
-            page: page,
-            semanticLabel: 'Scorecard, ${r.score} of ${r.recorded}',
+          _PinchZoom(
+            key: ValueKey('rounds.scorecardZoom.${r.id}'),
+            child: ReportPageView(
+              key: const ValueKey('rounds.scorecard'),
+              page: page,
+              semanticLabel: 'Scorecard, ${r.score} of ${r.recorded}',
+            ),
           ),
         ),
         if (record != null)
           _sheet(
             record,
-            ReportPageView(
-              key: const ValueKey('rounds.shotRecord'),
-              page: record,
-              semanticLabel: '12 Seconds shot record, a line for each target',
+            _PinchZoom(
+              key: ValueKey('rounds.shotRecordZoom.${r.id}'),
+              child: ReportPageView(
+                key: const ValueKey('rounds.shotRecord'),
+                page: record,
+                semanticLabel: '12 Seconds shot record, a line for each target',
+              ),
             ),
           ),
       ],
@@ -567,4 +574,62 @@ class _RoundDetailState extends State<RoundDetail> {
       ),
     ),
   );
+}
+
+/// A page that is enlarged with two fingers inside its own frame (1× to 4×) and, while enlarged, moved with one
+/// finger. At 1× the frame takes no drag, so the screen scrolls as before.
+class _PinchZoom extends StatefulWidget {
+  const _PinchZoom({super.key, required this.child});
+
+  /// The page.
+  final Widget child;
+
+  @override
+  State<_PinchZoom> createState() => _PinchZoomState();
+}
+
+class _PinchZoomState extends State<_PinchZoom> {
+  static const double _maxZoom = 4;
+
+  /// Above this the page counts as enlarged (a pinch back rarely lands on exactly 1).
+  static const double _zoomedFrom = 1.001;
+
+  /// While enlarged, a drag belongs to the page after a quarter of the usual distance, so it starts before the
+  /// screen's own scroll does.
+  static const double _slopDivisor = 4;
+
+  final TransformationController _controller = TransformationController();
+  bool _zoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _changed() {
+    final zoomed = _controller.value.getMaxScaleOnAxis() > _zoomedFrom;
+    if (zoomed != _zoomed) setState(() => _zoomed = zoomed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final slop = media.gestureSettings.touchSlop ?? kTouchSlop;
+    return MediaQuery(
+      data: media.copyWith(gestureSettings: DeviceGestureSettings(touchSlop: _zoomed ? slop / _slopDivisor : slop)),
+      child: InteractiveViewer(
+        transformationController: _controller,
+        maxScale: _maxZoom,
+        panEnabled: _zoomed,
+        child: widget.child,
+      ),
+    );
+  }
 }
