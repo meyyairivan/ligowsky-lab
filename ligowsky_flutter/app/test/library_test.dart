@@ -179,7 +179,7 @@ void main() {
     test('each fixture round exported through the share button is the fixture CSV, byte for byte', () async {
       final fixtures = fixtureRounds();
       // The page's timing offset (50 ms, BRK_DEF), which the fixture CSV was written with; the app's default is
-      // 150 ms since ADR-025.
+      // 149 ms since ADR-025.
       final t = await testApp(
         rounds: [for (final f in fixtures) f.round],
         breakDistance: BreakSettings(timingOffsetMs: 50),
@@ -417,7 +417,7 @@ void main() {
         input.breakNote,
         startsWith(
           'Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time '
-          'with the break-distance model: timing offset 150 ms',
+          'with the break-distance model: timing offset 149 ms',
         ),
       );
       final analysis = await LibraryActions.shareAnalysis(demo, input);

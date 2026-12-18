@@ -76,7 +76,7 @@ void main() {
     });
 
     test('testBreakPerTargetAndCSVMatchWebApp', () {
-      // The page's own break settings (BRK_DEF, timing offset 50 ms), not the app's default, which is 150 ms since
+      // The page's own break settings (BRK_DEF, timing offset 50 ms), not the app's default, which is 149 ms since
       // ADR-025: the fixture was computed with these.
       final model = BreakDistanceModel(settings: _breakSettings(object(Fixtures.dict('break')['defaults'])));
       for (final (ri, fx) in Fixtures.array('rounds').indexed) {

@@ -42,7 +42,7 @@ final class BreakSettings {
   /// The defaults of the web app 7.0.5.
   BreakSettings({
     this.enabled = true,
-    this.timingOffsetMs = 150,
+    this.timingOffsetMs = 149,
     this.claySpeed = 28,
     this.shotSpeed = 415,
     this.shotSize = ShotSize.s7_5,

@@ -13,7 +13,7 @@ public struct BreakSettings: Equatable, Codable, Sendable {
     public var enabled = true
     /// Timing offset, ms: the fixed figure taken off every call‑to‑shot time. 150 by default (ADR‑025; the 7.0.7
     /// page used 50).
-    public var timingOffsetMs: Double = 150
+    public var timingOffsetMs: Double = 149
     /// Clay speed, m/s.
     public var claySpeed: Double = 28
     /// Shot speed V1, m/s (RC4 Champion Excellence 24 g: 415).

@@ -407,17 +407,17 @@ void main() {
 
   group('ADR-026: times are shown less the timing offset', () {
     test(
-      'with the 150 ms default the readout and the status line show offset times; the round keeps call times',
+      'with the 149 ms default the readout and the status line show offset times; the round keeps call times',
       () async {
         final (m, timer) = await recording();
         timer.send(const TimerFirstShot(612.7));
-        expect(m.flow.status, 'Target 1: 1st shot 0.463 s. Waiting for a 2nd shot.');
+        expect(m.flow.status, 'Target 1: 1st shot 0.464 s. Waiting for a 2nd shot.');
         timer.target(612.7, secondMs: 1034, callDb: 91);
         expect(m.round.firstShot[0], 0.613);
         expect(m.round.secondShot[0], 1.034);
-        expect(m.readout!.first, closeTo(0.463, 1e-9));
-        expect(m.readout!.second, closeTo(0.884, 1e-9));
-        expect(m.flow.status, 'Target 1: 0.463 s, 2nd 0.884 s. Enter direction and result.');
+        expect(m.readout!.first, closeTo(0.464, 1e-9));
+        expect(m.readout!.second, closeTo(0.885, 1e-9));
+        expect(m.flow.status, 'Target 1: 0.464 s, 2nd 0.885 s. Enter direction and result.');
       },
     );
   });

@@ -483,10 +483,10 @@ Alternatives considered: keep the Premium code unreachable for a later paid rele
 would stay in the Android build); keep Premium with a paid Open‑Meteo plan (rejected by the owner's decision).
 
 
-**ADR‑025 The timing offset defaults to 150 ms (7 Dec 2026).** Owner's decision, branch `delay-time-150ms`.
+**ADR‑025 The timing offset defaults to 149 ms (7 Dec 2026).** Owner's decision, branch `delay-time-150ms`.
 
 1. **What changes.** `BreakSettings.timingOffsetMs` (saved as `releaseDelayMs`) (Swift, `TrapCore/BreakDistance.swift`) and its Dart port
-   (`trap_core/lib/src/break_distance.dart`) default to 150 ms instead of 50 ms. The model itself is unchanged; the
+   (`trap_core/lib/src/break_distance.dart`) default to 149 ms instead of 50 ms. The model itself is unchanged; the
    shooter can still set 0 to 200 ms in Settings.
 2. **Why.** The timer measures call to shot, while the break-distance model needs the clay's flight time, which
    starts at release. The clay does not leave at the call, so that gap is real and is not in the app's
@@ -496,27 +496,27 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
    −2.8 to −3.1 m). Timer readings, saved shot times, scores and the file formats do not change; the
    `timing_offset_ms` CSV column (named `release_delay_ms` until ADR‑038) carries the value used.
 4. **Existing installs keep their saved value.** Settings are stored whole (`settings.v1`), so a phone that already
-   saved settings stays at its stored delay until the shooter changes it; new installs and Erase all data get 150 ms.
+   saved settings stays at its stored delay until the shooter changes it; new installs and Erase all data get 149 ms.
 5. **Golden tests.** The fixtures are unchanged. The tests that compare break distances and the CSV with the page
    now build the model from the page's own settings (`break.json` → `defaults`, 50 ms) instead of the app default.
 
-Alternatives considered: 170 ms, the 7.0.7 note's estimate (kept as the measured value to aim for; 150 ms is the
+Alternatives considered: 170 ms, the 7.0.7 note's estimate (kept as the measured value to aim for; 149 ms is the
 owner's choice until a range measurement); showing a separate release-to-shot time on the Timer (left for later).
 
 **ADR‑026 Shot times are shown less the timing offset (7 Dec 2026, extends ADR‑025).** Owner's decision after the
-first range round with 150 ms (KRC, 7 Dec 2026): the scorecard showed the new break distances beside the
+first range round with 149 ms (KRC, 7 Dec 2026): the scorecard showed the new break distances beside the
 unchanged call‑to‑shot times.
 
 1. **Stored times do not change.** The detector's call‑to‑shot times stay in the round, the document v2 JSON, the
    backup and the CSV (`first_shot_s`, `second_shot_s`, with `timing_offset_ms` in the same row; `release_delay_ms` until ADR‑038). The
    break‑distance model needs them, and the coach's tooling and the golden fixtures stay valid.
 2. **Every time the shooter sees is call‑to‑shot minus the timing offset**: the Timer readout and status line, the
-   Record screen, the scorecard PNG and PDF (with "Shot times: call to shot less 150 ms offset" in the footer), and
+   Record screen, the scorecard PNG and PDF (with "Shot times: call to shot less 149 ms offset" in the footer), and
    the Analysis screen and PDF (timing by result, distribution, spreads, the trap analysis' averages and fit). One
    function does it in each app: `OffsetTime.of` / `Round.lessOffset(offsetMs:)` in TrapCore and its Dart twin in
    `trap_core/lib/src/offset_time.dart`. Spreads, splits and per‑trap deviations are unchanged by a constant
    shift; only absolute times move. A time shorter than the offset shows as "–".
-3. **One setting.** The timing offset in Settings → Break distance (default 150 ms, ADR‑025) sets both the shown
+3. **One setting.** The timing offset in Settings → Break distance (default 149 ms, ADR‑025) sets both the shown
    times and the break model, so a different figure later (for example 170 ms) moves old and new rounds together.
 4. **Golden tests.** `Analysis.trapAnalysis` and the other golden‑tested functions are unchanged and still get the
    call‑to‑shot times in their tests; `AnalysisReport` takes `timingOffsetMs` (default 0) and feeds them the shifted

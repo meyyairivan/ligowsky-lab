@@ -787,7 +787,7 @@ class _BreakCard extends StatelessWidget {
               unit: 'ms',
               min: 0,
               max: 200,
-              step: 5,
+              step: 1,
               onChanged: (v) => app.update((s) => s.breakDistance.timingOffsetMs = v),
             ),
             StepperRow(

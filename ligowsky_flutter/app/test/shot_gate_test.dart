@@ -36,8 +36,8 @@ void main() {
     expect(RejectReason.quietShot.text, 'Shot below gate (next shooter)');
     expect(timer.commands, ['arm'], reason: 'armed again, so the detector forgets the neighbour\'s target');
     expect(m.flow.phase, TimingPhase.armed);
-    // shown less the timing offset: 0.600 − 0.150 (ADR-026)
-    expect(m.readout?.first, closeTo(0.45, 1e-9), reason: 'the readout keeps the athlete\'s last time');
+    // shown less the timing offset: 0.600 − 0.149 (ADR-026)
+    expect(m.readout?.first, closeTo(0.451, 1e-9), reason: 'the readout keeps the athlete\'s last time');
     timer.target(640, callDb: 100); // should the target still arrive, it is dropped
     expect(m.round.firstShot[3], isNull);
     expect(m.session.index, 3);

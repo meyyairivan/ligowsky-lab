@@ -299,7 +299,7 @@ private struct BreakSection: View {
         let s = SettingBinding(app: app)
         Section {
             Toggle("Show break distance", isOn: s(\.breakDistance.enabled))
-            Stepper("Timing offset \(JSText.number(app.settings.breakDistance.timingOffsetMs)) ms", value: s(\.breakDistance.timingOffsetMs), in: 0...200, step: 5)
+            Stepper("Timing offset \(JSText.number(app.settings.breakDistance.timingOffsetMs)) ms", value: s(\.breakDistance.timingOffsetMs), in: 0...200, step: 1)
             Stepper("Clay speed \(JSText.number(app.settings.breakDistance.claySpeed)) m/s", value: s(\.breakDistance.claySpeed), in: 20...40, step: 0.5)
             Stepper("Shot speed \(JSText.number(app.settings.breakDistance.shotSpeed)) m/s", value: s(\.breakDistance.shotSpeed), in: 330...500, step: 5)
             Picker("Shot size", selection: s(\.breakDistance.shotSize)) {

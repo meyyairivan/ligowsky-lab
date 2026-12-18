@@ -123,14 +123,14 @@ final class RecordFlowTests: XCTestCase {
 
         timer.send(.firstShot(ms: 612.7))
         XCTAssertEqual(m.flow.phase, .timing)
-        // shown less the timing offset, 150 ms after the call (ADR-026); stored as measured from the call
-        XCTAssertEqual(m.flow.status, "Target 1: 1st shot 0.463 s. Waiting for a 2nd shot.")
+        // shown less the timing offset, 149 ms after the call (ADR-026); stored as measured from the call
+        XCTAssertEqual(m.flow.status, "Target 1: 1st shot 0.464 s. Waiting for a 2nd shot.")
         timer.send(.target(TimedTarget(firstMs: 612.7, secondMs: 1034.0, callDb: 91.24)))
         XCTAssertEqual(m.round.firstShot[0], 0.613)
         XCTAssertEqual(m.round.secondShot[0], 1.034)
-        XCTAssertEqual(m.readout?.first ?? 0, 0.463, accuracy: 1e-9)
-        XCTAssertEqual(m.readout?.second ?? 0, 0.884, accuracy: 1e-9)
-        XCTAssertEqual(m.flow.status, "Target 1: 0.463 s, 2nd 0.884 s. Enter direction and result.")
+        XCTAssertEqual(m.readout?.first ?? 0, 0.464, accuracy: 1e-9)
+        XCTAssertEqual(m.readout?.second ?? 0, 0.885, accuracy: 1e-9)
+        XCTAssertEqual(m.flow.status, "Target 1: 0.464 s, 2nd 0.885 s. Enter direction and result.")
         XCTAssertEqual(m.round.callLevel[0], 91.2)
         XCTAssertEqual(m.round.timerMic[0], "DJI MIC MINI")
         XCTAssertEqual(m.flow.phase, .entry)

@@ -229,15 +229,15 @@ void main() {
     ).data(fullRound(id: 't', lostAt: [0, 6]));
     final reader = PdfReader(pdf);
     final text = reader.textRuns(reader.pages.first).join(' ');
-    // shot times less the timing offset: 0.720 s after the call shows as 0.570 with the 150 ms default (ADR-026)
+    // shot times less the timing offset: 0.720 s after the call shows as 0.571 with the 149 ms default (ADR-026)
     for (final expected in [
       '17-10-2026 | 03:10pm',
       '2026-10-17',
-      '0.570',
+      '0.571',
       'T1',
       '2.50 m',
       'Ver 1.0.0',
-      'Shot times: call to shot less 150 ms offset',
+      'Shot times: call to shot less 149 ms offset',
     ]) {
       expect(text, contains(expected), reason: '"$expected" missing from the PDF text');
     }
