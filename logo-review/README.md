@@ -31,7 +31,7 @@ The screen the system draws before the app's first frame.
 Seven moments of the animation, in order, light and dark, per device:
 `1-loop-drawing`, `2-clay-flying`, `3-crosshair-hit`, `4-burst`, `5-caption-words`, `6-complete`, `7-fading-into-app`.
 
-- `android/` (profile build, the real app), `iphone/` and `ipad/` (debug build, demo mode with `-intro`).
+- `android/` (profile build, the real app; its dark `7-fading-into-app` picture was deleted on 18 Dec 2026 with the other pictures of screens that have since changed), `iphone/` and `ipad/` (debug build, demo mode with `-intro`).
 - Shapes and colours of the mark: `Tools/brand/make_logo_mark.js`, then run `node Tools/brand/make_logo_mark.js`
   (it writes the Swift and Dart data files; do not edit those by hand).
 - Timing, size, caption: `Packages/TrapDesign/Sources/TrapDesign/LogoMark.swift` and
@@ -41,10 +41,13 @@ Seven moments of the animation, in order, light and dark, per device:
 
 Rounds → a round. The only screen inside the app that shows the logo (white tile on the header band).
 
-| Picture | Change it in |
+The four pictures of this screen (iPhone and Android phone, light and dark) were deleted on 18 Dec 2026 with the other pictures of screens that have since changed;
+the folder is empty until they are taken again.
+
+| App | Change it in |
 |---|---|
-| `iphone-scorecard-light.png`, `-dark.png` | `Packages/TrapReports/Sources/TrapReports/ScorecardView.swift` (`ReportLogoTile`) |
-| `android-phone-scorecard-light.png`, `-dark.png` (drawn by the app's screen-capture test, not the emulator) | `ligowsky_flutter/packages/trap_reports/lib/src/scorecard.dart`, `page.dart` (`logoTile`) |
+| iPhone | `Packages/TrapReports/Sources/TrapReports/ScorecardView.swift` (`ReportLogoTile`) |
+| Android | `ligowsky_flutter/packages/trap_reports/lib/src/scorecard.dart`, `page.dart` (`logoTile`) |
 
 The logo picture itself: `Packages/TrapReports/Sources/TrapReports/Resources/ligowsky-logo.png` and its copy
 `ligowsky_flutter/packages/trap_reports/assets/ligowsky-logo.png` (a test keeps the two byte-identical).
@@ -55,7 +58,7 @@ What the shooter shares. Made by the Android (Dart) exporter from the demo data;
 
 | Picture | Shows |
 |---|---|
-| `round-scorecard.png` / `.pdf` | Round scorecard |
+| `round-scorecard.pdf` | Round scorecard (its picture was deleted on 18 Dec 2026 with the other pictures of screens that have since changed) |
 | `analysis-report-page1-header.png` | Analysis report, big header |
 | `analysis-report-page2-footer-band.png` | Analysis report, the small logo on every later page |
 | `finals-analysis-report-page1.png` | Finals analysis |

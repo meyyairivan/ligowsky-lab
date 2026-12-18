@@ -6,9 +6,8 @@ is the same sample set the Swift app uses. Nothing here is a real shooter's roun
 
 | Folder | What | Size |
 |---|---|---|
-| `Mobile App/Light`, `Mobile App/Dark` | Every phone screen, 23 screens (61 images) | 390 × 844 pt at 3× (1170 × 2532 px, iPhone 15/16 size) |
+| `Mobile App/Light`, `Mobile App/Dark` | Every phone screen, 23 screens (55 images) | 390 × 844 pt at 3× (1170 × 2532 px, iPhone 15/16 size) |
 | `Web App/Light`, `Web App/Dark` | The same screens in a browser/desktop window with the sidebar | 1440 × 900 at 2× (2880 × 1800 px) |
-| `PDF Reports/Scorecards` | Scorecard of each of the 15 demo rounds, PDF (A4) and PNG | |
 | `PDF Reports/Analysis` | Analysis PDFs: all rounds, Training only, Competition only, per range; Finals analysis; one scorecard per final | |
 | `PDF Reports/Preview` | The report package's own preview files (scorecard, analysis, finals scorecard) | |
 
@@ -17,6 +16,10 @@ menu, 07 Home with a coach request, 08–11 Record (completed round, new round s
 final, 13 Timer, 14 Rounds, 15 Round scorecard, 16 Share menu, 17 Finals list, 18 Final detail, 19 Analysis,
 20 Analysis tables, 21 Finals analysis, 22 Schemes, 23 Settings. A long screen continues in "(2)", "(3)", ... as it
 scrolls.
+
+On 18 Dec 2026 the pictures of screens that have since changed were deleted: the round scorecard and Share menu
+(15, 16), four Settings pictures (23) and the whole `PDF Reports/Scorecards` folder. The commands below make them
+again from the current app.
 
 To make them again:
 
