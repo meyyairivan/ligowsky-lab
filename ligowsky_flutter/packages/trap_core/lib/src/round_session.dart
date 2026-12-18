@@ -414,7 +414,7 @@ final class RoundSession {
     recordTiming(i, firstShot: null, secondShot: null, callLevel: null, mic: '');
   }
 
-  /// NO TARGET: the clay did not come, came out broken, or the same target again in training.
+  /// NO TARGET: the clay did not come or came out broken. The target is cleared and recorded afresh.
   /// The target keeps its number and station; direction, result and times clear; the press is counted.
   void noTarget() {
     final i = _index;

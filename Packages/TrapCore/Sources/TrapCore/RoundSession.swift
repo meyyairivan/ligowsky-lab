@@ -179,7 +179,7 @@ public struct RoundSession: Equatable, Sendable {
         recordTiming(at: i, firstShot: nil, secondShot: nil, callLevel: nil, mic: "")
     }
 
-    /// NO TARGET: the clay did not come, came out broken, or the same target again in training.
+    /// NO TARGET: the clay did not come or came out broken. The target is cleared and recorded afresh.
     /// The target keeps its number and station; direction, result and times clear; the press is counted.
     public mutating func noTarget() {
         let i = index

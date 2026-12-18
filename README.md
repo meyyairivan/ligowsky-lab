@@ -81,7 +81,7 @@ import a backup**. Rounds you already have are never replaced.
 
 **Ver 7.0.7 NO TARGET.**
 - New full-width **NO TARGET** bar under the Result row.
-- Use it when the clay does not come, comes out broken, or you want the same target again in training.
+- Use it when the clay does not come or comes out broken. The target is cleared and you record it afresh.
 - The target keeps its number and station. Direction, result, 1st and 2nd shot times clear. The timer drops what it heard (also between the 1st and 2nd shot) and listens for a new call. Readout back to 0.000.
 - **Undo** on the timer bar restores the target. Result already entered and the app moved on: tap **Previous**, then **NO TARGET**.
 - Each press is counted: "No target ×n" next to the station, CSV column `no_target`.

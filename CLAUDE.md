@@ -115,6 +115,12 @@ reference in `Tools/golden/reference/`; it is never shipped or extended. Progres
     `docs/performance.md`. No third‑party analytics or crash SDKs: MetricKit and the support bundle cover it.
 14. **Queries, not full loads, for lists.** `fetchSummaries` (columns, filter, paging) for the Rounds list;
     `fetchAll` only for Analysis, Home and exports; `saveMany` for anything that writes more than one round.
+15. **A timer and a scorecard, never a range controller (owner, 18 Dec 2026).** In both apps:
+    no "Repeat" button and no "repeated shot" label or tag anywhere (screens, code, exports, store text);
+    NO TARGET only clears the target and counts the press, and the shot before a NO TARGET is never stored
+    beside the shot after it for comparison (the undo stack is the only place the old values live);
+    the app never connects to, commands or detects a trap machine or a voice-release unit.
+    Do not add any of these without a new owner's decision.
 
 ## Build, test, run
 
