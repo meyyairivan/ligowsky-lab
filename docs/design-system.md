@@ -1,4 +1,4 @@
-# LIGOWSKY design system (Flat Glass · Brand Blue)
+# LIGOWSKY LAB design system (Flat Glass · Brand Blue)
 
 Source: the **Flat Glass · Brand Blue** theme (`AppTheme.swift`, `AppComponents.swift` and the font files in the
 owner's `Theme-Colors` folder, copied from the Android app's `src/ui/tokens.ts`), applied on 3 Nov 2026 in place of the
@@ -136,11 +136,12 @@ SemiBold. Without registration every style falls back to the system font.
 |---|---|---|---|---|
 | < 600 pt | `.phone` | one column | 44 pt | tab bar |
 | 600 to 1099 pt (8" iPad, Split View) | `.tabletSmall` | master‑detail 40 / 60 | 48 pt | sidebar 180 pt or tab bar |
-| ≥ 1100 pt (11" and 13" iPad landscape) | `.tabletLarge` | master‑detail 35 / 65, three columns where useful | 48 pt | sidebar 220 pt |
+| ≥ 1100 pt (11" and 13" iPad landscape) | `.tabletLarge` | master‑detail 35 / 65 where the master gets 375 pt (13" landscape; not 11", see below), three columns where useful | 48 pt | sidebar 220 pt |
 
 The breakpoint is the window; a split lives in the space it is given. Beside the sidebar, `AdaptiveSplit` puts
-master and detail side by side only when the master column gets at least a phone's width (375 pt), so an 8" iPad
-and a 13" iPad in portrait show Record and Rounds as one column, as on a phone; `\.splitActive` tells rows whether
+master and detail side by side only when the master column gets at least a phone's width (375 pt), so an 8" iPad,
+a 13" iPad in portrait and an 11" iPad in landscape (1210 pt: 990 pt beside the sidebar, 346 pt for the master) show
+Record and Rounds as one column, as on a phone; a 13" iPad in landscape (1376 pt: 404 pt for the master) splits; `\.splitActive` tells rows whether
 to select or push.
 
 `BreakpointReader` at the root publishes `\.breakpoint`; `AdaptiveSplit` lays out master and detail; `BWKeys` holds

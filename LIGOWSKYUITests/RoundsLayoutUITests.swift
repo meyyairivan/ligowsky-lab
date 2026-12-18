@@ -1,7 +1,9 @@
 import XCTest
 
-/// An open round on iPad follows the layout: beside the list in landscape, a page of its own in portrait. It stays
-/// open when the iPad is turned, closes with Back, and never stays on top of another place. iPad only.
+/// An open round on iPad follows the layout: beside the list where the page splits, a page of its own where it does
+/// not. The page splits only when the list column gets a phone's width (375 pt, `AdaptiveSplit.splits`): a 13-inch
+/// iPad in landscape does, an 11-inch one does not, and no iPad does in portrait. The round stays open when the iPad
+/// is turned, closes with Back, and never stays on top of another place. iPad only.
 final class RoundsLayoutUITests: XCTestCase {
     private var app: XCUIApplication!
 
@@ -25,8 +27,13 @@ final class RoundsLayoutUITests: XCTestCase {
         XCTAssertEqual(rows.count, 0, "portrait: the round is a page of its own")
 
         turn(.landscapeRight)
+        let split = splitsNow
         XCTAssertTrue(roundOpen, "landscape: the round is still open")
-        XCTAssertGreaterThan(rows.count, 0, "landscape: the list is beside it")
+        if split {
+            XCTAssertGreaterThan(rows.count, 0, "landscape, wide enough: the list is beside it")
+        } else {
+            XCTAssertEqual(rows.count, 0, "landscape, too narrow to split: the round is still a page of its own")
+        }
 
         turn(.portrait)
         XCTAssertTrue(roundOpen, "portrait again: the round is still open")
@@ -37,7 +44,8 @@ final class RoundsLayoutUITests: XCTestCase {
 
         turn(.landscapeRight)
         XCTAssertFalse(roundOpen, "a closed round does not come back in landscape")
-        XCTAssertTrue(app.staticTexts["Pick a round"].exists)
+        XCTAssertEqual(app.staticTexts["Pick a round"].exists, split, "the empty second column is there only when the page splits")
+        XCTAssertGreaterThan(rows.count, 0, "the list is shown")
     }
 
     func testPushedRoundLeavesWithThePlace() {
@@ -53,6 +61,13 @@ final class RoundsLayoutUITests: XCTestCase {
     /// The rows of the list: "Scheme 2", with the space, is not the sidebar's "Schemes".
     private var rows: XCUIElementQuery { app.buttons.matching(NSPredicate(format: "label CONTAINS 'Scheme '")) }
     private var roundOpen: Bool { app.buttons["Open in Record"].exists }
+
+    /// Whether the Rounds page is two columns at the window's present width: the rule of `AdaptiveSplit.splits` with
+    /// the numbers of `Breakpoint` (large from 1100 pt: sidebar 220, list 35 %; below: sidebar 180, list 40 %).
+    private var splitsNow: Bool {
+        let w = app.windows.firstMatch.frame.width, large = w >= 1100
+        return w >= 600 && (w - (large ? 220 : 180)) * (large ? 0.35 : 0.40) >= 375
+    }
 
     private func openSecondRound() {
         let row = rows.element(boundBy: 1)
