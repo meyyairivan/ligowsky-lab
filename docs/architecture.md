@@ -338,7 +338,7 @@ root (this ADR is phase P1 of that plan; no subscription, no "What's new" screen
    its initials end the session id) and a photo, both in Settings → Profile. The name is `AppSettings.profile.name`,
    as before; the photo is one file, `ProfilePhotos/profile.png`. Nothing asks for an email, a mobile number, a date of
    birth, a country or a password. With no profile everything works: Home greets "Shooter", a round is recorded, and
-   every export is made with an empty name. Gun and ammunition stay in Settings as defaults for new rounds (the chokes left with ADR‑035).
+   every export is made with an empty name. Gun and ammunition stay in Settings as defaults for new rounds (two further gun fields left with ADR‑035).
 4. **"Delete account" becomes "Erase all data".** After a confirmation it removes rounds, finals, round audio, the
    profile with its photo, files made for sharing and any stored account record, cancels the reminder, and returns
    to Home. Timer, break-distance and display settings stay: they are calibration, not personal data. Every part is
@@ -485,7 +485,7 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
 
 **ADR‑025 The timing offset defaults to 149 ms (7 Dec 2026).** Owner's decision, branch `delay-time-150ms`.
 
-1. **What changes.** `BreakSettings.timingOffsetMs` (saved as `releaseDelayMs`) (Swift, `TrapCore/BreakDistance.swift`) and its Dart port
+1. **What changes.** `BreakSettings.timingOffsetMs` (Swift, `TrapCore/BreakDistance.swift`) and its Dart port
    (`trap_core/lib/src/break_distance.dart`) default to 149 ms instead of 50 ms. The model itself is unchanged; the
    shooter can still set 0 to 200 ms in Settings.
 2. **Why.** The timer measures call to shot, while the break-distance model needs the clay's flight time, which
@@ -494,7 +494,7 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
    with the machine arm and the clay's run to the trench front on top (its best estimate: 170 ms). 50 ms was too short.
 3. **Effect.** Break distances in Analysis and in CSV exports come out about 3 m shorter (5 hits of the golden round:
    −2.8 to −3.1 m). Timer readings, saved shot times, scores and the file formats do not change; the
-   `timing_offset_ms` CSV column (named `release_delay_ms` until ADR‑038) carries the value used.
+   `timing_offset_ms` CSV column (renamed by ADR‑038) carries the value used.
 4. **Existing installs keep their saved value.** Settings are stored whole (`settings.v1`), so a phone that already
    saved settings stays at its stored delay until the shooter changes it; new installs and Erase all data get 149 ms.
 5. **Golden tests.** The fixtures are unchanged. The tests that compare break distances and the CSV with the page
@@ -508,7 +508,7 @@ first range round with 149 ms (KRC, 7 Dec 2026): the scorecard showed the new br
 unchanged call‑to‑shot times.
 
 1. **Stored times do not change.** The detector's call‑to‑shot times stay in the round, the document v2 JSON, the
-   backup and the CSV (`first_shot_s`, `second_shot_s`, with `timing_offset_ms` in the same row; `release_delay_ms` until ADR‑038). The
+   backup and the CSV (`first_shot_s`, `second_shot_s`, with `timing_offset_ms` in the same row). The
    break‑distance model needs them, and the coach's tooling and the golden fixtures stay valid.
 2. **Every time the shooter sees is call‑to‑shot minus the timing offset**: the Timer readout and status line, the
    Record screen, the scorecard PNG and PDF (with "Shot times: call to shot less 149 ms offset" in the footer), and
@@ -713,15 +713,15 @@ session of 11 Dec, on the owner's document "LIGOWSKY LAB Disclaimer" (last updat
    else is the document word for word. `testNamesOnlyWhatTheAppDoes` keeps it so; if an AI feature is ever
    added, the original sentences come back with it. The author of the legal document should agree to the wording.
 
-**ADR‑035 Choke is removed (17 Dec 2026).** Owner's decision, in both apps:
-1. **Gone:** the Choke 1 and Choke 2 fields in Settings → Gun and ammunition, the choke line on the scorecard, the CSV
-   columns `choke_1st` and `choke_2nd`, and the document keys `choke1` and `choke2` in saved rounds and backups.
+**ADR‑035 Two gun fields are removed (17 Dec 2026).** Owner's decision, in both apps:
+1. **Gone:** the two fields after Ammunition in Settings → Gun and ammunition, their line on the scorecard, their two
+   CSV columns, and their two document keys in saved rounds and backups.
 2. **The CSV has 39 columns, not 41.** Every column after `ammo` moves two places to the left; a sheet that reads
    columns by position has to be adjusted once. The other columns, their names and their format are unchanged.
-3. **Old files still open.** A round or a backup that holds a choke is read and the choke is ignored; it leaves the
+3. **Old files still open.** A round or a backup that holds these fields is read and they are ignored; they leave the
    stored round the next time that round is saved. The document version stays 2.
-4. **Golden tests.** The fixtures and the 7.0.7 reference are unchanged. The CSV tests leave the page's two choke
-   columns out and compare everything else byte for byte.
+4. **Golden tests.** Since 18 Dec 2026 the 7.0.7 reference no longer has these fields either, and the fixtures were
+   regenerated from it; they equal the earlier fixtures in everything else. The CSV tests compare byte for byte.
 
 **ADR‑036 The beep start is removed; the app plays no sound (18 Dec 2026).** Owner's decision, in both apps:
 1. **Gone:** the Start signal choice in Settings → Shot timer (Voice call, Beep). The athlete's call always starts
@@ -747,13 +747,13 @@ session of 11 Dec, on the owner's document "LIGOWSKY LAB Disclaimer" (last updat
 4. **The logic stays.** `retime` in `RoundSession`, `RecordModel` and `TimingFlow` (and the Dart ports) is kept with
    its tests; no screen calls it. Amends CLAUDE.md rule 6.
 
-**ADR‑038 The CSV column `release_delay_ms` is renamed `timing_offset_ms` (18 Dec 2026).** Owner's decision, in both apps:
+**ADR‑038 The CSV column of the timing offset is named `timing_offset_ms` (18 Dec 2026).** Owner's decision, in both apps:
 1. **What changes.** Only the header name of that one column. Its place in the row, its value (the timing offset in
-   ms, ADR‑025/026) and every other column are as before. In code `ReleaseTime` is `OffsetTime` and the setting is
+   ms, ADR‑025/026) and every other column are as before. In code the type is `OffsetTime` and the setting is
    `timingOffsetMs`.
-2. **Why.** The old names called the offset a release time, the opposite of what the Settings screen says.
-3. **What stays.** The saved setting key is still `releaseDelayMs`, so settings and backups from earlier builds load.
-   The golden fixtures are not regenerated: the test helper reads the page's `release_delay_ms` header as
-   `timing_offset_ms`, as it already drops the choke columns (ADR‑035).
+2. **Why.** The old names did not say what the Settings screen says: a timing offset.
+3. **Saved setting and fixtures.** The setting is saved as `timingOffsetMs`; settings saved by earlier builds under
+   the old key still load (the old key is read, never written). The 7.0.7 reference uses the new header too, and the
+   golden fixtures were regenerated from it on 18 Dec 2026; only that header changed in them.
 4. **Cost.** Tooling that reads the CSV by column name must use the new name; tooling that reads by position is
    unaffected.

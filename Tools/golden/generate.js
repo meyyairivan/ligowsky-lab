@@ -41,7 +41,7 @@ function mkRound(seed, o) {
   const r = Object.assign({
     id: "r" + seed.toString(36) + "abc", uid: "u-" + seed, createdAt: "2026-10-20T07:" + String(10 + seed % 40).padStart(2, "0") + ":00.000Z", date: "2026-10-20", startTime: "09:30",
     startStn: 1, session: 1, sessionId: "20261020-0930-MT", type: "Training", scheme: 2, field: 3, sky: "sun", wind: "light", temp: 24, hum: 55,
-    shooter: "Mohammad Tajudeen", place: "Capri Range", notes: "", weapon: "Beretta DT11", ammo: "RC4 24g", choke1: "3/4", choke2: "Full", ver: "7.0.7",
+    shooter: "Mohammad Tajudeen", place: "Capri Range", notes: "", weapon: "Over-under 12 gauge", ammo: "RC4 24g", ver: "7.0.7",
     dirs: app.blank("-"), res: app.blank("-"), t1: new Array(N).fill(null), t2: new Array(N).fill(null), call: new Array(N).fill(null), tmic: new Array(N).fill(""), nt: new Array(N).fill(0)
   }, o.base || {});
   const n = o.targets == null ? N : o.targets;
@@ -124,7 +124,7 @@ app.setRounds([]);
 const normCases = [
   { id: "d0", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z" } },
   { id: "d1", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 9, scheme: 99, session: "2", field: null, temp: 31.5, hum: null, dirs: "RSL", res: "GGG", t1: [0.7, "x", null, 0.81], t2: "no", call: [90, null], tmic: ["DJI", 5], nt: [2, -1, 1.6, 0] } },
-  { id: "d2", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 5, scheme: 10, session: 3, field: 1, dirs: "RRSLLRRSLLRRSLLRRSLLRRSLL", res: "GYRGYRGYRGYRGYRGYRGYRGYRG", t1: new Array(30).fill(0.6), t2: [], type: "Competition", sky: "rain", wind: "strong", shooter: "A B", place: "P", notes: "n", weapon: "w", ammo: "a", choke1: "c1", choke2: "c2", ver: "6.9", uid: "ignored", startTime: "07:15", sessionId: "S-1" } },
+  { id: "d2", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 5, scheme: 10, session: 3, field: 1, dirs: "RRSLLRRSLLRRSLLRRSLLRRSLL", res: "GYRGYRGYRGYRGYRGYRGYRGYRG", t1: new Array(30).fill(0.6), t2: [], type: "Competition", sky: "rain", wind: "strong", shooter: "A B", place: "P", notes: "n", weapon: "w", ammo: "a", ver: "6.9", uid: "ignored", startTime: "07:15", sessionId: "S-1" } },
   { id: "d3", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 0, scheme: 3.5, dirs: "RRSLLRRSLLRRSLLRRSLLRRSL", nt: [1, 1, 1] } }
 ];
 const norm = normCases.map(c => ({ ...c, out: app.norm(c.id, c.doc) }));

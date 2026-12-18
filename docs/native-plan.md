@@ -24,7 +24,7 @@ The page is the same PWA that runs on GitHub Pages; the iOS app only replaces th
 - **Rounds tab**: list, open, delete, per‑round exports.
 - **Analysis tab**: overview tiles, trend, 8 dimensions (direction, station, angle band, height band, position in round, scheme, sky, wind), per‑scheme trap analysis with a least‑squares geometry fit and plain‑language findings.
 - **Schemes tab**: ISSF scheme table (10 schemes × 5 stations × 3 machines: side, angle, height).
-- **Profile**: name, DOB, weapon, ammo, chokes, password change, account delete, consent text.
+- **Profile**: name, DOB, weapon, ammo, password change, account delete, consent text.
 - **Admin (hidden)**: Capri Studio view of all shooters and rounds, group analysis, CSV export.
 - **Exports**: CSV (one row per target, ~45 columns incl. `break_m`, `no_target`), scorecard PNG, PDF.
 - **Data**: round document v2 (JSON), stored in Supabase `rounds.doc`, cached in `localStorage`, with a pending‑upload queue for offline saves.
@@ -112,9 +112,9 @@ LIGOWSKY.xcworkspace
 
 **Data model (SwiftData)**
 
-- `Round`: id, createdAt, updatedAt, date, startTime, startStation, session, sessionId, type, scheme, field, sky, wind, tempC, humidity, place, notes, weapon, ammo, choke1, choke2, appVersion, `targets: [Target]`.
+- `Round`: id, createdAt, updatedAt, date, startTime, startStation, session, sessionId, type, scheme, field, sky, wind, tempC, humidity, place, notes, weapon, ammo, appVersion, `targets: [Target]`.
 - `Target`: seq 0–24, direction (L/S/R/none), result (G/Y/R/none), t1Ms, t2Ms, callDb, timerMic, noTargetCount. Station, trap, angle, height and break distance are **derived** from scheme + start station, not stored.
-- `ShooterProfile`: name, dob, weapon, ammo, choke1, choke2. No email, no password.
+- `ShooterProfile`: name, dob, weapon, ammo. No email, no password.
 - `TimerSettings` and `BreakDistanceSettings`: stored with `@AppStorage`‑style keys or a single settings model.
 - Export/import uses the existing document v2 JSON shape, so the one‑time Supabase importer is a mapping, not a redesign.
 

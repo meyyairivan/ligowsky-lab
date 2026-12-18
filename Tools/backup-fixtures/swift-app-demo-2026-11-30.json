@@ -435,8 +435,6 @@
           null,
           null
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-30T02:49:40.611Z",
         "date" : "2026-11-30",
         "dirs" : "LLRRLLLSLRRR-------------",
@@ -601,8 +599,6 @@
           87.700000000000003,
           91
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-26T02:49:40.611Z",
         "date" : "2026-11-26",
         "dirs" : "RRLLRSSRLSLLSRRRRRSLLLLRL",
@@ -767,8 +763,6 @@
           92.599999999999994,
           89.700000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-24T02:49:40.611Z",
         "date" : "2026-11-24",
         "dirs" : "LRLRRSLLLRLRRSSRSSLLRLRRL",
@@ -933,8 +927,6 @@
           94.200000000000003,
           87.200000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-22T02:49:40.611Z",
         "date" : "2026-11-22",
         "dirs" : "LRSRLSLRLLRLLRRRSLLRLRRSS",
@@ -1099,8 +1091,6 @@
           91.900000000000006,
           94.900000000000006
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-20T02:49:40.611Z",
         "date" : "2026-11-20",
         "dirs" : "RLLLSLSRRLLRRLRSLSSRRRLRL",
@@ -1265,8 +1255,6 @@
           87.299999999999997,
           94.200000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-18T02:49:40.611Z",
         "date" : "2026-11-18",
         "dirs" : "LLLLRRRLLLSSRRRRRRRSLLSSL",
@@ -1431,8 +1419,6 @@
           90.700000000000003,
           87.700000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-16T02:49:40.611Z",
         "date" : "2026-11-16",
         "dirs" : "LLLRRLLSLLSRRRSRSLLRRRRSL",
@@ -1597,8 +1583,6 @@
           92.799999999999997,
           92.400000000000006
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-14T02:49:40.611Z",
         "date" : "2026-11-14",
         "dirs" : "SRRLSRLLRRLRLRLLLRLLRSSSR",
@@ -1763,8 +1747,6 @@
           89.099999999999994,
           88.200000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-12T02:49:40.611Z",
         "date" : "2026-11-12",
         "dirs" : "LRRRLLSRSLRLLRRRRLLSSLSLR",
@@ -1929,8 +1911,6 @@
           93.5,
           87.700000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-10T02:49:40.611Z",
         "date" : "2026-11-10",
         "dirs" : "SRLLLRLRSLLLRRSLSSRRRRLLR",
@@ -2095,8 +2075,6 @@
           93.400000000000006,
           93.099999999999994
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-08T02:49:40.611Z",
         "date" : "2026-11-08",
         "dirs" : "SSSRLLLLRSRRRLRRRRSLLLLLR",
@@ -2261,8 +2239,6 @@
           93.099999999999994,
           91
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-06T02:49:40.611Z",
         "date" : "2026-11-06",
         "dirs" : "LLSRSSRRLRLLRLRRSLRLRRLSL",
@@ -2427,8 +2403,6 @@
           86.700000000000003,
           85.700000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-04T02:49:40.611Z",
         "date" : "2026-11-04",
         "dirs" : "LRRLRRLLRLLRRRLSSSLRRLLSS",
@@ -2593,8 +2567,6 @@
           93.200000000000003,
           93.900000000000006
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-11-02T02:49:40.611Z",
         "date" : "2026-11-02",
         "dirs" : "LLRRLRSSLRLRRSSSLLLRRRLRL",
@@ -2759,8 +2731,6 @@
           89.799999999999997,
           87.799999999999997
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-31T02:49:40.611Z",
         "date" : "2026-10-31",
         "dirs" : "LSRRLLLLLRRLRSSSRSLRRRLRL",

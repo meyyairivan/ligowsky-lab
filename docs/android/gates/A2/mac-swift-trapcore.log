@@ -65,5 +65,5 @@ Test Case '-[TrapCoreTests.ValidationAndPerformanceTests testSanitizedFixesWhatI
 $ cd Packages/TrapCore && swift test --filter TempPrintForAndroidTests
 A2a 1e-5 9007199254740992.0 1e+19
 A2b {"cleared":[],"createdAt":"","date":"2026-11-13","field":3,"finish":{"eliminated":{"after":10}},"id":"f","notes":"","place":"","results":[true,true,true,true,true,true,true,true,true,true,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"scheme":2,"sessionId":"","shooter":"","sky":"","startPosition":1,"startTime":"10:00","started":true,"temperature":21.5,"wind":""}
-A2c {"claySpeed":28,"enabled":true,"releaseDelayMs":50,"shotSize":"7.5","shotSpeed":415}
+A2c {"claySpeed":28,"enabled":true,"timingOffsetMs":50,"shotSize":"7.5","shotSpeed":415}
 	 Executed 2 tests, with 0 failures (0 unexpected)

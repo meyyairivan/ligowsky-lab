@@ -9,7 +9,7 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 > **7 December 2026.** The break-distance timing offset defaults to 149 ms in both apps (ADR‑025, branch
 > `delay-time-150ms`); break distances come out about 3 m shorter. TrapCore `swift test` and the Flutter tests pass.
 > Shot times are now shown less the timing offset, call‑to‑shot minus the offset, on the Timer, Record, scorecard and
-> Analysis in both apps (ADR‑026, branch `release-time-150ms`); stored times and the export formats are unchanged.
+> Analysis in both apps (ADR‑026); stored times and the export formats are unchanged.
 
 > **State on 1 December 2026 (owner).** Both apps are complete and free (ADR‑024: nothing sold, no store library in
 > either build, Analysis open to everyone). The owner checked the Android app on a real phone and reports it working.

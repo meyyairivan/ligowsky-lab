@@ -138,48 +138,11 @@ Future<TestApp> testApp({
 /// A round of the golden fixtures from its page-shaped map (the way trap_core's own tests read it).
 Round fixtureRound(Map<String, Object?> r) => RoundDocument.round(r['id'] as String? ?? '', r);
 
-/// The page's CSV without its `choke_1st` and `choke_2nd` columns, which the app no longer writes (ADR-035). Every
-/// other cell keeps its text, so the comparison with our export stays byte for byte.
-String withoutChokeColumns(String csv) {
-  final rows = [
-    [StringBuffer()],
-  ];
-  var quoted = false;
-  for (final c in csv.split('')) {
-    if (c == '"') quoted = !quoted;
-    if (c == ',' && !quoted) {
-      rows.last.add(StringBuffer());
-    } else if (c == '\n' && !quoted) {
-      rows.add([StringBuffer()]);
-    } else {
-      rows.last.last.write(c);
-    }
-  }
-  // the page's `release_delay_ms` is the app's `timing_offset_ms` (ADR-038)
-  final renamed = rows.first.indexWhere((name) => '$name' == 'release_delay_ms');
-  if (renamed >= 0) rows.first[renamed] = StringBuffer('timing_offset_ms');
-  final keep = [
-    for (final (n, name) in rows.first.indexed)
-      if (!'$name'.startsWith('choke_')) n,
-  ];
-  return [
-    for (final row in rows)
-      [
-        for (final n in keep)
-          if (n < row.length) row[n],
-      ].join(','),
-  ].join('\n');
-}
-
-/// The seven rounds of `rounds.json` with the CSV the 7.0.7 page made of each, less its choke columns
-/// (ADR-035). Their ids are made distinct (the fixture rounds have none), which the CSV shows in its first column only.
+/// The seven rounds of `rounds.json` with the CSV the 7.0.7 page made of each.
+/// Their ids are made distinct (the fixture rounds have none), which the CSV shows in its first column only.
 List<({Round round, String csv, Map<String, Object?> fixture})> fixtureRounds() => [
   for (final fx in (fixtureJson('rounds.json')! as List<Object?>).cast<Map<String, Object?>>())
-    (
-      round: fixtureRound(fx['round']! as Map<String, Object?>),
-      csv: withoutChokeColumns(fx['csv']! as String),
-      fixture: fx,
-    ),
+    (round: fixtureRound(fx['round']! as Map<String, Object?>), csv: fx['csv']! as String, fixture: fx),
 ];
 
 /// The sets of `analysis.json`: name, rounds, and the page's numbers.

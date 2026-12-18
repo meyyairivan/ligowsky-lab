@@ -67,7 +67,7 @@ with the keys Swift writes"):
 - A2b: keys `cleared`, `createdAt`, `date`, `field`, `finish`, `id`, `notes`, `place`, `results`, `scheme`,
   `sessionId`, `shooter`, `sky`, `startPosition`, `startTime`, `started`, `temperature`, `wind`; no `humidity` key;
   `"finish":{"eliminated":{"after":10}}`; `results` is 30 long with `null` from the 11th on.
-- A2c: `{"claySpeed":28,"enabled":true,"releaseDelayMs":50,"shotSize":"7.5","shotSpeed":415}`
+- A2c: `{"claySpeed":28,"enabled":true,"timingOffsetMs":50,"shotSize":"7.5","shotSpeed":415}`
 
 If any line differs, the Dart is wrong (rule 4): change `JSText.number`, `FinalsRound.toJson`/`fromJson` or
 `BreakSettings.toJson`/`fromJson` in `ligowsky_flutter/packages/trap_core/lib/src/` and their tests to match.

@@ -535,10 +535,8 @@ details.st-more[open] > summary { margin-bottom: 10px; }
         <div class="field wide"><label for="rName">Name</label><input id="rName" type="text" autocomplete="name"></div>
         <div class="field"><label for="rDob">Date of birth</label><input id="rDob" type="date" autocomplete="bday"></div>
         <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" autocomplete="email" inputmode="email"></div>
-        <div class="field wide"><label for="rWeapon">Weapon make</label><input id="rWeapon" type="text" placeholder="e.g. Beretta DT11 12 gauge"></div>
+        <div class="field wide"><label for="rWeapon">Weapon make</label><input id="rWeapon" type="text" placeholder="e.g. over-under 12 gauge"></div>
         <div class="field wide"><label for="rAmmo">Ammo</label><input id="rAmmo" type="text" placeholder="e.g. Eley VIP 24 g, no. 7.5"></div>
-        <div class="field"><label for="rCh1">Choke, 1st barrel</label><input id="rCh1" type="text" list="chokeList" placeholder="e.g. IC"></div>
-        <div class="field"><label for="rCh2">Choke, 2nd barrel</label><input id="rCh2" type="text" list="chokeList" placeholder="e.g. Modified"></div>
       </div>
       <h2 class="sec">Password</h2>
       <div class="grid">
@@ -550,7 +548,6 @@ details.st-more[open] > summary { margin-bottom: 10px; }
       <button id="btnRegister" class="btn primary big block" type="submit">Create account</button>
     </form>
   </div>
-  <datalist id="chokeList"><option value="Cylinder"><option value="Skeet"><option value="Improved cylinder"><option value="Light modified"><option value="Modified"><option value="Improved modified"><option value="Light full"><option value="Full"><option value="Extra full"></datalist>
 </main>
 
 <main id="recoverView" class="authwrap" hidden>
@@ -639,8 +636,6 @@ details.st-more[open] > summary { margin-bottom: 10px; }
         <div class="grid">
           <div class="field wide"><label for="fWeapon">Weapon make</label><input id="fWeapon" type="text"></div>
           <div class="field wide"><label for="fAmmo">Ammo</label><input id="fAmmo" type="text"></div>
-          <div class="field"><label for="fChoke1">Choke, 1st barrel</label><input id="fChoke1" type="text" list="chokeList"></div>
-          <div class="field"><label for="fChoke2">Choke, 2nd barrel</label><input id="fChoke2" type="text" list="chokeList"></div>
         </div>
       </details>
 
@@ -785,12 +780,12 @@ details.st-more[open] > summary { margin-bottom: 10px; }
       <div class="grid flush">
         <div class="field"><label for="brkOn">Break column</label><select id="brkOn"><option value="1">Show</option><option value="0">Hide</option></select></div>
         <div class="field"><label for="brkSize">Shot size</label><select id="brkSize"><option value="7">7 (2.5 mm)</option><option value="7.5">7.5 (2.4 mm)</option><option value="8">8 (2.25 mm)</option><option value="9">9 (2.0 mm)</option></select></div>
-        <div class="field"><label for="brkDelay">Release delay <span class="st-val" id="brkDelayV"></span> ms</label><input type="range" id="brkDelay" min="0" max="400" step="10"></div>
+        <div class="field"><label for="brkDelay">Timing offset <span class="st-val" id="brkDelayV"></span> ms</label><input type="range" id="brkDelay" min="0" max="400" step="10"></div>
         <div class="field"><label for="brkV">Clay launch speed <span class="st-val" id="brkVV"></span> m/s</label><input type="range" id="brkV" min="24" max="34" step="0.5"></div>
         <div class="field"><label for="brkVs">Shot speed V1 <span class="st-val" id="brkVsV"></span> m/s</label><input type="range" id="brkVs" min="330" max="460" step="5"></div>
       </div>
       <ul class="note st-brk">
-        <li><b>Release delay</b>: call to clay leaving the trench. Each <b>50 ms</b> moves the break about <b>1.3 m</b>. Range videos (17 Oct) show the release lamp going off <b>65 to 95 ms</b> after the call; the machine arm and the clay's run to the trench front add more. Best estimate until measured: <b>170 ms</b>.</li>
+        <li><b>Timing offset</b>: the fixed figure taken off every call-to-shot time. Each <b>50 ms</b> moves the break about <b>1.3 m</b>.</li>
         <li><b>Shot speed V1</b>: the box speed, measured 1 m from the muzzle. RC4 Champion Excellence 24 g: <b>415 m/s</b> (1,360 fps). Pellets slow down in the air, so the app works out the flight time with drag.</li>
         <li><b>2nd barrel breaks</b>: the clay model has no air drag, so these read about <b>2 to 3 m</b> long.</li>
       </ul>
@@ -950,8 +945,6 @@ details.st-more[open] > summary { margin-bottom: 10px; }
         <div class="field"><label for="pEmail">Email (your login)</label><input id="pEmail" type="email" readonly></div>
         <div class="field wide"><label for="pWeapon">Weapon make</label><input id="pWeapon" type="text"></div>
         <div class="field wide"><label for="pAmmo">Ammo</label><input id="pAmmo" type="text"></div>
-        <div class="field"><label for="pCh1">Choke, 1st barrel</label><input id="pCh1" type="text" list="chokeList"></div>
-        <div class="field"><label for="pCh2">Choke, 2nd barrel</label><input id="pCh2" type="text" list="chokeList"></div>
       </div>
       <p id="pMsg" class="msg" aria-live="polite">New rounds start with these gun and ammo values. You can change them per round.</p>
       <div class="btns"><button id="btnSaveProfile" class="btn primary" type="submit">Save details</button></div>
@@ -1137,7 +1130,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
       id: newId(), uid: m.id || "", createdAt: new Date().toISOString(), date: todayStr(), startTime: nowHM(), startStn: null, session: 1, sessionId: "",
       type: p.type || "Training", scheme: p.scheme && SCHEMES[p.scheme] ? p.scheme : 2, field: p.field == null ? null : p.field,
       sky: "", wind: "", temp: null, hum: null, shooter: m.name || "", place: p.place || "", notes: "",
-      weapon: m.weapon || "", ammo: m.ammo || "", choke1: m.choke1 || "", choke2: m.choke2 || "", ver: APP.ver,
+      weapon: m.weapon || "", ammo: m.ammo || "", ver: APP.ver,
       dirs: blank("-"), res: blank("-"), t1: new Array(N).fill(null), t2: new Array(N).fill(null),
       call: new Array(N).fill(null), tmic: new Array(N).fill(""), nt: new Array(N).fill(0)
     };
@@ -1146,8 +1139,8 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   }
   function norm(id, d) {
     var r = newRound();
-    r.id = id; r.uid = ""; r.startTime = ""; r.sessionId = ""; r.startStn = 1; r.shooter = ""; r.place = ""; r.weapon = ""; r.ammo = ""; r.choke1 = ""; r.choke2 = ""; r.ver = "";
-    ["uid", "createdAt", "date", "startTime", "sessionId", "type", "sky", "wind", "shooter", "place", "notes", "weapon", "ammo", "choke1", "choke2", "ver"].forEach(function (k) { if (typeof d[k] === "string") r[k] = d[k]; });
+    r.id = id; r.uid = ""; r.startTime = ""; r.sessionId = ""; r.startStn = 1; r.shooter = ""; r.place = ""; r.weapon = ""; r.ammo = ""; r.ver = "";
+    ["uid", "createdAt", "date", "startTime", "sessionId", "type", "sky", "wind", "shooter", "place", "notes", "weapon", "ammo", "ver"].forEach(function (k) { if (typeof d[k] === "string") r[k] = d[k]; });
     ["session", "scheme", "field", "temp", "hum"].forEach(function (k) { if (typeof d[k] === "number") r[k] = d[k]; else if (d[k] === null) r[k] = null; });
     if (typeof d.startStn === "number" && d.startStn >= 1 && d.startStn <= 5) r.startStn = d.startStn;
     if (!SCHEMES[r.scheme]) r.scheme = 2;
@@ -1163,7 +1156,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   }
   function shooterNorm(id, d) {
     var s = { id: id };
-    ["name", "dob", "email", "emailLower", "alg", "salt", "hash", "weapon", "ammo", "choke1", "choke2", "createdAt", "consent", "ver"].forEach(function (k) { s[k] = typeof d[k] === "string" ? d[k] : ""; });
+    ["name", "dob", "email", "emailLower", "alg", "salt", "hash", "weapon", "ammo", "createdAt", "consent", "ver"].forEach(function (k) { s[k] = typeof d[k] === "string" ? d[k] : ""; });
     return s;
   }
   function shooterDoc(s) { var d = {}; Object.keys(s).forEach(function (k) { if (k !== "id") d[k] = s[k]; }); return d; }
@@ -1189,7 +1182,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     return {
       v: 2, ver: APP.ver, uid: r.uid, createdAt: r.createdAt, updatedAt: new Date().toISOString(), date: r.date, startTime: r.startTime, startStn: r.startStn || 1, session: r.session, sessionId: r.sessionId,
       type: r.type, scheme: r.scheme, field: r.field, sky: r.sky, wind: r.wind, temp: r.temp, hum: r.hum,
-      shooter: r.shooter, place: r.place, notes: r.notes, weapon: r.weapon, ammo: r.ammo, choke1: r.choke1, choke2: r.choke2,
+      shooter: r.shooter, place: r.place, notes: r.notes, weapon: r.weapon, ammo: r.ammo,
       dirs: r.dirs, res: r.res, t1: r.t1, t2: r.t2, call: r.call, tmic: r.tmic, nt: r.nt
     };
   }
@@ -1201,7 +1194,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   function chk(res) { if (res && res.error) throw res.error; return res; }
   function rowRound(row) { var d = Object.assign({}, row.doc || {}); d.uid = row.uid; return norm(row.id, d); }
   function rowShooter(p) {
-    return shooterNorm(p.id, { name: p.name, dob: p.dob || "", email: p.email, emailLower: (p.email || "").toLowerCase(), weapon: p.weapon, ammo: p.ammo, choke1: p.choke1, choke2: p.choke2, createdAt: p.created_at || "", consent: p.consent_at || "" });
+    return shooterNorm(p.id, { name: p.name, dob: p.dob || "", email: p.email, emailLower: (p.email || "").toLowerCase(), weapon: p.weapon, ammo: p.ammo, createdAt: p.created_at || "", consent: p.consent_at || "" });
   }
   /* the server returns at most 1000 rows per request, so read in pages */
   function fetchAll(make) {
@@ -1272,7 +1265,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     return sb.from("rounds").delete().eq("id", id).then(function (res) { chk(res); rounds = rounds.filter(function (r) { return r.id !== id; }); cacheRounds(); });
   }
   function putShooter(s) {
-    return sb.from("profiles").update({ name: s.name, dob: s.dob || null, weapon: s.weapon, ammo: s.ammo, choke1: s.choke1, choke2: s.choke2, consent_at: s.consent || null }).eq("id", s.id).then(chk);
+    return sb.from("profiles").update({ name: s.name, dob: s.dob || null, weapon: s.weapon, ammo: s.ammo, consent_at: s.consent || null }).eq("id", s.id).then(chk);
   }
   function queueSave() {
     savePrefs();
@@ -1478,7 +1471,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     bits.push("Scheme " + cur.scheme, "Field " + (cur.field == null ? "–" : cur.field), cur.type, fmtDate(cur.date) + (cur.startTime ? " " + cur.startTime : ""));
     if (cur.startStn) bits.push("Start St " + cur.startStn);
     $("setupSum").textContent = bits.join(" · ");
-    var g = [cur.weapon, cur.ammo, [cur.choke1, cur.choke2].filter(Boolean).join(" / ")].filter(Boolean).join(" · ");
+    var g = [cur.weapon, cur.ammo].filter(Boolean).join(" · ");
     $("gunSum").textContent = g || "Not set";
   }
   function renderCond() {
@@ -1490,7 +1483,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     $("fSession").value = cur.session == null ? "" : cur.session; $("fSid").value = cur.sessionId;
     $("fType").value = cur.type; $("fScheme").value = String(cur.scheme); $("fField").value = cur.field == null ? "" : cur.field;
     $("fPlace").value = cur.place; $("fNotes").value = cur.notes;
-    $("fWeapon").value = cur.weapon; $("fAmmo").value = cur.ammo; $("fChoke1").value = cur.choke1; $("fChoke2").value = cur.choke2;
+    $("fWeapon").value = cur.weapon; $("fAmmo").value = cur.ammo;
     renderCond(); renderSetupSum(); lockStart();
     ["fPlace", "fField", "fSky", "fTemp", "fHum"].forEach(function (id) { $(id).classList.remove("invalid"); });
     $("startErr").hidden = true;
@@ -1512,7 +1505,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   function renderProfile() {
     if (!me) return;
     $("pName").value = me.name; $("pDob").value = me.dob; $("pEmail").value = me.email;
-    $("pWeapon").value = me.weapon; $("pAmmo").value = me.ammo; $("pCh1").value = me.choke1; $("pCh2").value = me.choke2;
+    $("pWeapon").value = me.weapon; $("pAmmo").value = me.ammo;
     $("acctText").textContent = "Signed in as " + me.name + " (" + me.email + ").";
     $("whoName").textContent = me.name;
   }
@@ -1528,7 +1521,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   function csvFor(list, admin) {
     var head = ["round_id", "shooter_id", "date", "start_time", "start_station", "session", "session_id", "round_type", "scheme", "field", "sky", "wind", "temp_c", "humidity_pct", "shooter"];
     if (admin) head.push("shooter_email");
-    head = head.concat(["place", "weapon", "ammo", "choke_1st", "choke_2nd", "seq", "station", "direction", "trap", "side", "angle_deg", "angle_signed_deg", "height_m", "status", "hit", "first_shot_s", "second_shot_s", "notes", "call_db", "timer_mic", "break_m", "break_shot", "release_delay_ms", "shot_v1_ms", "shot_size", "no_target"]);
+    head = head.concat(["place", "weapon", "ammo", "seq", "station", "direction", "trap", "side", "angle_deg", "angle_signed_deg", "height_m", "status", "hit", "first_shot_s", "second_shot_s", "notes", "call_db", "timer_mic", "break_m", "break_shot", "timing_offset_ms", "shot_v1_ms", "shot_size", "no_target"]);
     var out = [head.join(",")];
     list.forEach(function (r) {
       var sh = admin ? shooterById(r.uid) : null;
@@ -1538,7 +1531,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
         var stn = stnOf(r, i) + 1, t = d === "-" ? null : trapFor(r.scheme, stn, d);
         var row = [r.id, r.uid, r.date, r.startTime, r.startStn, r.session, r.sessionId, r.type, r.scheme, r.field, r.sky, r.wind, r.temp, r.hum, r.shooter];
         if (admin) row.push(sh ? sh.email : "");
-        row = row.concat([r.place, r.weapon, r.ammo, r.choke1, r.choke2, i + 1, stn, d === "-" ? "" : d, t ? t.n : "", t ? t.side : "", t ? t.angle : "", t ? t.signed : "", t ? t.h : "",
+        row = row.concat([r.place, r.weapon, r.ammo, i + 1, stn, d === "-" ? "" : d, t ? t.n : "", t ? t.side : "", t ? t.angle : "", t ? t.signed : "", t ? t.h : "",
           st === "-" ? "" : st, st === "-" ? "" : (st === "R" ? 0 : 1), r.t1[i], r.t2[i], r.notes, r.call[i], r.tmic[i], brkFor(r, i), brkFor(r, i) == null ? "" : brkShot(r, i), BRK.delay, BRK.vs, BRK.size, ntCount(r, i)]);
         out.push(row.map(csvCell).join(","));
       }
@@ -1546,10 +1539,10 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     return out.join("\n");
   }
   function shootersCsv() {
-    var head = ["shooter_id", "name", "email", "dob", "weapon", "ammo", "choke_1st", "choke_2nd", "created", "consent", "rounds"], out = [head.join(",")];
+    var head = ["shooter_id", "name", "email", "dob", "weapon", "ammo", "created", "consent", "rounds"], out = [head.join(",")];
     shooters.slice().sort(function (a, b) { return a.createdAt < b.createdAt ? -1 : 1; }).forEach(function (s) {
       var n = allRounds.filter(function (r) { return r.uid === s.id; }).length;
-      out.push([s.id, s.name, s.email, s.dob, s.weapon, s.ammo, s.choke1, s.choke2, s.createdAt, s.consent, n].map(csvCell).join(","));
+      out.push([s.id, s.name, s.email, s.dob, s.weapon, s.ammo, s.createdAt, s.consent, n].map(csvCell).join(","));
     });
     return out.join("\n");
   }
@@ -2058,21 +2051,20 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   function validPwText(pw) { return pw.length >= 6; }
   function doRegister() {
     var msg = $("rMsg"), g = function (id) { return $(id).value.trim(); };
-    var name = g("rName"), dob = $("rDob").value, email = g("rEmail"), weapon = g("rWeapon"), ammo = g("rAmmo"), c1 = g("rCh1"), c2 = g("rCh2"), pw = $("rPw").value, pw2 = $("rPw2").value;
+    var name = g("rName"), dob = $("rDob").value, email = g("rEmail"), weapon = g("rWeapon"), ammo = g("rAmmo"), pw = $("rPw").value, pw2 = $("rPw2").value;
     var err = "";
     if (name.length < 2) err = "Enter your name.";
     else if (!validDob(dob)) err = "Enter your date of birth.";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "Enter a valid email.";
     else if (!weapon) err = "Enter your weapon make.";
     else if (!ammo) err = "Enter your ammo.";
-    else if (!c1 || !c2) err = "Enter the choke for both barrels.";
     else if (!validPwText(pw)) err = "Use a password with 6 or more characters.";
     else if (pw !== pw2) err = "The two passwords do not match.";
     else if (!$("rConsent").checked) err = "Tick the box to agree to the data use.";
     else if (!sb) err = "This copy is not connected to a database yet.";
     if (err) { setMsg(msg, err, "bad"); return; }
     var btn = $("btnRegister"); btn.disabled = true; setMsg(msg, "Creating your account...");
-    sb.auth.signUp({ email: email, password: pw, options: { data: { name: name, dob: dob, weapon: weapon, ammo: ammo, choke1: c1, choke2: c2, consent: true }, emailRedirectTo: siteUrl() } }).then(function (res) {
+    sb.auth.signUp({ email: email, password: pw, options: { data: { name: name, dob: dob, weapon: weapon, ammo: ammo, consent: true }, emailRedirectTo: siteUrl() } }).then(function (res) {
       if (res.error) throw res.error;
       var u = res.data && res.data.user;
       if (u && u.identities && u.identities.length === 0) { var d = new Error("registered"); d.dup = true; throw d; }
@@ -2144,10 +2136,10 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   }
   function saveProfile() {
     var msg = $("pMsg"), g = function (id) { return $(id).value.trim(); };
-    var name = g("pName"), dob = $("pDob").value, weapon = g("pWeapon"), ammo = g("pAmmo"), c1 = g("pCh1"), c2 = g("pCh2");
-    var err = name.length < 2 ? "Enter your name." : !validDob(dob) ? "Enter your date of birth." : !weapon ? "Enter your weapon make." : !ammo ? "Enter your ammo." : (!c1 || !c2) ? "Enter the choke for both barrels." : "";
+    var name = g("pName"), dob = $("pDob").value, weapon = g("pWeapon"), ammo = g("pAmmo");
+    var err = name.length < 2 ? "Enter your name." : !validDob(dob) ? "Enter your date of birth." : !weapon ? "Enter your weapon make." : !ammo ? "Enter your ammo." : "";
     if (err) { setMsg(msg, err, "bad"); return; }
-    me.name = name; me.dob = dob; me.weapon = weapon; me.ammo = ammo; me.choke1 = c1; me.choke2 = c2;
+    me.name = name; me.dob = dob; me.weapon = weapon; me.ammo = ammo;
     putShooter(me).then(function () { setMsg(msg, "Saved. New rounds use these details.", "good"); $("whoName").textContent = me.name; },
       function () { setMsg(msg, "Could not save. Try again.", "bad"); });
   }
@@ -2311,7 +2303,6 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     /* shooter and gun */
     T(r.shooter || "Shooter", 40, 134, "700 32px " + DISP, CLR.navy, "left", 500);
     T([r.weapon, r.ammo].filter(Boolean).join("  ·  "), 40, 156, "400 13px " + BODY, CLR.muted, "left", 500);
-    T((r.choke1 || r.choke2) ? "Choke   1st barrel: " + (r.choke1 || "–") + "    2nd barrel: " + (r.choke2 || "–") : "", 40, 174, "400 13px " + BODY, CLR.muted, "left", 500);
     /* score */
     T(String(score(r)), 706, 172, "700 100px " + DISP, CLR.navy, "right");
     T("/25", 712, 172, "600 30px " + DISP, CLR.muted, "left");
@@ -2490,7 +2481,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     fType: ["type", function (v) { return v; }], fScheme: ["scheme", function (v) { return Number(v); }], fField: ["field", numOrNull],
     fSky: ["sky", function (v) { return v; }], fWind: ["wind", function (v) { return v; }], fTemp: ["temp", numOrNull], fHum: ["hum", numOrNull],
     fPlace: ["place", txt], fNotes: ["notes", function (v) { return v; }],
-    fWeapon: ["weapon", txt], fAmmo: ["ammo", txt], fChoke1: ["choke1", txt], fChoke2: ["choke2", txt]
+    fWeapon: ["weapon", txt], fAmmo: ["ammo", txt]
   };
   Object.keys(metaMap).forEach(function (id) {
     $(id).addEventListener("input", function () {
@@ -2524,7 +2515,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
   $("admScheme").addEventListener("change", renderAdmin);
 
   /* ---------- break distance (Trap Trajectory model) ----------
-     Estimate only. The clay leaves the trench front after the release delay and flies with gravity, no drag and no lift.
+     Estimate only. The clay leaves the trench front after the timing offset and flies with gravity, no drag and no lift.
      Launch elevation is solved so the clay passes the scheme height 10 m in front of the trench.
      The timer stops at the shot, so the shot flies to the clay, slowed by air drag. Distance runs from the shooter's eyes to the break. */
   var BRK_K = "ligowsky-break-v2";
@@ -2596,8 +2587,8 @@ details.st-more[open] > summary { margin-bottom: 10px; }
      Each press adds 1 to r.nt[i] (CSV column no_target). */
   function ntCount(r, i) { return r && r.nt && r.nt[i] ? r.nt[i] : 0; }
   function ntBtn(i, stn) {
-    return '<button type="button" class="ntb" id="btnNoTarget" aria-label="No target. Repeat target ' + (i + 1) + ' at station ' + stn + '">' +
-      '<i aria-hidden="true">&#8634;</i>No target<small>repeat T' + (i + 1) + " · St " + stn + (Timer && Timer.on() ? " · timer resets" : "") + "</small></button>";
+    return '<button type="button" class="ntb" id="btnNoTarget" aria-label="No target. Clear target ' + (i + 1) + ' at station ' + stn + '">' +
+      '<i aria-hidden="true">&#8634;</i>No target<small>clear T' + (i + 1) + " · St " + stn + (Timer && Timer.on() ? " · timer resets" : "") + "</small></button>";
   }
   function ntTag(i) { var n = ntCount(cur, i); return n ? ' <span class="nt-tag">No target ×' + n + "</span>" : ""; }
   function noTarget() {

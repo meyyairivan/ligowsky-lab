@@ -1,6 +1,6 @@
 # Phase 7 — Settings, data and platform behaviours `[CMS · SD · SEF]` — built; device checks pending
 
-- Settings: profile (name, DOB, weapon, ammo, chokes), timer defaults, break distance, weather auto‑fill, reminders on/off,
+- Settings: profile (name, DOB, weapon, ammo), timer defaults, break distance, weather auto‑fill, reminders on/off,
   appearance follows system.
 - Data: storage report, recordings list with delete and purge older than 30 days, backup export (`BackupFile`),
   restore/import with `ImportReport`, one‑time import of the shooter's 7.x rounds (from a Supabase table export file).

@@ -1,7 +1,6 @@
 import Foundation
 
-/// CSV export, one row per recorded target. Same columns and formatting as the web app 7.0.7,
-/// without its two choke columns (ADR‑035).
+/// CSV export, one row per recorded target. Same columns and formatting as the web app 7.0.7.
 public enum CSVExport {
     public static let header = ["round_id", "shooter_id", "date", "start_time", "start_station", "session", "session_id", "round_type", "scheme", "field", "sky", "wind", "temp_c", "humidity_pct", "shooter",
                                 "place", "weapon", "ammo", "seq", "station", "direction", "trap", "side", "angle_deg", "angle_signed_deg", "height_m", "status", "hit", "first_shot_s", "second_shot_s", "notes", "call_db", "timer_mic", "break_m", "break_shot", "timing_offset_ms", "shot_v1_ms", "shot_size", "no_target"]

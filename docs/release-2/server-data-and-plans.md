@@ -17,7 +17,7 @@ In version 2 **the server is primary and mandatory** for everything a shooter re
 | Times (call‑to‑shot, per target) | on the phone | **server** |
 | Weather and conditions | on the phone | **server** |
 | Audio recordings | on the phone | **server** (by plan, see below) |
-| Settings (gun, ammunition, chokes, defaults) | on the phone | **server** |
+| Settings (gun, ammunition, defaults) | on the phone | **server** |
 
 What a shooter can do with that data depends on the plan: **Basic, Pro or Premium**.
 
@@ -106,7 +106,7 @@ a request also needs a parent's or guardian's confirmation (decision P10).
 | `rounds` | one row per round: the **document v2 JSON** (same format as today's export, so CSV and the coach's tooling keep working) plus indexed columns (date, range, score, scheme) | the shooter; coaches they shared with; admin |
 | `firearms` | arms license number and type; weapon type, model, make, manufacturing details (serial number) — **encrypted column by column** (Supabase Vault / pgsodium), never in logs or exports by default | the shooter; admin only with a logged reason; **not** coaches |
 | `round_history` | earlier versions after an edit | the shooter; admin |
-| `settings` | gun, ammunition, chokes, defaults | the shooter |
+| `settings` | gun, ammunition, defaults | the shooter |
 | `subscriptions` | plan, status, renewal date, Apple transaction ids | server only; admin |
 | `coach_links` | which coach may see which shooter | both people; admin |
 | Storage bucket `recordings/<user>/<round>.m4a` | audio | the shooter; shared coaches (Premium) |

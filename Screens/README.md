@@ -2,7 +2,7 @@
 
 Made on 21 Nov 2026 from the Flutter app (`ligowsky_flutter/app`) with its built-in demo data (`DemoMode`): shooter
 "Yugan", Perazzi MX8, 15 rounds and 6 finals at Kongunadu (KRC), Dr. Karni Singh (DKSR) and Moti Bagh (MBGC). This
-is the same sample set the Swift app uses. Nothing here is real shooting data.
+is the same sample set the Swift app uses. Nothing here is a real shooter's rounds.
 
 | Folder | What | Size |
 |---|---|---|

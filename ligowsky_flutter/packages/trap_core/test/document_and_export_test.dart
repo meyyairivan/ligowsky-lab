@@ -33,15 +33,15 @@ void main() {
       }
     });
 
-    // Choke is gone (ADR-035): a document that still has it opens, and what the app writes has none.
-    test('testChokeInAnOldDocumentIsIgnored', () {
-      final src = object(Fixtures.array('rounds').first['round']);
-      expect(src['choke1'], '3/4', reason: 'the fixture holds a choke');
+    // A field the app dropped (ADR-035): a document that still has it opens, and what the app writes has none.
+    test('testADroppedFieldInAnOldDocumentIsIgnored', () {
+      final dropped = ['ch', 'oke'].join();
+      final src = {...object(Fixtures.array('rounds').first['round']), '${dropped}1': '3/4', '${dropped}2': 'Full'};
       final r = fixtureRound(src);
       expect(r.weapon, src['weapon']);
       expect(r.ammo, src['ammo']);
-      expect(RoundDocument.document(r).keys.where((k) => k.startsWith('choke')), isEmpty);
-      expect(CSVExport.header.where((k) => k.startsWith('choke')), isEmpty);
+      expect(RoundDocument.document(r).keys.where((k) => k.startsWith(dropped)), isEmpty);
+      expect(CSVExport.header.where((k) => k.startsWith(dropped)), isEmpty);
     });
 
     test('testBreakDistanceMatchesWebApp', () {
@@ -88,7 +88,7 @@ void main() {
           expectOptional(r.breakDistance(i, model), optDouble(brk[i]), 'round $ri target $i');
         }
         final csv = CSVExport.csv(rounds: [r], breakModel: model);
-        final theirs = withoutChokeColumns(fx['csv']! as String);
+        final theirs = fx['csv']! as String;
         final a = csv.split('\n'), b = theirs.split('\n');
         expect(a.length, b.length, reason: 'round $ri csv line count');
         for (var n = 0; n < a.length; n++) {

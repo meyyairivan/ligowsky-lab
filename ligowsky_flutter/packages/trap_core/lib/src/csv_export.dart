@@ -5,8 +5,7 @@ import 'round.dart';
 import 'schemes.dart';
 import 'shared.dart';
 
-/// CSV export, one row per recorded target. Same columns and formatting as the web app 7.0.7,
-/// without its two choke columns (ADR-035).
+/// CSV export, one row per recorded target. Same columns and formatting as the web app 7.0.7.
 abstract final class CSVExport {
   /// The column names, in order.
   static const header = [

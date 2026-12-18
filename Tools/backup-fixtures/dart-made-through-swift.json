@@ -152,8 +152,6 @@
           null,
           null
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:17:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "LLLRRLRRLLRSLRRSLRLS-----",
@@ -283,7 +281,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "light"
       },
       "id" : "r7abc"
@@ -318,8 +316,6 @@
           null,
           null
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:16:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "RRRRRRLSRLLSRLRRR--------",
@@ -449,7 +445,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "light"
       },
       "id" : "r6abc"
@@ -484,8 +480,6 @@
           90.900000000000006,
           94.700000000000003
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:15:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "LSRSRRLLRLSRSRLRRRLSLLLLR",
@@ -615,7 +609,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "light"
       },
       "id" : "r5abc"
@@ -650,8 +644,6 @@
           null,
           null
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:14:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "-------------------------",
@@ -781,7 +773,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "light"
       },
       "id" : "r4abc"
@@ -816,8 +808,6 @@
           null,
           null
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:13:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "RLSSLLLLRLSRRLRRSRRSLRLLR",
@@ -947,7 +937,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "calm"
       },
       "id" : "r3abc"
@@ -982,8 +972,6 @@
           null,
           null
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:12:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "SLRLLLRLRRRR-------------",
@@ -1113,7 +1101,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "light"
       },
       "id" : "r2abc"
@@ -1148,8 +1136,6 @@
           95.599999999999994,
           92.299999999999997
         ],
-        "choke1" : "3\/4",
-        "choke2" : "Full",
         "createdAt" : "2026-10-20T07:11:00.000Z",
         "date" : "2026-10-20",
         "dirs" : "LRLLLSSRSLRLRLRRRLRRLLSRS",
@@ -1279,7 +1265,7 @@
         "updatedAt" : "2026-11-30T02:48:27.052Z",
         "v" : 2,
         "ver" : "7.0.7",
-        "weapon" : "Beretta DT11",
+        "weapon" : "Over-under 12 gauge",
         "wind" : "light"
       },
       "id" : "r1abc"
@@ -1314,8 +1300,6 @@
           -25,
           -20
         ],
-        "choke1" : "",
-        "choke2" : "",
         "createdAt" : "2021-01-02T10:00:00.000Z",
         "date" : "2021-01-02",
         "dirs" : "RRRRRLLLLLSSSSSRRRRRLLLLL",
@@ -1480,8 +1464,6 @@
           -25,
           -20
         ],
-        "choke1" : "",
-        "choke2" : "",
         "createdAt" : "2021-01-02T03:00:00.000Z",
         "date" : "2021-01-02",
         "dirs" : "RRRRRLLLLLSSSSSRRRRRLLLLL",
@@ -1646,8 +1628,6 @@
           -25,
           -20
         ],
-        "choke1" : "",
-        "choke2" : "",
         "createdAt" : "2021-01-01T20:00:00.000Z",
         "date" : "2021-01-01",
         "dirs" : "RRRRRLLLLLSSSSSRRRRRLLLLL",
@@ -1812,8 +1792,6 @@
           -25,
           -20
         ],
-        "choke1" : "",
-        "choke2" : "",
         "createdAt" : "2021-01-01T13:00:00.000Z",
         "date" : "2021-01-01",
         "dirs" : "RRRRRLLLLLSSSSSRRRRRLLLLL",
@@ -1978,8 +1956,6 @@
           null,
           null
         ],
-        "choke1" : "",
-        "choke2" : "",
         "createdAt" : "2021-01-01T06:00:00.000Z",
         "date" : "2021-01-01",
         "dirs" : "RRRRRLLLLL---------------",

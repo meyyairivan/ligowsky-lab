@@ -253,17 +253,13 @@ void main() {
       expect(any['exported'], '2026-11-20T12:00:00.000Z');
       final rows = any['rounds']! as List<Object?>;
       expect(rows, hasLength(rounds.length));
-      // the fixture leaves out updatedAt, the time of the export; the app leaves out the page's chokes (ADR-035)
-      final docKeys = {...golden.first.doc.keys, 'updatedAt'}.difference(const {'choke1', 'choke2'});
+      // the fixture leaves out updatedAt, the time of the export
+      final docKeys = {...golden.first.doc.keys, 'updatedAt'};
       for (final row in rows.cast<Map<String, Object?>>()) {
         expect(row.keys.toSet(), {'id', 'doc'});
         expect(row['id'], isA<String>());
         final doc = row['doc']! as Map<String, Object?>;
-        expect(
-          doc.keys.toSet(),
-          docKeys,
-          reason: 'the keys of the JavaScript document less the chokes, no more and no fewer',
-        );
+        expect(doc.keys.toSet(), docKeys, reason: 'the keys of the JavaScript document, no more and no fewer');
         expect(doc['v'], RoundDocument.version);
       }
       // sorted keys, as Swift writes with .sortedKeys
