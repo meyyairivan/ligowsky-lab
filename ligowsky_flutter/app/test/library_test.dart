@@ -416,8 +416,8 @@ void main() {
       expect(
         input.breakNote,
         startsWith(
-          'Shot times are counted from clay release. Break distances are estimates from the shot time with the '
-          'break-distance model: release delay 150 ms',
+          'Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time '
+          'with the break-distance model: timing offset 150 ms',
         ),
       );
       final analysis = await LibraryActions.shareAnalysis(demo, input);

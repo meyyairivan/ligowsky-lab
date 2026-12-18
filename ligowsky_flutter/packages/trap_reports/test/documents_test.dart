@@ -157,7 +157,7 @@ void main() {
       // the footer says the shot times are from clay release (ADR-026)
       expect(
         page.textRuns.last,
-        'Shot times from clay release (call + 150 ms)  ·  Created with LIGOWSKY LAB Ver 1.0.0  ·  2026-11-20',
+        'Shot times: call to shot less 150 ms offset  ·  Created with LIGOWSKY LAB Ver 1.0.0  ·  2026-11-20',
       );
     });
 

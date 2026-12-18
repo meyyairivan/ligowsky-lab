@@ -780,9 +780,9 @@ class _BreakCard extends StatelessWidget {
         return _Card(
           title: 'Break distance',
           footer:
-              'Release delay is the time from the call to the clay leaving the trap. Shot times are shown from the '
-              'release, as on a range monitor; break distances are estimated from the shot time, the trap angle and '
-              'these speeds.',
+              'Timing offset is a fixed figure you choose; it is taken off every call-to-shot time. Break distances '
+              'are estimated from the shot time, the trap angle and these speeds. The range machine releases the '
+              'clay; LIGOWSKY does not detect, time or control it.',
           children: [
             SettingSwitch(
               key: const ValueKey('settings.breakEnabled'),
@@ -792,7 +792,7 @@ class _BreakCard extends StatelessWidget {
             ),
             StepperRow(
               id: 'settings.releaseDelay',
-              title: 'Release delay',
+              title: 'Timing offset',
               value: b.releaseDelayMs,
               unit: 'ms',
               min: 0,

@@ -461,7 +461,7 @@ abstract final class Scorecard {
       final day = today ?? DateText.day(DateTime.now());
       final h = p.lineHeight(Face.regular, 8);
       p.text(
-        '${timing && delayMs != 0 ? 'Shot times from clay release (call + $delayMs ms)  ·  ' : ''}'
+        '${timing && delayMs != 0 ? 'Shot times: call to shot less $delayMs ms offset  ·  ' : ''}'
         'Created with ${AppConstants.displayName} Ver $appVersion  ·  $day',
         0,
         pageH - 8 - h,

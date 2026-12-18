@@ -70,14 +70,14 @@ import a backup**. Rounds you already have are never replaced.
 - New **Break m** column after 2nd shot s, in the targets list, scorecard image, PDF and CSV.
 - Hits only. A 1st shot time alone gives the 1st shot break. 1st and 2nd shot times give the 2nd shot break. A lost target has no break.
 - Model: your Trap Trajectory clay path (scheme angle and height, station, machine position) plus the shot flight time with air drag.
-- Timer tab > **Break distance**: release delay **150 ms** (ADR‑025; 50 ms before 7 Dec 2026), clay speed **28 m/s**, shot speed V1 **415 m/s** (RC4 Champion Excellence 24 g), shot size **7.5**.
+- Timer tab > **Break distance**: timing offset **150 ms** (ADR‑025; 50 ms before 7 Dec 2026), clay speed **28 m/s**, shot speed V1 **415 m/s** (RC4 Champion Excellence 24 g), shot size **7.5**.
 - CSV adds `break_m`, `break_shot`, `release_delay_ms`, `shot_v1_ms`, `shot_size`.
 
 **Ver 7.0.6 call onset fix (detector v3.1).**
 - The timer now starts at the true start of your voice. Before, ordinary background noise before a call was sometimes counted as part of the call, so some times read up to 55 ms long.
 - Rule: the trace back from the call stops 6 dB above the typical background of the last 0.3 s, not only 6 dB above its quietest dips.
 - Checked on your 18 Oct mic test (collar mic + phone 5 m away): all 10 calls within 3 ms of the true voice start (7.0.5: up to 55 ms). A phone 5 m away hears the call about 19 ms later than the collar mic.
-- Release delay note: the 17 Oct videos show the release lamp going off 65 to 95 ms after the call. Best estimate call to clay at the trench front: about 170 ms until measured. Set it on the Timer tab, Break distance.
+- Timing offset note: the 17 Oct videos show the release lamp going off 65 to 95 ms after the call. Best estimate call to clay at the trench front: about 170 ms until measured. Set it on the Timer tab, Break distance.
 
 **Ver 7.0.7 NO TARGET.**
 - New full-width **NO TARGET** bar under the Result row.

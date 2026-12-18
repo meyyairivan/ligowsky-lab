@@ -237,7 +237,7 @@ void main() {
       'T1',
       '2.50 m',
       'Ver 1.0.0',
-      'Shot times from clay release (call + 150 ms)',
+      'Shot times: call to shot less 150 ms offset',
     ]) {
       expect(text, contains(expected), reason: '"$expected" missing from the PDF text');
     }

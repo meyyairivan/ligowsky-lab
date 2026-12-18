@@ -41,7 +41,7 @@ public struct ScorecardView: View {
             .padding(.horizontal, 30)
             .padding(.top, 14)
             Spacer(minLength: 10)   // the average rows never touch the footer
-            Text((timing && delayMs != 0 ? "Shot times from clay release (call + \(delayMs) ms)  ·  " : "")
+            Text((timing && delayMs != 0 ? "Shot times: call to shot less \(delayMs) ms offset  ·  " : "")
                  + "Created with \(AppConstants.displayName) Ver \(appVersion)  ·  \(today)")
                 .font(BWFont.inter(fixed: 8)).foregroundStyle(muted)
                 .frame(maxWidth: .infinity).padding(.bottom, 8)

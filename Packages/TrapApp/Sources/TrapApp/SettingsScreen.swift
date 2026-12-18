@@ -303,14 +303,14 @@ private struct BreakSection: View {
         let s = SettingBinding(app: app)
         Section {
             Toggle("Show break distance", isOn: s(\.breakDistance.enabled))
-            Stepper("Release delay \(JSText.number(app.settings.breakDistance.releaseDelayMs)) ms", value: s(\.breakDistance.releaseDelayMs), in: 0...200, step: 5)
+            Stepper("Timing offset \(JSText.number(app.settings.breakDistance.releaseDelayMs)) ms", value: s(\.breakDistance.releaseDelayMs), in: 0...200, step: 5)
             Stepper("Clay speed \(JSText.number(app.settings.breakDistance.claySpeed)) m/s", value: s(\.breakDistance.claySpeed), in: 20...40, step: 0.5)
             Stepper("Shot speed \(JSText.number(app.settings.breakDistance.shotSpeed)) m/s", value: s(\.breakDistance.shotSpeed), in: 330...500, step: 5)
             Picker("Shot size", selection: s(\.breakDistance.shotSize)) {
                 ForEach(ShotSize.allCases, id: \.self) { Text($0.rawValue).tag($0) }
             }
         } header: { Text("Break distance") } footer: {
-            Text("Release delay is the time from the call to the clay leaving the trap. Shot times are shown from the release, as on a range monitor; break distances are estimated from the shot time, the trap angle and these speeds.")
+            Text("Timing offset is a fixed figure you choose; it is taken off every call-to-shot time. Break distances are estimated from the shot time, the trap angle and these speeds. The range machine releases the clay; LIGOWSKY does not detect, time or control it.")
         }
     }
 }

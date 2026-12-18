@@ -172,7 +172,7 @@ struct AnalysisScreen: View {
     private var breakNote: String? {
         let b = app.settings.breakDistance
         guard b.enabled else { return nil }
-        return "Shot times are counted from clay release. Break distances are estimates from the shot time with the break-distance model: release delay \(Int(b.releaseDelayMs)) ms, clay \(Int(b.claySpeed)) m/s, "
+        return "Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time with the break-distance model: timing offset \(Int(b.releaseDelayMs)) ms, clay \(Int(b.claySpeed)) m/s, "
             + "shot \(Int(b.shotSpeed)) m/s, size \(b.shotSize.rawValue). Change them in Timer, Break distance."
     }
 

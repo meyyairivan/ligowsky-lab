@@ -189,7 +189,7 @@ final class TrapReportsTests: XCTestCase {
         let text = try XCTUnwrap(PDFDocument(data: pdf)?.page(at: 0)?.string)
         // shot times from clay release: 0.720 s after the call shows as 0.570 with the 150 ms default (ADR-026)
         for expected in ["17-10-2026 | 03:10pm", "2026-10-17", "0.570", "T1", "2.50 m", "Ver 1.0.0",
-                         "Shot times from clay release (call + 150 ms)"] {
+                         "Shot times: call to shot less 150 ms offset"] {
             XCTAssertTrue(text.contains(expected), "\"\(expected)\" missing from the PDF text")
         }
         XCTAssertNotNil(text.range(of: #"\d+%"#, options: .regularExpression), "the result percentages lost their digits")
