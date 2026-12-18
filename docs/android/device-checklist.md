@@ -95,7 +95,6 @@ same run proves, so their proof can point at the same file.
 | A0 row 4 / A4 rows 1–3 / A8 row 2 (PC half) | Dart detector on the recordings: within 7 ms of expected | Recordings in `Tools/detector-fixtures/`, then `cd ligowsky_flutter/packages/trap_audio && dart run tool/regress.dart` and `flutter test` (the 1 ms half against Swift is Mac items 1, 2, 10, 11) | the runner's table |
 | A0 row 5 | the recordings played at the spike, live with the DJI | spike, Start; play each recording from the speaker at the transmitter; copy the `target N: first … ms` lines | table: expected / live / difference |
 | A4 row 4 and **A8 row 2** | the same on the timer check build, then on the release app | timer check build: `A4 target N` lines; the A8 table is one per listed phone, every time within 7 ms | `a8-row02-regression.md` per phone |
-| A0 row 7 | the start beep from the speaker with the DJI plugged in | spike: Beep (speaker); the owner hears it from the phone; the `beep:` line | note + log line |
 | A4 row 7 | watchdog on a phone | timer check build: "Play a dead input (watchdog)", wait 6 s, again | the lines |
 | A4 row 9 | the round audio `.m4a`: format, plays on an iPhone, re-timed within 1 ms | timer check build with Round audio on, a few targets, Stop, "Time the last recording"; `adb pull …/files/Recordings/`; `ffprobe`; AirDrop or mail it to the iPhone and play | `A4 file` lines, ffprobe output, "played on iPhone" |
 | A3 row 5 | 2,000 rounds: first page < 50 ms, search < 100 ms on a mid-range phone | `flutter run --release -t lib/storage_timing_main.dart`; three runs | the three result screens |
@@ -119,7 +118,7 @@ Long waits start first; short rows fill them. Times are rough.
 | # | When | Do | Rows |
 |---|---|---|---|
 | 1 | 0:00 | Charge the phone to 100 %. Pair wireless debugging. Start `logcat-day.txt`. Note maker, model, Android version, build (`getprop`) | — |
-| 2 | 0:10 | Install the **spike**: A0 rows 2, 3 (DJI listed, preset, 48 kHz, channel), row 7 (beep from the speaker), row 5 (recordings played live) | A0 2, 3, 5, 7 |
+| 2 | 0:10 | Install the **spike**: A0 rows 2, 3 (DJI listed, preset, 48 kHz, channel), row 5 (recordings played live) | A0 2, 3, 5 |
 | 3 | 0:40 | Spike: Start, screen on, **one hour** (A0 row 6) — meanwhile on the PC: `dart run tool/regress.dart` with the recordings (A0 row 4, A4 row 1 7 ms half) and the 2,000-round file | A0 6, A0 4 / A4 1 |
 | 4 | 1:45 | Install the **timer check build**: rows 2, 3, 4 again (its line), A4 row 4 (recordings live), A4 row 5 (unplug), A4 row 6 (call), A4 row 7 (watchdog), A4 row 9 (round audio), A4 row 10 (Home) | 2–7, A4 4–10 |
 | 5 | 2:45 | Timer check build: battery reset, Start timer, **one hour** with the DJI (row 10 and A4 row 8) — meanwhile nothing else on this phone; on the second phone (if any): rows 13, 17 | 10, A4 8 |
