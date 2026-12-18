@@ -44,7 +44,6 @@ class _TimerDebugScreenState extends State<TimerDebugScreen> {
   final List<TimedTarget> _live = [];
   AudioInput _input = AudioInput.systemDefault;
   bool _record = true;
-  bool _beepStart = false;
   bool _stall = false;
   int _targets = 0;
   int _minute = 0;
@@ -117,7 +116,6 @@ class _TimerDebugScreenState extends State<TimerDebugScreen> {
           'target $_targets: first ${_ms(target.firstMs)} ms · second ${_ms(target.secondMs)} ms · '
           'call ${target.callDb?.toStringAsFixed(1) ?? '-'} dB',
         );
-        if (_beepStart) _arm();
       case TimerRejected(:final reason):
         _write('rejected: ${reason.text}');
       case TimerRecordingSaved(:final name, :final seconds, :final megabytes):
@@ -133,7 +131,7 @@ class _TimerDebugScreenState extends State<TimerDebugScreen> {
     if (line.isNotEmpty) _write('capture $line');
   }
 
-  void _arm() => _session.arm(beep: _beepStart, once: _beepStart);
+  void _arm() => _session.arm(beep: false, once: false);
 
   Future<void> _start() async {
     _targets = 0;
@@ -242,19 +240,6 @@ class _TimerDebugScreenState extends State<TimerDebugScreen> {
                   BWSecondaryButton(
                     label: 'Round audio: ${_record ? 'on' : 'off'}',
                     onPressed: running ? null : () => setState(() => _record = !_record),
-                  ),
-                  gap(),
-                  BWSecondaryButton(
-                    label: 'Start by: ${_beepStart ? 'beep' : 'call'}',
-                    onPressed: () {
-                      setState(() => _beepStart = !_beepStart);
-                      if (running) _arm();
-                    },
-                  ),
-                  gap(),
-                  BWSecondaryButton(
-                    label: 'Beep now (speaker)',
-                    onPressed: () => unawaited(_timer.beep().then(_write)),
                   ),
                   gap(),
                   BWSecondaryButton(

@@ -199,7 +199,7 @@ final class ScreenTourUITests: XCTestCase {
         begin("07-Settings", section: "settings")
         scrollPages("settings")
         scrollToTop()
-        pickerMenu("Start signal", shotName: "start-signal-picker")
+        pickerMenu("Arming", shotName: "arming-picker")
         pickerMenu("Shot size", shotName: "shot-size-picker")
         for (title, name) in [("Back up all rounds", "backup-share-sheet"), ("Export all rounds as CSV", "csv-export-share-sheet"),
                               ("Send diagnostics", "diagnostics-share-sheet")] {

@@ -1,8 +1,10 @@
 import Foundation
 import TrapCore
 
-/// How the timer is started for each target (Timer settings > Start signal and Arming). Same choices as 7.0.7;
-/// the default is tap arming ("12 Seconds" on Record), for a shooter alone too (ADR‑030).
+/// How the timer is started for each target (Timer settings > Arming). The athlete's call always starts the clock:
+/// the beep start of 7.0.7 was removed on 18 Dec 2026 (ADR-036) and the app plays no sound. `startSignal` stays only
+/// so settings and backups written before that still read and write the same keys; a stored `.beep` is ignored.
+/// The default is tap arming ("12 Seconds" on Record), for a shooter alone too (ADR‑030).
 public struct TimingPreferences: Equatable, Codable, Sendable {
     public enum StartSignal: String, Codable, CaseIterable, Sendable { case voice, beep }
     public enum Arming: String, Codable, CaseIterable, Sendable { case auto, tap }
@@ -114,10 +116,6 @@ struct TimingFlow: Equatable {
         phase = .armed
         let window = preferences.arming == .tap
         if window { listenUntil = now.addingTimeInterval(TimingPreferences.listenWindow) }
-        if preferences.startSignal == .beep {
-            status = label + ". Beep in 1.5 to 3.5 s."
-            return .arm(beep: true, once: true)
-        }
         status = label + (window ? ". Listening for the call for 12 s." : ". Listening for the call.")
         return .arm(beep: false, once: window)
     }

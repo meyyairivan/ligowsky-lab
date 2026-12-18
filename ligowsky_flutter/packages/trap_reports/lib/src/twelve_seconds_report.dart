@@ -26,7 +26,7 @@ abstract final class TwelveSecondsBlocks {
   static const method =
       'The call is timed from the tap on 12 Seconds; the 1st shot is the call plus the timer\'s call-to-shot time. '
       'A second is compared for Best once it has ${TwelveSeconds.minimumForBest} targets. '
-      'Targets armed automatically, or with the beep, have no 12 Seconds time and are not in this report.';
+      'Targets armed automatically have no 12 Seconds time and are not in this report.';
 
   /// The card as a report block.
   static ReportBlock block(TwelveSecondsReport report) => ReportBlock.card((c) => card(c, report));

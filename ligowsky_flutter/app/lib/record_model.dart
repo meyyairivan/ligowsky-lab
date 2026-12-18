@@ -145,7 +145,8 @@ class RecordModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get _beep => _settings.timing.startSignal == StartSignal.beep;
+  /// There is no beep start (ADR-036); the gates always run as for a voice call.
+  static const bool _beep = false;
 
   // What the gates know of the athlete from earlier rounds, and the 1st-shot levels of the targets timed since
   // this round was opened. Shot levels are not part of a round (document v2 has no field for them).
@@ -512,11 +513,10 @@ class RecordModel extends ChangeNotifier {
           break;
         }
         _pendingShotDb = shotDb;
-        // "12 Seconds" (ADR-031): the tap was 12 s before the deadline; the call was `ms` before this shot. Voice
-        // start only: with the beep the athlete answers the beep, not the tap.
+        // "12 Seconds" (ADR-031): the tap was 12 s before the deadline; the call was `ms` before this shot.
         _pendingReady = null;
         final until = _flow.listenUntil;
-        if (until != null && !_beep) {
+        if (until != null) {
           final tap = until.subtract(TimingPreferences.listenWindow);
           _pendingReady = TwelveSeconds.readyTime(
             tapToShot: clock().difference(tap).inMicroseconds / 1e6,

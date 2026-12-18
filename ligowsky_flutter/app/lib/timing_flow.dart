@@ -2,12 +2,14 @@
 
 import 'package:trap_core/trap_core.dart';
 
-/// Timer settings > Start signal.
+/// What starts the clock. Always the athlete's call: the beep start of 7.0.7 was removed on 18 Dec 2026 (ADR-036)
+/// and the app plays no sound. The type stays only so settings and backups written before that still read and
+/// write the same keys.
 enum StartSignal {
   /// The athlete's call starts the clock.
   voice,
 
-  /// The phone beeps, and the beep starts the clock.
+  /// Read from older settings only, and ignored.
   beep,
 }
 
@@ -20,8 +22,7 @@ enum Arming {
   tap,
 }
 
-/// How the timer is started for each target (Timer settings > Start signal and Arming). Same choices as 7.0.7;
-/// the default is tap arming ("12 Seconds" on Record), for a shooter alone too (ADR-030).
+/// How the timer is started for each target (Timer settings > Arming). The default is tap arming ("12 Seconds" on Record), for a shooter alone too (ADR-030).
 final class TimingPreferences {
   /// Voice call and tap arming.
   TimingPreferences({this.startSignal = StartSignal.voice, this.arming = Arming.tap});
@@ -41,7 +42,7 @@ final class TimingPreferences {
     return p;
   }
 
-  /// Call or beep.
+  /// Kept for the file format; a stored beep is ignored (ADR-036).
   StartSignal startSignal;
 
   /// Auto or tap.
@@ -280,10 +281,6 @@ final class TimingFlow {
     _phase = TimingPhase.armed;
     final window = preferences.arming == Arming.tap;
     if (window) _listenUntil = (now ?? DateTime.now()).add(TimingPreferences.listenWindow);
-    if (preferences.startSignal == StartSignal.beep) {
-      _status = '$label. Beep in 1.5 to 3.5 s.';
-      return const TimerCommand.arm(beep: true, once: true);
-    }
     _status = window ? '$label. Listening for the call for 12 s.' : '$label. Listening for the call.';
     return TimerCommand.arm(beep: false, once: window);
   }

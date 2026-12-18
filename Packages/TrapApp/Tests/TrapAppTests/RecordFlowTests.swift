@@ -105,10 +105,12 @@ final class RecordFlowTests: XCTestCase {
         XCTAssertNil(m.round.callLevel[2])
         XCTAssertNil(timer.settings.gateDb, "back under 3 call levels: no gate")
 
+        // a beep start left in older settings changes nothing: there is no beep start (ADR-036)
+        let before = m.gateStatus
         var s = m.settings; s.timing.startSignal = .beep
         m.apply(s)
-        XCTAssertNil(timer.settings.gateDb)
-        XCTAssertEqual(m.gateStatus, "Call gate off.")
+        XCTAssertEqual(m.gateStatus, before)
+        XCTAssertNotEqual(m.gateStatus, "Call gate off.")
     }
 
     func testRangeFlowTimesEntersAndArmsTheNextTarget() {
@@ -200,9 +202,10 @@ final class RecordFlowTests: XCTestCase {
         XCTAssertEqual(timer.commands.last, "disarm")
         m.armTapped()
         XCTAssertEqual(timer.commands.last, "arm-once")
-        s.timing.startSignal = .beep; m.apply(s)
+        s.timing.startSignal = .beep; m.apply(s)                 // from older settings: ignored (ADR-036)
         m.armTapped()
-        XCTAssertEqual(timer.commands.last, "beep")
+        XCTAssertEqual(timer.commands.last, "arm-once")
+        XCTAssertFalse(timer.commands.contains("beep"))
     }
 
     /// ADR‑030: "12 Seconds" is the default, the timer listens for 12 s after the tap, and a round is shot with one
@@ -318,14 +321,7 @@ final class RecordFlowTests: XCTestCase {
         timer.send(.firstShot(ms: 600)); timer.send(.target(TimedTarget(firstMs: 600, secondMs: nil, callDb: nil)))
         XCTAssertEqual(m.round.readyTime[0]!, 2.17, accuracy: 1e-9)
 
-        // the beep start has no such time: the athlete answers the beep
-        var s = m.settings; s.timing.startSignal = .beep; m.apply(s)
-        m.select(1); m.armTapped()
-        timer.send(.firstShot(ms: 500)); timer.send(.target(TimedTarget(firstMs: 500, secondMs: nil, callDb: nil)))
-        XCTAssertEqual(m.round.firstShot[1], 0.5)
-        XCTAssertNil(m.round.readyTime[1])
-
-        // nor has Automatic arming
+        // Automatic arming has no such time
         let (a, aTimer, _) = makeModel()
         fillSetup(a); a.start(); a.startTimer(input: .systemDefault)
         aTimer.send(.firstShot(ms: 612)); aTimer.send(.target(TimedTarget(firstMs: 612, secondMs: nil, callDb: nil)))

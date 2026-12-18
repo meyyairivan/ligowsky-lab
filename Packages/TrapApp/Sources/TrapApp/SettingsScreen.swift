@@ -246,10 +246,6 @@ private struct TimerSection: View {
     var body: some View {
         let s = SettingBinding(app: app)
         Section {
-            Picker("Start signal", selection: s(\.timing.startSignal)) {
-                Text("Voice call").tag(TimingPreferences.StartSignal.voice)
-                Text("Beep").tag(TimingPreferences.StartSignal.beep)
-            }
             Picker("Arming", selection: s(\.timing.arming)) {
                 Text("12 Seconds").tag(TimingPreferences.Arming.tap)
                 Text("Automatic").tag(TimingPreferences.Arming.auto)
@@ -281,8 +277,7 @@ private struct TimerSection: View {
             Button("Reset timer settings") { app.update { $0.timer = TimerSettings(); $0.timing = TimingPreferences() } }
         } header: { Text("Shot timer") } footer: {
             Text("Tuned with the \(ReferenceReceiver.name). Change one value at a time and check on the range. "
-                 + "Auto call gate: after \(CallGate.warmUp) timed targets it learns your call level and ignores quieter calls, so the next shooter's call is not timed. "
-                 + "The beep is a start signal for you. It is not a trap release.")
+                 + "Auto call gate: after \(CallGate.warmUp) timed targets it learns your call level and ignores quieter calls, so the next shooter's call is not timed.")
         }
     }
 

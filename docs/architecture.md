@@ -722,3 +722,17 @@ session of 11 Dec, on the owner's document "LIGOWSKY LAB Disclaimer" (last updat
    stored round the next time that round is saved. The document version stays 2.
 4. **Golden tests.** The fixtures and the 7.0.7 reference are unchanged. The CSV tests leave the page's two choke
    columns out and compare everything else byte for byte.
+
+**ADR‑036 The beep start is removed; the app plays no sound (18 Dec 2026).** Owner's decision, in both apps:
+1. **Gone:** the Start signal choice in Settings → Shot timer (Voice call, Beep). The athlete's call always starts
+   the clock. `TimingFlow` never arms with a beep, so nothing the app does can make a sound at the range.
+2. **Why.** The app is a timer and a scorecard (CLAUDE.md rule 15). A tone from the phone next to a range's
+   voice‑release unit could set that unit off; with no beep the app cannot cause a target to be thrown in any way.
+3. **The detector is untouched.** `AudioDetector.swift` and its Dart and Kotlin counterparts still hold the beep
+   code (rule 1: no change there without a regression run); the app no longer reaches it. `arm(beep:once:)` keeps
+   its shape and is always called with `beep: false`.
+4. **Old files still open.** `timing.startSignal` stays in the settings and backup files, so both apps and older
+   builds read each other's files as before. A stored `beep` is ignored: the gates and "12 Seconds" behave as for
+   a voice call.
+5. **The Android timer check screen too.** `timer_debug_main.dart` (its own entry point, not the app) loses its
+   "Start by: beep" switch and its "Beep now (speaker)" button; it times from the call only.

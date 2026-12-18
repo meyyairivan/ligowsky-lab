@@ -68,9 +68,11 @@ void main() {
     // no longer drops away; it runs 3 dB wider on the remembered 104 dB.
     expect(timer.settings.gateDb, 95, reason: 'back under 3 call levels: the remembered call, 104 − 6 − 3');
 
+    // a beep start left in older settings changes nothing: there is no beep start (ADR-036)
+    final before = m.gateStatus;
     m.apply(m.settings.copy()..timing.startSignal = StartSignal.beep);
-    expect(timer.settings.gateDb, isNull);
-    expect(m.gateStatus, 'Call gate off.');
+    expect(timer.settings.gateDb, 95);
+    expect(m.gateStatus, before);
   });
 
   test('testRangeFlowTimesEntersAndArmsTheNextTarget', () async {
@@ -157,9 +159,10 @@ void main() {
     expect(timer.commands.last, 'disarm');
     m.armTapped();
     expect(timer.commands.last, 'arm-once');
-    m.apply(s.copy()..timing.startSignal = StartSignal.beep);
+    m.apply(s.copy()..timing.startSignal = StartSignal.beep); // from older settings: ignored (ADR-036)
     m.armTapped();
-    expect(timer.commands.last, 'beep');
+    expect(timer.commands.last, 'arm-once');
+    expect(timer.commands, isNot(contains('beep')));
   });
 
   // ADR-030: "12 Seconds" is the default, the timer listens for 12 s after the tap, and a round is shot with one
@@ -289,17 +292,7 @@ void main() {
     timer.target(600);
     expect(m.round.readyTime[0], closeTo(2.17, 1e-9));
 
-    // the beep start has no such time: the athlete answers the beep
-    m.apply(m.settings.copy()..timing.startSignal = StartSignal.beep);
-    m.select(1);
-    await pumpEventQueue();
-    m.armTapped();
-    timer.send(const TimerFirstShot(500));
-    timer.target(500);
-    expect(m.round.firstShot[1], 0.5);
-    expect(m.round.readyTime[1], isNull);
-
-    // nor has Automatic arming
+    // Automatic arming has no such time
     final (a, aTimer) = await recording();
     aTimer.send(const TimerFirstShot(612));
     aTimer.target(612);

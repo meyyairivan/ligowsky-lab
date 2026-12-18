@@ -263,8 +263,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(app.settings.defaultScheme, 7);
       expect(control('settings.type'), findsOneWidget);
-      // Shot timer: two pickers, six steppers, the gate and its value, reset
-      expect(control('settings.startSignal'), findsOneWidget);
+      // Shot timer: one picker (no start signal: there is no beep start, ADR-036), six steppers, the gate and
+      // its value, reset
+      expect(control('settings.startSignal'), findsNothing);
       expect(control('settings.arming'), findsOneWidget);
       for (final s in ['callDb', 'shotDb', 'echoMs', 'minCallMs', 'secondWinMs', 'offset', 'gateMargin']) {
         expect(control('settings.$s.plus'), findsOneWidget, reason: s);

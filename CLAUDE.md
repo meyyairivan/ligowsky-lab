@@ -119,7 +119,8 @@ reference in `Tools/golden/reference/`; it is never shipped or extended. Progres
     no "Repeat" button and no "repeated shot" label or tag anywhere (screens, code, exports, store text);
     NO TARGET only clears the target and counts the press, and the shot before a NO TARGET is never stored
     beside the shot after it for comparison (the undo stack is the only place the old values live);
-    the app never connects to, commands or detects a trap machine or a voice-release unit.
+    the app never connects to, commands or detects a trap machine or a voice-release unit,
+    and it plays no sound: the beep start is removed (ADR‑036), the athlete's call always starts the clock.
     Do not add any of these without a new owner's decision.
 
 ## Build, test, run
@@ -244,7 +245,7 @@ no `trap_store` package, no billing library or permission, no paywall and no loc
 `app/test/gate_test.dart` fails if any of them comes back.
 
 After any change under `ligowsky_flutter/`, run `dart analyze` (or `flutter analyze`) and the package's tests and
-report the output as it is. Timing, the DJI receiver and the beep can only be verified on a real phone.
+report the output as it is. Timing and the DJI receiver can only be verified on a real phone.
 
 ## Working agreements for Claude sessions
 

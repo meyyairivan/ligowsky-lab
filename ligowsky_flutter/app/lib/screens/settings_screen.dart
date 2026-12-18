@@ -665,18 +665,8 @@ class _TimerCard extends StatelessWidget {
           footer:
               'Tuned with the ${ReferenceReceiver.name}. Change one value at a time and check on the range. Auto call gate: '
               'after ${CallGate.warmUp} timed targets it learns your call level and ignores quieter calls, so the next '
-              "shooter's call is not timed. The beep is a start signal for you. It is not a trap release.",
+              "shooter's call is not timed.",
           children: [
-            LabeledField(
-              'Start signal',
-              child: FieldPicker<StartSignal>(
-                'Start signal',
-                key: const ValueKey('settings.startSignal'),
-                selection: timing.startSignal,
-                options: const [(StartSignal.voice, 'Voice call'), (StartSignal.beep, 'Beep')],
-                onChanged: (v) => app.update((s) => s.timing.startSignal = v),
-              ),
-            ),
             LabeledField(
               'Arming',
               child: FieldPicker<Arming>(

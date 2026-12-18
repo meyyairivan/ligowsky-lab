@@ -72,8 +72,9 @@ void main() {
     expect(m.round.firstShot[3], 0.64);
     expect(m.rejected[RejectReason.quietShot], isNull);
 
+    // a beep start left in older settings is ignored: the shot gate stays on (ADR-036)
     final (b, _) = await recording(change: (s) => s.timing.startSignal = StartSignal.beep);
-    expect(b.shotGateStatus, 'Shot gate off.');
+    expect(b.shotGateStatus, isNot('Shot gate off.'));
 
     final (n, t) = await recording();
     for (var i = 0; i < 4; i++) {

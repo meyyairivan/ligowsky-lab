@@ -350,7 +350,7 @@ struct TwelveSecondsRecordCard: View {
 /// How the time is taken: the line under the content of both 12 Seconds PDFs.
 private let twelveSecondsMethod = "The call is timed from the tap on 12 Seconds; the 1st shot is the call plus the timer's call-to-shot time. "
     + "A second is compared for Best once it has \(TwelveSeconds.minimumForBest) targets. "
-    + "Targets armed automatically, or with the beep, have no 12 Seconds time and are not in this report."
+    + "Targets armed automatically have no 12 Seconds time and are not in this report."
 
 /// The one page both 12 Seconds PDFs are printed on: brand band, shooter, the lines under the name, the content,
 /// a line on how the time is taken, the footer.

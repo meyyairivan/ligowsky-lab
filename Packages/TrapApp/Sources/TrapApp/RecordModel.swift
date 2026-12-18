@@ -65,13 +65,13 @@ final class RecordModel {
 
     /// The call gate line for the Timer tab: "Call gate: 98 dB (athlete call 104 dB)."
     var gateStatus: String {
-        CallGate.status(settings.timer, callLevels: round.callLevel, beep: settings.timing.startSignal == .beep)
+        CallGate.status(settings.timer, callLevels: round.callLevel, beep: false)
     }
 
     /// Hands the timer its settings with the gate in force for this round (7.0.7 `pushCfg`): the auto gate follows
     /// the athlete's call levels, so it is recomputed after every change to the round. Applied only when it moved.
     private func syncGate(force: Bool = false) {
-        let s = CallGate.resolved(settings.timer, callLevels: round.callLevel, beep: settings.timing.startSignal == .beep)
+        let s = CallGate.resolved(settings.timer, callLevels: round.callLevel, beep: false)
         if force || s != timer.settings { timer.apply(s) }
     }
 
@@ -247,10 +247,9 @@ final class RecordModel {
         case .restarted:
             if flow.phase == .armed { command(flow.arm(session, running: true)) }
         case .firstShot(let ms):
-            // The tap was 12 s before the deadline; the call was `ms` before this shot. Voice start only: with the
-            // beep the athlete answers the beep, not the tap.
+            // The tap was 12 s before the deadline; the call was `ms` before this shot.
             pendingReady = nil
-            if let until = flow.listenUntil, settings.timing.startSignal == .voice {
+            if let until = flow.listenUntil {
                 let tap = until.addingTimeInterval(-TimingPreferences.listenWindow)
                 pendingReady = TwelveSeconds.readyTime(tapToShot: clock().timeIntervalSince(tap), callToShot: ms / 1000)
             }
