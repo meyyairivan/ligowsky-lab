@@ -28,7 +28,10 @@ struct RecordScreen: View {
                 EntryPanel()
                 VStack(alignment: .leading, spacing: BWMetrics.s2) {
                     BWSectionLabel("Scorecard")
-                    ScoreStrip(round: model.round, current: model.session.index) { model.select($0) }
+                    // two fingers enlarge the tiles, so one target is easier to see and tap
+                    PinchZoom(growsTall: true) {
+                        ScoreStrip(round: model.round, current: model.session.index) { model.select($0) }
+                    }
                 }
                 .bwCard()
                 LedgerTable()

@@ -46,7 +46,12 @@ class RecordScreen extends StatelessWidget {
                   children: [
                     const BWSectionLabel('Scorecard'),
                     const SizedBox(height: BWMetrics.s2),
-                    ScoreStrip(round: model.round, current: model.session.index, onSelect: model.select),
+                    // two fingers enlarge the tiles, so one target is easier to see and tap
+                    _ZoomStrip(
+                      key: const ValueKey('record.stripZoom'),
+                      height: BWMetrics.minTapTarget,
+                      child: ScoreStrip(round: model.round, current: model.session.index, onSelect: model.select),
+                    ),
                   ],
                 ),
               ),
@@ -876,4 +881,79 @@ class _WeatherLineState extends State<_WeatherLine> {
       },
     );
   }
+}
+
+/// A strip that is enlarged with two fingers (1× to 4×, about the point between the fingers): it keeps its width
+/// and grows taller with the zoom, so nothing of it is cut off, and while enlarged a finger moves it sideways.
+/// A drag up or down is left to the screen, which scrolls as before.
+class _ZoomStrip extends StatefulWidget {
+  const _ZoomStrip({super.key, required this.height, required this.child});
+
+  /// The strip's height at 1×.
+  final double height;
+
+  /// The strip.
+  final Widget child;
+
+  @override
+  State<_ZoomStrip> createState() => _ZoomStripState();
+}
+
+class _ZoomStripState extends State<_ZoomStrip> {
+  static const double _maxZoom = 4;
+
+  double _zoom = 1;
+
+  /// How far the enlarged strip is moved to the left (0 or less).
+  double _dx = 0;
+
+  // where the running gesture began
+  double _startZoom = 1;
+  double _startDx = 0;
+  double _startFocal = 0;
+
+  void _update(ScaleUpdateDetails details, double width) {
+    final zoom = (_startZoom * details.scale).clamp(1.0, _maxZoom);
+    // the part of the strip that was under the fingers stays under them
+    final under = (_startFocal - _startDx) / _startZoom;
+    final dx = (details.localFocalPoint.dx - under * zoom).clamp(width * (1 - zoom), 0.0);
+    if (zoom != _zoom || dx != _dx) {
+      setState(() {
+        _zoom = zoom;
+        _dx = dx;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      return GestureDetector(
+        onScaleStart: (details) {
+          _startZoom = _zoom;
+          _startDx = _dx;
+          _startFocal = details.localFocalPoint.dx;
+        },
+        onScaleUpdate: (details) => _update(details, width),
+        child: SizedBox(
+          width: width,
+          height: widget.height * _zoom,
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              minWidth: width,
+              maxWidth: width,
+              minHeight: widget.height,
+              maxHeight: widget.height,
+              child: Transform(
+                transform: Matrix4.translationValues(_dx, 0, 0)..scaleByDouble(_zoom, _zoom, 1, 1),
+                child: widget.child,
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }

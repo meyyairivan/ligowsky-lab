@@ -47,6 +47,93 @@ struct ScoreStrip: View {
     }
 }
 
+/// Content that is enlarged with two fingers (1× to 4×, about the point between the fingers) and, while enlarged,
+/// moved with one finger. At 1× it takes no drag, so the screen scrolls as before.
+///
+/// A page (`size` given) is enlarged inside its own frame. A strip (`growsTall`) keeps its width and grows taller
+/// with the zoom, so nothing of it is cut off and it only moves sideways.
+struct PinchZoom<Content: View>: View {
+    /// The frame on the screen, when the caller fixes it; nil when the content sets its own size.
+    var size: CGSize?
+    /// The frame grows taller with the zoom.
+    var growsTall = false
+    @ViewBuilder var content: Content
+
+    /// Where a pinch or a drag began. Keyed by the gesture's start point, so a cancelled gesture leaves nothing behind.
+    private struct Start { let at: CGPoint; let zoom: CGFloat; let offset: CGSize }
+
+    static var range: ClosedRange<CGFloat> { 1...4 }
+    @State private var zoom: CGFloat = 1
+    @State private var offset: CGSize = .zero
+    @State private var start: Start?
+    /// The content's own size at 1×.
+    @State private var measured: CGSize = .zero
+
+    private var base: CGSize { size ?? measured }
+
+    /// The height of the frame on the screen; nil leaves it to the content.
+    private var frameHeight: CGFloat? {
+        guard growsTall else { return size?.height }
+        return base.height > 0 ? base.height * zoom : nil
+    }
+
+    var body: some View {
+        content
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { measured = $0 }
+            .scaleEffect(zoom, anchor: .topLeading)
+            .offset(offset)
+            .frame(width: size?.width, height: frameHeight, alignment: .topLeading)
+            // at 1× nothing is cut (a selection ring may reach past the edge); enlarged, the frame is the edge
+            .clipShape(Rectangle().inset(by: zoom > 1 ? 0 : -BWMetrics.s2))
+            .contentShape(Rectangle())
+            // before the content's own buttons: two fingers on a tile zoom, they do not press it
+            .highPriorityGesture(pinch)
+            .highPriorityGesture(zoom > 1 ? pan : nil)
+            .accessibilityZoomAction { action in
+                let centre = CGPoint(x: base.width / 2, y: base.height / 2)
+                set(zoom: action.direction == .zoomIn ? zoom * 2 : zoom / 2, about: centre, from: Start(at: centre, zoom: zoom, offset: offset))
+            }
+    }
+
+    private var pinch: some Gesture {
+        MagnifyGesture().onChanged { value in
+            let from = began(at: value.startLocation)
+            set(zoom: from.zoom * value.magnification, about: value.startLocation, from: from)
+        }
+    }
+
+    private var pan: some Gesture {
+        DragGesture().onChanged { value in
+            let from = began(at: value.startLocation)
+            offset = clamped(CGSize(width: from.offset.width + value.translation.width,
+                                    height: from.offset.height + value.translation.height), zoom: zoom)
+        }
+    }
+
+    /// The state the running gesture started from.
+    private func began(at point: CGPoint) -> Start {
+        if let start, start.at == point { return start }
+        let new = Start(at: point, zoom: zoom, offset: offset)
+        start = new
+        return new
+    }
+
+    /// Zooms so that the content under `point` stays under it.
+    private func set(zoom wanted: CGFloat, about point: CGPoint, from: Start) {
+        let z = min(Self.range.upperBound, max(Self.range.lowerBound, wanted))
+        let k = z / from.zoom
+        offset = clamped(CGSize(width: point.x - (point.x - from.offset.width) * k,
+                                height: point.y - (point.y - from.offset.height) * k), zoom: z)
+        zoom = z
+    }
+
+    /// The content never leaves its frame; a frame that grows tall leaves no room to move up or down.
+    private func clamped(_ o: CGSize, zoom z: CGFloat) -> CGSize {
+        let lowest = growsTall ? 0 : base.height * (1 - z)
+        return CGSize(width: min(0, max(base.width * (1 - z), o.width)), height: min(0, max(lowest, o.height)))
+    }
+}
+
 /// A line of feedback: errors in the danger colour with their recovery, notes in secondary text. Never an alert.
 @MainActor
 struct MessageLine: View {

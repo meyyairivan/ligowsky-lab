@@ -420,6 +420,41 @@ void main() {
       expect((await app.repository.fetch(id))?.results[0], TargetResult.lost);
     });
 
+    testWidgets('the score strip is enlarged with two fingers: it grows taller, and a tile still selects its target', (
+      tester,
+    ) async {
+      final (app, _, _, _) = await emptyApp();
+      final m = app.record;
+      await startRound(m, startStation: 1);
+      await pumpApp(tester, app, section: AppSection.record);
+      final strip = find.byKey(const ValueKey('record.stripZoom'));
+      await tester.ensureVisible(strip);
+      await tester.pumpAndSettle();
+      final before = tester.getRect(strip);
+
+      final centre = before.center;
+      final one = await tester.startGesture(centre - const Offset(20, 0), pointer: 1);
+      final two = await tester.startGesture(centre + const Offset(20, 0), pointer: 2);
+      for (var i = 0; i < 6; i++) {
+        await one.moveBy(const Offset(-10, 0));
+        await two.moveBy(const Offset(10, 0));
+        await tester.pump();
+      }
+      await one.up();
+      await two.up();
+      await tester.pumpAndSettle();
+      final after = tester.getRect(strip);
+      expect(after.width, before.width);
+      expect(after.height, greaterThan(before.height * 1.5));
+
+      // the tiles are wider now, and the one under the finger is the one selected
+      final tile = find.bySemanticsLabel(RegExp(r'^Target 13, ')).first;
+      expect(tester.getRect(tile).width, greaterThan(before.width / Round.targetCount * 1.5));
+      await tester.tapAt(tester.getCenter(tile));
+      await tester.pump();
+      expect(m.session.index, 12);
+    });
+
     testWidgets('with Reduce Motion the tip appears without a fade', (tester) async {
       final (app, _, _, _) = await emptyApp();
       await startRound(app.record);
