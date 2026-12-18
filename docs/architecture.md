@@ -489,8 +489,7 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
    (`trap_core/lib/src/break_distance.dart`) default to 150 ms instead of 50 ms. The model itself is unchanged; the
    shooter can still set 0 to 200 ms in Settings.
 2. **Why.** The timer measures call to shot, while the break-distance model needs the clay's flight time, which
-   starts at release. Range monitors and the Beretta range-system patents (EP 4070031 B1, EP 4374128 B1) time
-   reaction from target release, not from the call, so the call-to-release gap is real and is not in the app's
+   starts at release. The clay does not leave at the call, so that gap is real and is not in the app's
    measurement. The 7.0.7 page's own note put the release lamp 65 to 95 ms after the call on the 17 Oct range videos,
    with the machine arm and the clay's run to the trench front on top (its best estimate: 170 ms). 50 ms was too short.
 3. **Effect.** Break distances in Analysis and in CSV exports come out about 3 m shorter (5 hits of the golden round:
