@@ -503,21 +503,21 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
 Alternatives considered: 170 ms, the 7.0.7 note's estimate (kept as the measured value to aim for; 150 ms is the
 owner's choice until a range measurement); showing a separate release-to-shot time on the Timer (left for later).
 
-**ADR‑026 Shot times are shown from clay release (7 Dec 2026, extends ADR‑025).** Owner's decision after the
+**ADR‑026 Shot times are shown less the timing offset (7 Dec 2026, extends ADR‑025).** Owner's decision after the
 first range round with 150 ms (KRC, 7 Dec 2026): the scorecard showed the new break distances beside the
 unchanged call‑to‑shot times.
 
 1. **Stored times do not change.** The detector's call‑to‑shot times stay in the round, the document v2 JSON, the
    backup and the CSV (`first_shot_s`, `second_shot_s`, with `release_delay_ms` in the same row). The
    break‑distance model needs them, and the coach's tooling and the golden fixtures stay valid.
-2. **Every time the shooter sees is call‑to‑shot minus the release delay**: the Timer readout and status line, the
-   Record screen, the scorecard PNG and PDF (with "Shot times from clay release (call + 150 ms)" in the footer), and
+2. **Every time the shooter sees is call‑to‑shot minus the timing offset**: the Timer readout and status line, the
+   Record screen, the scorecard PNG and PDF (with "Shot times: call to shot less 150 ms offset" in the footer), and
    the Analysis screen and PDF (timing by result, distribution, spreads, the trap analysis' averages and fit). One
    function does it in each app: `ReleaseTime.of` / `Round.fromRelease(delayMs:)` in TrapCore and its Dart twin in
    `trap_core/lib/src/release_time.dart`. Spreads, splits and per‑trap deviations are unchanged by a constant
-   shift; only absolute times move. A time that would not be after the release shows as "–".
-3. **One setting.** The release delay in Settings → Break distance (default 150 ms, ADR‑025) sets both the shown
-   times and the break model, so a measured delay later (for example 170 ms) moves old and new rounds together.
+   shift; only absolute times move. A time shorter than the offset shows as "–".
+3. **One setting.** The timing offset in Settings → Break distance (default 150 ms, ADR‑025) sets both the shown
+   times and the break model, so a different figure later (for example 170 ms) moves old and new rounds together.
 4. **Golden tests.** `Analysis.trapAnalysis` and the other golden‑tested functions are unchanged and still get the
    call‑to‑shot times in their tests; `AnalysisReport` takes `releaseDelayMs` (default 0) and feeds them the shifted
    copy. `ReleaseTimeTests` (Swift) and `release_time_test.dart` (Dart) cover the rule.
