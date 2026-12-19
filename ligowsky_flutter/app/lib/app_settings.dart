@@ -148,7 +148,10 @@ final class AppSettings {
     if (text == null) return AppSettings();
     try {
       final j = jsonDecode(text);
-      return j is Map ? AppSettings.fromJson(j.cast<String, Object?>()) : AppSettings();
+      if (j is! Map) return AppSettings();
+      // the timing offset is fixed (owner, 20 Dec 2026): whatever an earlier build saved, it is the default
+      return AppSettings.fromJson(j.cast<String, Object?>())
+        ..breakDistance.timingOffsetMs = BreakSettings().timingOffsetMs;
     } on FormatException {
       return AppSettings();
     }

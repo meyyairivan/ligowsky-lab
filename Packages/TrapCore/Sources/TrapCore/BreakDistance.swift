@@ -11,8 +11,8 @@ public enum ShotSize: String, CaseIterable, Codable, Sendable {
 /// Break-distance settings (Timer tab > Break distance).
 public struct BreakSettings: Equatable, Codable, Sendable {
     public var enabled = true
-    /// Timing offset, ms: the fixed figure taken off every call‑to‑shot time. 150 by default (ADR‑025; the 7.0.7
-    /// page used 50).
+    /// Timing offset, ms: the fixed figure taken off every call‑to‑shot time. 149 (ADR‑025; the 7.0.7
+    /// page used 50). The app does not let the shooter change it and ignores a saved value (`AppSettings`).
     public var timingOffsetMs: Double = 149
     /// Clay speed, m/s.
     public var claySpeed: Double = 28

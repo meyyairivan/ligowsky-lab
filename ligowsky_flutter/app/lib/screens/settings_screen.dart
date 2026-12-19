@@ -789,7 +789,7 @@ class _BreakCard extends StatelessWidget {
         return _Card(
           title: 'Break distance',
           footer:
-              'Timing offset is a fixed figure you choose; it is taken off every call-to-shot time. Break distances '
+              'Timing offset is a fixed figure; it is taken off every call-to-shot time. Break distances '
               'are estimated from the shot time, the trap angle and these speeds. The range machine releases the '
               'clay; LIGOWSKY LAB does not detect, time or control it.',
           children: [
@@ -799,16 +799,8 @@ class _BreakCard extends StatelessWidget {
               value: b.enabled,
               onChanged: (v) => app.update((s) => s.breakDistance.enabled = v),
             ),
-            StepperRow(
-              id: 'settings.timingOffset',
-              title: 'Timing offset',
-              value: b.timingOffsetMs,
-              unit: 'ms',
-              min: 0,
-              max: 200,
-              step: 1,
-              onChanged: (v) => app.update((s) => s.breakDistance.timingOffsetMs = v),
-            ),
+            // fixed, not a choice (owner, 20 Dec 2026): shown, with no stepper
+            ValueRow('Timing offset', '${JSText.number(b.timingOffsetMs)} ms'),
             StepperRow(
               id: 'settings.claySpeed',
               title: 'Clay speed',

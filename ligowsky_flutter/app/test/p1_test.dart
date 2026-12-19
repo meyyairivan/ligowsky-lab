@@ -329,6 +329,18 @@ void main() {
       return (service: service, secrets: secrets, account: account, defaults: defaults);
     }
 
+    // The timing offset is fixed (owner, 20 Dec 2026): a value an earlier build saved loads as the default.
+    test('testSavedTimingOffsetLoadsAsTheFixedValue', () async {
+      final defaults = MemoryKeyValueStore();
+      final s = AppSettings()
+        ..breakDistance.timingOffsetMs = 150
+        ..breakDistance.claySpeed = 30;
+      await s.save(defaults);
+      final loaded = AppSettings.load(defaults);
+      expect(loaded.breakDistance.timingOffsetMs, 149);
+      expect(loaded.breakDistance.claySpeed, 30, reason: 'the other break settings are kept');
+    });
+
     // The account's name and photo become the profile, once; the session is kept and the account is signed in.
     test('testUpgradeKeepsAccountNameAndPhoto', () async {
       final photos = Directory.systemTemp.createTempSync('p1-photos-');

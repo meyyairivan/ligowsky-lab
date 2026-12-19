@@ -278,6 +278,16 @@ final class ProfileTests: XCTestCase {
         return (secrets, account, defaults)
     }
 
+    /// The timing offset is fixed (owner, 20 Dec 2026): a value an earlier build saved loads as the default.
+    func testSavedTimingOffsetLoadsAsTheFixedValue() {
+        let defaults = freshDefaults()
+        var s = AppSettings(); s.breakDistance.timingOffsetMs = 150; s.breakDistance.claySpeed = 30
+        let store = AppSettings.settingsStore(in: defaults)
+        store.save(s)
+        XCTAssertEqual(store.load().breakDistance.timingOffsetMs, 149)
+        XCTAssertEqual(store.load().breakDistance.claySpeed, 30, "the other break settings are kept")
+    }
+
     /// The account's name and photo become the profile, once; no round is lost; the account stays signed in (ADR-032).
     func testUpgradeKeepsAccountNameAndPhoto() async throws {
         let photos = try folder("ProfilePhotos")

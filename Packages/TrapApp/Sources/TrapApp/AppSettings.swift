@@ -40,6 +40,8 @@ public struct AppSettings: Equatable, Codable, Sendable {
         timer = try c.decodeIfPresent(TimerSettings.self, forKey: .timer) ?? d.timer
         timing = try c.decodeIfPresent(TimingPreferences.self, forKey: .timing) ?? d.timing
         breakDistance = try c.decodeIfPresent(BreakSettings.self, forKey: .breakDistance) ?? d.breakDistance
+        // the timing offset is fixed (owner, 20 Dec 2026): whatever an earlier build saved, it is the default
+        breakDistance.timingOffsetMs = d.breakDistance.timingOffsetMs
         defaultScheme = try c.decodeIfPresent(Int.self, forKey: .defaultScheme) ?? d.defaultScheme
         defaultType = try c.decodeIfPresent(String.self, forKey: .defaultType) ?? d.defaultType
         weatherAutoFill = try c.decodeIfPresent(Bool.self, forKey: .weatherAutoFill) ?? d.weatherAutoFill
