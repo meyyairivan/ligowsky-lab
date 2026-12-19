@@ -59,7 +59,8 @@ class SettingsScreen extends StatelessWidget {
           const _NewRoundCard(),
           const MicrophoneCard(),
           const _TimerCard(),
-          const _BreakCard(),
+          // hidden from Settings in the released app (`BreakSettingsCard`)
+          if (BreakSettingsCard.isOffered) const _BreakCard(),
           _Card(
             title: 'Appearance',
             children: [

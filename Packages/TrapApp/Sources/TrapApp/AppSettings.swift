@@ -94,3 +94,17 @@ public enum TimerTuning {
         #endif
     }
 }
+
+/// The Break distance section of Settings (the switch, timing offset, clay speed, shot speed, shot size) is hidden
+/// (owner's decision, 20 Dec 2026). It is hidden from Settings only: the stored values keep working and break
+/// distances show wherever they did. A debug build started with the argument `-breakSettings` still shows it.
+public enum BreakSettingsSection {
+    /// Whether Settings shows the section.
+    public static var isOffered: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-breakSettings")
+        #else
+        return false
+        #endif
+    }
+}

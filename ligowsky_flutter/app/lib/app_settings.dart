@@ -210,3 +210,14 @@ abstract final class TimerTuning {
   /// Whether Settings shows the tuning rows.
   static bool get isOffered => debugOverride ?? const bool.fromEnvironment('TIMER_TUNING');
 }
+
+/// The Break distance card of Settings (the switch, timing offset, clay speed, shot speed, shot size) is hidden
+/// (owner's decision, 20 Dec 2026). It is hidden from Settings only: the stored values keep working and break
+/// distances show wherever they did. A build made with `--dart-define=BREAK_SETTINGS=true` still shows it.
+abstract final class BreakSettingsCard {
+  /// A test's answer in place of the build's.
+  static bool? debugOverride;
+
+  /// Whether Settings shows the card.
+  static bool get isOffered => debugOverride ?? const bool.fromEnvironment('BREAK_SETTINGS');
+}

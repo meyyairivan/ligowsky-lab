@@ -300,7 +300,15 @@ void main() {
       await tapControl(tester, 'settings.resetTimer');
       expect(app.settings.timer.callDb, 85);
       expect(app.settings.timer.gateMode.name, 'auto');
-      // Break distance
+      // Break distance: the card is hidden from Settings in the released app (owner, 20 Dec 2026), and hiding it
+      // changes nothing else; the owner's build shows it
+      expect(find.text('BREAK DISTANCE'), findsNothing);
+      expect(control('settings.breakEnabled'), findsNothing);
+      expect(app.settings.breakDistance.enabled, isTrue);
+      BreakSettingsCard.debugOverride = true;
+      addTearDown(() => BreakSettingsCard.debugOverride = null);
+      await pumpApp(tester, app, size: const Size(390, 6000), section: AppSection.settings);
+      expect(find.text('BREAK DISTANCE'), findsOneWidget);
       await tapControl(tester, 'settings.breakEnabled');
       expect(app.settings.breakDistance.enabled, isFalse);
       await tapControl(tester, 'settings.claySpeed.plus');

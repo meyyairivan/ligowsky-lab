@@ -26,7 +26,7 @@ struct SettingsScreen: View {
             NewRoundSection()
             MicrophoneSection()
             TimerSection()
-            BreakSection()
+            if BreakSettingsSection.isOffered { BreakSection() }
             Section("Weather and reminders") {
                 Toggle("Fill weather automatically", isOn: setting(\.weatherAutoFill))
                 Text("Once per round, before the first target, never on Low Data Mode. The values stay editable. \(OpenMeteoClient.attribution).")
