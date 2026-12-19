@@ -101,29 +101,25 @@ void main() {
       );
     });
 
-    test('an input is shown with its maker name, any brand', () {
+    test('an external input is shown as "External microphone", whatever its maker or name', () {
       expect(
         const AudioInput(id: '1', label: 'Wireless GO II RX', isExternal: true, maker: 'RODE').displayName,
-        'RODE Wireless GO II RX',
+        'External microphone',
       );
-      expect(
-        const AudioInput(id: '1', label: 'RODE Wireless GO', isExternal: true, maker: 'Rode').displayName,
-        'RODE Wireless GO',
-      );
+      expect(const AudioRoute(id: '9', label: 'DJI MIC MINI', isExternal: true).displayName, 'External microphone');
       expect(const AudioRoute(id: '1', label: 'Phone microphone', isExternal: false).displayName, 'Phone microphone');
     });
 
-    test('the audio check line names the maker beside the kind', () {
+    test('the audio check line names no maker and no product', () {
       final d = AudioDiagnostics()
         ..label = 'Wireless GO II RX'
         ..portType = 'USB device'
         ..maker = 'RODE'
+        ..isExternal = true
         ..rate = 48000
         ..channels = 1
         ..flowing = true;
-      expect(d.line, 'Audio in: Wireless GO II RX (USB device, by RODE) · 48 kHz · 1 ch · receiving');
-      d.maker = '';
-      expect(d.line, 'Audio in: Wireless GO II RX (USB device) · 48 kHz · 1 ch · receiving');
+      expect(d.line, 'Audio in: External microphone (USB device) · 48 kHz · 1 ch · receiving');
     });
 
     test('testSystemDefaultPrefersTheDJIReceiver', () {
@@ -151,15 +147,17 @@ void main() {
         ..label = 'DJI MIC MINI'
         ..portType = 'USBAudio'
         ..isReferenceReceiver = true
+        ..isExternal = true
         ..rate = 48000
         ..channels = 2
         ..activeChannel = 1
         ..flowing = true;
-      expect(d.line, 'Audio in: DJI Mic Mini 2 receiver (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving');
+      expect(d.line, 'Audio in: External microphone (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving');
       d
         ..label = 'iPhone Microphone'
         ..portType = 'MicrophoneBuiltIn'
         ..isReferenceReceiver = false
+        ..isExternal = false
         ..rate = 44100
         ..channels = 1
         ..flowing = false

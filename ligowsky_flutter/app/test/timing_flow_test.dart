@@ -313,7 +313,7 @@ void main() {
       expect(m.round.firstShot[0], 0.7);
       expect(m.round.secondShot[0], 1.09);
       expect(m.round.callLevel[0], 88);
-      expect(m.round.timerMic[0], 'DJI MIC MINI');
+      expect(m.round.timerMic[0], 'External microphone');
 
       // with the timer off the line says what to do instead
       final (off, _, _) = await makeModel();

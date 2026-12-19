@@ -47,7 +47,7 @@ List<Round> timingRounds(int count) {
       r.firstShot[i] = first;
       if (result != TargetResult.hitFirst) r.secondShot[i] = first + 0.35;
       r.callLevel[i] = -20.0 - i % 6;
-      r.timerMic[i] = 'DJI Mic Mini 2';
+      r.timerMic[i] = 'External microphone';
     }
     out.add(r);
   }

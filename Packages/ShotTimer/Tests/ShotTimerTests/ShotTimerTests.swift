@@ -91,10 +91,10 @@ final class ShotTimerTests: XCTestCase {
 
     func testAudioCheckLine() {
         var d = AudioDiagnostics()
-        d.label = "DJI MIC MINI"; d.portType = "USBAudio"; d.isReferenceReceiver = true
+        d.label = "DJI MIC MINI"; d.portType = "USBAudio"; d.isReferenceReceiver = true; d.isExternal = true
         d.rate = 48_000; d.channels = 2; d.activeChannel = 1; d.flowing = true
-        XCTAssertEqual(d.line, "Audio in: DJI Mic Mini 2 receiver (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving")
-        d.label = "iPhone Microphone"; d.portType = "MicrophoneBuiltIn"; d.isReferenceReceiver = false
+        XCTAssertEqual(d.line, "Audio in: External microphone (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving")
+        d.label = "iPhone Microphone"; d.portType = "MicrophoneBuiltIn"; d.isReferenceReceiver = false; d.isExternal = false
         d.rate = 44_100; d.channels = 1; d.flowing = false; d.restarts = 2
         XCTAssertEqual(d.line, "Audio in: iPhone Microphone (MicrophoneBuiltIn) · 44.1 kHz · 1 ch · NO AUDIO · restarted 2x")
         d.portType = "AVAudioSessionPortUSBAudio"

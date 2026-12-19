@@ -74,7 +74,7 @@ PRIVATE BY DESIGN
 • Works offline at the range
 • Your rounds stay on your phone unless you share them
 
-Works with external wireless microphones such as the DJI Mic Mini 2. DJI is a trademark of its owner. LIGOWSKY LAB is not affiliated with DJI, the International Olympic Committee or any shooting federation.
+Works with external wireless microphones. LIGOWSKY LAB is not affiliated with the International Olympic Committee or any shooting federation.
 
 Weather data by Open-Meteo.com.
 

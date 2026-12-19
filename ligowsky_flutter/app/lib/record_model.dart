@@ -179,6 +179,7 @@ class RecordModel extends ChangeNotifier {
   void _remember() {
     final m = GateMemory.learned(
       before: _memory,
+      // not shown anywhere: the device's own name, so a level learned on one microphone is not used on another
       mic: timer.route.label,
       callLevels: round.callLevel,
       shotLevels: _shotLevels,
@@ -555,7 +556,7 @@ class RecordModel extends ChangeNotifier {
             secondShot: placement.secondShot,
             callLevel: placement.callLevel,
             readyTime: ready,
-            mic: timer.route.label,
+            mic: timer.route.displayName,
           );
           final first = shownTime(placement.firstShot);
           _readout = first == null ? null : (first: first, second: shownTime(placement.secondShot));

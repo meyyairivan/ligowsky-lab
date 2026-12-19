@@ -137,9 +137,14 @@ private struct InputPicker: View {
 
     var body: some View {
         let timer = model.timer
+        let externals = timer.inputs.filter(\.isExternal)
         let options: [(id: String, title: String)] =
-            [("", timer.inputs.contains(where: \.isReferenceReceiver) ? "System default (\(ReferenceReceiver.name))" : "System default")]
-            + timer.inputs.map { ($0.id, $0.isReferenceReceiver ? "\(ReferenceReceiver.name) receiver" : $0.label) }
+            [("", externals.isEmpty ? "System default" : "System default (external microphone)")]
+            + timer.inputs.map { input in
+                // no maker's name: a second external input is told apart by its number
+                let n = (externals.firstIndex(of: input) ?? 0) + 1
+                return (input.id, n > 1 ? "\(input.shownName) \(n)" : input.shownName)
+            }
         let selected = options.first { $0.id == app.settings.preferredInputID }?.title ?? options[0].title
         // A Menu with its own label, not a menu-style Picker: the system label keeps one line's height and clips a
         // two-line input name at accessibility text sizes.
@@ -161,7 +166,7 @@ private struct InputPicker: View {
         .accessibilityValue(selected)
         .disabled(timer.isRunning)
         if timer.isRunning {
-            Text("In use: " + (timer.route.isReferenceReceiver ? "\(ReferenceReceiver.name) receiver" : timer.route.label))
+            Text("In use: " + timer.route.shownName)
                 .font(BWFont.note).foregroundStyle(BW.textSecondary)
         }
     }

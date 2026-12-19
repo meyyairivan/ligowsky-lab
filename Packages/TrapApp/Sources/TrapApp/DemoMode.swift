@@ -134,7 +134,7 @@ enum DemoMode {
                 r.callLevel[i] = (850 + rng.unit() * 100).rounded() / 10
                 let u = readyRng.unit(), v = readyRng.unit()
                 r.readyTime[i] = ((2.6 + u * 4.2 + (hit ? v * 1.2 : 0.8 + v * 2.4)) * 100).rounded() / 100
-                r.timerMic[i] = "DJI MIC MINI"
+                r.timerMic[i] = ReferenceReceiver.shownName
             }
             list.append(r)
         }
@@ -163,7 +163,7 @@ final class DemoTimer: ShotTimerControlling {
     var isRunning = false
     var isRecording = false
     var inputs = [AudioInput(id: "built-in", label: "iPhone Microphone", isExternal: false),
-                  AudioInput(id: "usb-dji", label: "DJI MIC MINI", isExternal: true)]
+                  AudioInput(id: "usb-mic", label: "USB microphone", isExternal: true)]
     var route = AudioRoute.noInput
     var sampleRate: Double = 48_000
     var diagnostics = AudioDiagnostics()
@@ -181,10 +181,10 @@ final class DemoTimer: ShotTimerControlling {
         }
         guard DemoTimer.isScripted else { return }
         isRunning = true
-        route = AudioRoute(id: "usb-dji", label: "DJI MIC MINI", isExternal: true)
+        route = AudioRoute(id: "usb-mic", label: "USB microphone", isExternal: true)
         if DemoMode.isStoreShots {
             diagnostics.label = route.label; diagnostics.portType = "AVAudioSessionPortUSBAudio"
-            diagnostics.isReferenceReceiver = true
+            diagnostics.isExternal = true
             diagnostics.rate = sampleRate; diagnostics.hardwareRate = sampleRate
             diagnostics.channels = 2; diagnostics.flowing = true
             voiceDb = 62; peakDb = 71

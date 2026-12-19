@@ -21,7 +21,7 @@ abstract final class WhatsNew {
   /// Every version with its changes, newest first.
   static const entries = <WhatsNewEntry>[
     WhatsNewEntry('1.0.0', [
-      'Shot timer: the time from your call to your shot, heard through the microphone or a DJI receiver.',
+      'Shot timer: the time from your call to your shot, heard through the microphone or an external microphone.',
       'Record a round of 25 targets, with the direction and the result of each.',
       'Rounds, Analysis, Schemes and Finals, with the scorecard as an image or a PDF, and CSV export.',
       'No account and no sign-in. Your rounds stay on this phone.',

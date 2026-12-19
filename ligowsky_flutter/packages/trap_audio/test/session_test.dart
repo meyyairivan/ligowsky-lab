@@ -130,7 +130,7 @@ void main() {
 
       await tester.pump(const Duration(seconds: 1));
       expect(rig.detector.rebuilt, 3, reason: 'never a fourth restart');
-      expect(rig.of<TimerNote>().single.message, startsWith('No audio is arriving from DJI MIC MINI.'));
+      expect(rig.of<TimerNote>().single.message, startsWith('No audio is arriving from the external microphone.'));
       expect(rig.session.lastNote, isNotNull);
       expect(rig.session.diagnostics.line, contains('NO AUDIO · restarted 3x'));
       expect(rig.session.isRunning, isTrue, reason: 'the timer stays on, so a replugged receiver is heard again');
@@ -326,7 +326,7 @@ void main() {
       await rig.flow(tester, 2);
       expect(
         rig.session.diagnostics.line,
-        'Audio in: DJI Mic Mini 2 receiver (USB device) · 48 kHz · 2 ch, using ch 2 · receiving · raw input · '
+        'Audio in: External microphone (USB device) · 48 kHz · 2 ch, using ch 2 · receiving · raw input · '
         'This phone is not tested for timing',
       );
       expect(rig.of<TimerDiagnostics>().last.diagnostics, rig.session.diagnostics);

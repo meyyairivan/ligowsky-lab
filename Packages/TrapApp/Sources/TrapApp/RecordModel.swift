@@ -262,7 +262,7 @@ final class RecordModel {
             pendingReady = nil
             guard let p = placement else { return }
             session.recordTiming(at: p.index, firstShot: p.firstShot, secondShot: p.secondShot, callLevel: p.callLevel, readyTime: ready,
-                                 mic: timer.route.label)
+                                 mic: timer.route.shownName)
             readout = shownTime(p.firstShot).map { ($0, shownTime(p.secondShot)) }
             persist()
             command(flow.afterTiming(placed: p.index, session))

@@ -87,7 +87,7 @@ void main() {
     expect(m.round.firstShot[0], 0.613);
     expect(m.round.secondShot[0], 1.034);
     expect(m.round.callLevel[0], 91.2);
-    expect(m.round.timerMic[0], 'DJI MIC MINI');
+    expect(m.round.timerMic[0], 'External microphone', reason: "saved without the maker's name");
     expect(m.flow.phase, TimingPhase.entry);
     expect(timer.commands.last, 'disarm');
 

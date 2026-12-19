@@ -145,7 +145,9 @@ class TimerSettings {
 /// Preference lives here and in `TimerSession`, never in `AudioDetector`.
 abstract final class ReferenceReceiver {
   /// The name shown to the shooter.
-  static const name = 'DJI Mic Mini 2';
+  /// What the app calls any external input, on screen and in the round's data: no maker's or product's name is
+  /// shown or saved (owner's decision, 19 Dec 2026). The device's own name is used only to recognise the receiver.
+  static const shownName = 'External microphone';
 
   /// The brand, in lower case, looked for in the maker's name and in the device name.
   static const brand = 'dji';
@@ -156,13 +158,6 @@ abstract final class ReferenceReceiver {
     if (!isExternal) return false;
     if (maker.trim().isNotEmpty) return maker.toLowerCase().contains(brand);
     return label.toLowerCase().contains(brand);
-  }
-
-  /// The name to show for an input: the maker's name before the device name, unless the device name has it.
-  static String displayName({required String label, required String maker}) {
-    final by = maker.trim();
-    if (by.isEmpty || label.toLowerCase().contains(by.toLowerCase())) return label;
-    return '$by $label';
   }
 
   /// The input id to hand the detector. An input the shooter picked is always honoured. Under System default a
@@ -197,8 +192,9 @@ class AudioInput {
   /// The maker's name the device reports over USB ("DJI Technology Co., Ltd."); "" when the platform does not tell.
   final String maker;
 
-  /// The name to show: the maker's name and the device name.
-  String get displayName => ReferenceReceiver.displayName(label: label, maker: maker);
+  /// The name to show, and to save with a target: an external input is "External microphone", whatever it calls
+  /// itself.
+  String get displayName => isExternal ? ReferenceReceiver.shownName : label;
 
   /// A DJI receiver (`ReferenceReceiver`).
   bool get isReferenceReceiver => ReferenceReceiver.matches(label: label, isExternal: isExternal, maker: maker);
@@ -242,8 +238,9 @@ class AudioRoute {
   /// The maker's name the device reports over USB ("DJI Technology Co., Ltd."); "" when the platform does not tell.
   final String maker;
 
-  /// The name to show: the maker's name and the device name.
-  String get displayName => ReferenceReceiver.displayName(label: label, maker: maker);
+  /// The name to show, and to save with a target: an external input is "External microphone", whatever it calls
+  /// itself.
+  String get displayName => isExternal ? ReferenceReceiver.shownName : label;
 
   /// A DJI receiver (`ReferenceReceiver`).
   bool get isReferenceReceiver => ReferenceReceiver.matches(label: label, isExternal: isExternal, maker: maker);
@@ -368,6 +365,9 @@ class AudioDiagnostics {
   /// The input is the DJI Mic Mini 2 receiver.
   bool isReferenceReceiver = false;
 
+  /// The input is not the phone's own microphone.
+  bool isExternal = false;
+
   /// Android only: the input mode in words (`InputMode.text`); "" leaves it off the line.
   String mode = '';
 
@@ -383,14 +383,13 @@ class AudioDiagnostics {
   /// Android only: the most the timing isolate was ever behind the microphone, ms.
   double maxLagMs = 0;
 
-  /// The audio check line, worded as the 7.0.7 page's `diag` handler, with the DJI receiver named as such:
-  /// "Audio in: DJI Mic Mini 2 receiver (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving". On Android the mode
-  /// and "tested or not" follow (fixed decision 3), and a known maker's name stands beside the kind:
-  /// "(USB device, by DJI Technology Co., Ltd.)".
+  /// The audio check line, worded as the 7.0.7 page's `diag` handler, with an external input named without its
+  /// maker: "Audio in: External microphone (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving". On Android the mode
+  /// and "tested or not" follow (fixed decision 3).
   String get line {
     const prefix = 'AVAudioSessionPort';
     final kind = portType.startsWith(prefix) ? portType.substring(prefix.length) : portType;
-    final name = isReferenceReceiver ? '${ReferenceReceiver.name} receiver' : (label.isEmpty ? 'input' : label);
+    final name = isExternal || isReferenceReceiver ? ReferenceReceiver.shownName : (label.isEmpty ? 'input' : label);
     final khz = (rate / 100).round() / 10; // Math.round(rate / 100) / 10
     final rateText = khz == khz.roundToDouble() ? khz.toInt().toString() : khz.toString();
     final testedText = switch (tested) {
@@ -398,9 +397,7 @@ class AudioDiagnostics {
       true => ' · tested $device',
       false => ' · This $device is not tested for timing',
     };
-    final by = maker.trim().isEmpty ? '' : 'by ${maker.trim()}';
-    final port = [kind, by].where((part) => part.isNotEmpty).join(', ');
-    return 'Audio in: $name${port.isEmpty ? '' : ' ($port)'} · $rateText kHz · $channels ch'
+    return 'Audio in: $name${kind.isEmpty ? '' : ' ($kind)'} · $rateText kHz · $channels ch'
         '${channels > 1 ? ', using ch $activeChannel' : ''} · ${flowing ? 'receiving' : 'NO AUDIO'}'
         '${restarts > 0 ? ' · restarted ${restarts}x' : ''}'
         '${mode.isEmpty ? '' : ' · $mode'}$testedText';
@@ -418,6 +415,7 @@ class AudioDiagnostics {
     flowing,
     restarts,
     isReferenceReceiver,
+    isExternal,
     mode,
     tested,
     device,

@@ -106,7 +106,7 @@ class _TimerScreenState extends State<TimerScreen> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(
-                                  'In use: ${timer.route.isReferenceReceiver ? '${ReferenceReceiver.name} receiver' : timer.route.displayName}',
+                                  'In use: ${timer.route.displayName}',
                                   style: BWFont.note.copyWith(color: bw.textSecondary),
                                 ),
                                 Layout.gapSmall,
@@ -295,11 +295,19 @@ class _InputPicker extends StatelessWidget {
     return ListenableBuilder(
       listenable: app.record.timerChanges,
       builder: (context, _) {
-        final hasReference = timer.inputs.any((i) => i.isReferenceReceiver);
-        final options = [
-          ('', hasReference ? 'System default (${ReferenceReceiver.name})' : 'System default'),
+        // no maker's name: a second external input is told apart by its number
+        final externals = [
           for (final i in timer.inputs)
-            (i.id, i.isReferenceReceiver ? '${ReferenceReceiver.name} receiver' : i.displayName),
+            if (i.isExternal) i.id,
+        ];
+        String title(AudioInput i) {
+          final n = externals.indexOf(i.id) + 1;
+          return n > 1 ? '${i.displayName} $n' : i.displayName;
+        }
+
+        final options = [
+          ('', externals.isEmpty ? 'System default' : 'System default (external microphone)'),
+          for (final i in timer.inputs) (i.id, title(i)),
         ];
         final chosen = app.settings.preferredInputID;
         return LabeledField(

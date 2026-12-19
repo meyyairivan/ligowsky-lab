@@ -63,7 +63,9 @@ public struct TimerSettings: Equatable, Codable, Sendable {
 /// the iPhone. Recognised by its port name, which iOS takes from the receiver ("DJI …"); the exact name is checked on a
 /// device in Phase 4. Preference lives here and in `TimerSession`, never in `AudioDetector`.
 public enum ReferenceReceiver {
-    public static let name = "DJI Mic Mini 2"
+    /// What the app calls any external input, on screen and in the round's data: no maker's or product's name is
+    /// shown or saved (owner's decision, 19 Dec 2026). The port name is used only to recognise the receiver.
+    public static let shownName = "External microphone"
 
     /// True for an external input whose port name contains "DJI", in any case.
     public static func matches(label: String, isExternal: Bool) -> Bool {
@@ -88,6 +90,8 @@ public struct AudioInput: Equatable, Identifiable, Sendable {
     public init(id: String, label: String, isExternal: Bool) { self.id = id; self.label = label; self.isExternal = isExternal }
     /// The DJI Mic Mini 2 receiver (`ReferenceReceiver`).
     public var isReferenceReceiver: Bool { ReferenceReceiver.matches(label: label, isExternal: isExternal) }
+    /// The name to show: an external input is "External microphone", whatever it calls itself.
+    public var shownName: String { isExternal ? ReferenceReceiver.shownName : label }
     /// "System default": a plugged‑in DJI receiver first, then any other receiver, then the phone mic.
     public static let systemDefault = AudioInput(id: "", label: "System default", isExternal: false)
 }
@@ -100,6 +104,8 @@ public struct AudioRoute: Equatable, Sendable {
     public init(id: String, label: String, isExternal: Bool) { self.id = id; self.label = label; self.isExternal = isExternal }
     /// The DJI Mic Mini 2 receiver (`ReferenceReceiver`).
     public var isReferenceReceiver: Bool { ReferenceReceiver.matches(label: label, isExternal: isExternal) }
+    /// The name to show and to save with a target: an external input is "External microphone".
+    public var shownName: String { isExternal ? ReferenceReceiver.shownName : label }
     public static let noInput = AudioRoute(id: "", label: "No input", isExternal: false)
 }
 
@@ -129,13 +135,15 @@ public struct AudioDiagnostics: Equatable, Sendable {
     public var restarts = 0
     /// The input is the DJI Mic Mini 2 receiver.
     public var isReferenceReceiver = false
+    /// The input is not the phone's own microphone.
+    public var isExternal = false
     public init() {}
 
-    /// The audio check line, worded as the 7.0.7 page's `diag` handler, with the DJI receiver named as such:
-    /// "Audio in: DJI Mic Mini 2 receiver (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving".
+    /// The audio check line, worded as the 7.0.7 page's `diag` handler, with an external input named without its maker:
+    /// "Audio in: External microphone (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving".
     public var line: String {
         let kind = portType.hasPrefix("AVAudioSessionPort") ? String(portType.dropFirst("AVAudioSessionPort".count)) : portType
-        let name = isReferenceReceiver ? ReferenceReceiver.name + " receiver" : (label.isEmpty ? "input" : label)
+        let name = isExternal || isReferenceReceiver ? ReferenceReceiver.shownName : (label.isEmpty ? "input" : label)
         let khz = (rate / 100).rounded() / 10                     // Math.round(rate / 100) / 10
         let rateText = khz == khz.rounded() ? String(Int(khz)) : String(khz)
         return "Audio in: " + name + (kind.isEmpty ? "" : " (\(kind))") + " · \(rateText) kHz · \(channels) ch"

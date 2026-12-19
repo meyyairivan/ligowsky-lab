@@ -47,7 +47,7 @@ LIGOWSKY LAB is a shot timer and scorecard for trap, a clay target shooting spor
 
 SIGN-IN: Not required. The app opens on Home and every feature works without an account. An account is optional (Settings → Account); it is stored on the device only, there is no server. Settings → Account → Delete account removes it. Settings → Erase all data removes everything the app has stored.
 
-MICROPHONE: LIGOWSKY LAB uses an external wireless microphone worn by the athlete, or the iPhone's built-in microphone, solely while the timer is running, to detect the athlete's call and gunshots for call-to-shot timing. Audio is processed in real time in memory on the device, is never uploaded and is not saved. At a shooting range the shooter wears an external wireless microphone (for example a DJI Mic Mini 2, sold separately) and its receiver is plugged into the iPhone. You do not need one for this test: in a quiet room the iPhone's own microphone is enough.
+MICROPHONE: LIGOWSKY LAB uses an external wireless microphone worn by the athlete, or the iPhone's built-in microphone, solely while the timer is running, to detect the athlete's call and gunshots for call-to-shot timing. Audio is processed in real time in memory on the device, is never uploaded and is not saved. At a shooting range the shooter wears an external wireless microphone (sold separately) and its receiver is plugged into the iPhone. You do not need one for this test: in a quiet room the iPhone's own microphone is enough.
 
 HOW TO TEST THE TIMER WITHOUT A RANGE:
 1. Open Record. Type any range name, pick Field 1 and tap "Start round".
@@ -92,9 +92,9 @@ part of the Developer Program). The review notes say so.
 
   > Time every call to the millisecond, record your 25 targets station by station, and see where you lose targets. No account needed. Your rounds stay on your phone.
 
-- **Description** (1238 of 4,000 characters, plain text; paste the block as it is). From the Store Content
+- **Description** (1173 of 4,000 characters, plain text; paste the block as it is). From the Store Content
   Guide 3.6 and 3.7, owner approved 11 Dec 2026, with three lines corrected to match the app: the microphone line (timing needs an external wireless
-  microphone such as the DJI Mic Mini 2 or a Hollyland; the phone's own microphone is not enough at the range,
+  microphone, named without a maker since 19 Dec 2026; the phone's own microphone is not enough at the range,
   owner 11 Dec 2026), "No account needed"
   (the account is optional, ADR‑032) and the one-tap line (12 Seconds is the default, ADR‑030). The last three
   paragraphs are required credits and disclaimers; keep them. Check every line against the app again before
@@ -127,7 +127,7 @@ PRIVATE BY DESIGN
 • Works offline at the range
 • Your rounds stay on your phone unless you share them
 
-Works with external wireless microphones such as the DJI Mic Mini 2. DJI is a trademark of its owner. LIGOWSKY LAB is not affiliated with DJI, the International Olympic Committee or any shooting federation.
+Works with external wireless microphones. LIGOWSKY LAB is not affiliated with the International Olympic Committee or any shooting federation.
 
 Weather data by Open-Meteo.com.
 

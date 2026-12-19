@@ -576,11 +576,11 @@ void main() {
       expect(find.bySemanticsLabel('Enter result. First shot 0.612 seconds, second 1.034'), findsOneWidget);
       expect(find.bySemanticsLabel('Voice level 104 decibels'), findsOneWidget);
       expect(find.bySemanticsLabel('Peak level 131 decibels'), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('^Audio in: DJI Mic Mini 2 receiver')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('^Audio in: External microphone')), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('shot with no call before it', caseSensitive: false)), findsOneWidget);
       await m.stopTimer();
       await tester.pumpAndSettle();
-      expect(controls(), containsAll(['Start timer', 'Input, System default (DJI Mic Mini 2)']));
+      expect(controls(), containsAll(['Start timer', 'Input, System default (external microphone)']));
       expect(find.bySemanticsLabel('Timer off. First shot 0.612 seconds, second 1.034'), findsOneWidget);
       handle.dispose();
     });
@@ -629,8 +629,9 @@ void main() {
       await tester.ensureVisible(control('timer.input'));
       await tester.tap(control('timer.input'));
       await tester.pumpAndSettle();
-      expect(find.text('System default (DJI Mic Mini 2)'), findsWidgets);
-      expect(find.text('DJI Mic Mini 2 receiver'), findsOneWidget);
+      expect(find.text('System default (external microphone)'), findsWidgets);
+      expect(find.text('External microphone'), findsOneWidget);
+      expect(find.textContaining('DJI'), findsNothing, reason: "no maker's name on the screen");
       await tester.tap(find.text('Phone microphone').last);
       await tester.pumpAndSettle();
       expect(app.settings.preferredInputID, '3');

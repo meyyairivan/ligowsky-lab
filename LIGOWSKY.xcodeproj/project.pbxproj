@@ -393,7 +393,7 @@
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LIGOWSKY LAB reads your location once, when you ask for the range weather, to fill in temperature, humidity, sky and wind for the round.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LIGOWSKY LAB listens through the microphone or a receiver such as the DJI Mic Mini 2 for the call and the shots, to time each target. Audio stays on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LIGOWSKY LAB listens through the microphone or an external microphone for the call and the shots, to time each target. Audio stays on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIFileSharingEnabled = YES;
@@ -429,7 +429,7 @@
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "LIGOWSKY LAB reads your location once, when you ask for the range weather, to fill in temperature, humidity, sky and wind for the round.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LIGOWSKY LAB listens through the microphone or a receiver such as the DJI Mic Mini 2 for the call and the shots, to time each target. Audio stays on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "LIGOWSKY LAB listens through the microphone or an external microphone for the call and the shots, to time each target. Audio stays on this device.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UIFileSharingEnabled = YES;

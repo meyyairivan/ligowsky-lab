@@ -202,7 +202,7 @@ abstract final class DemoMode {
         r.callLevel[i] = (850 + rng.unit() * 100).roundToDouble() / 10;
         final u = readyRng.unit(), v = readyRng.unit();
         r.readyTime[i] = ((2.6 + u * 4.2 + (hit ? v * 1.2 : 0.8 + v * 2.4)) * 100).roundToDouble() / 100;
-        r.timerMic[i] = 'DJI MIC MINI';
+        r.timerMic[i] = ReferenceReceiver.shownName;
       }
       list.add(r);
     }
@@ -262,7 +262,7 @@ final class DemoTimer implements ShotTimerControlling {
   @override
   List<AudioInput> inputs = const [
     AudioInput(id: 'built-in', label: 'Phone microphone', isExternal: false),
-    AudioInput(id: 'usb-dji', label: 'DJI MIC MINI', isExternal: true),
+    AudioInput(id: 'usb-mic', label: 'USB microphone', isExternal: true),
   ];
 
   @override
@@ -309,7 +309,7 @@ final class DemoTimer implements ShotTimerControlling {
     }
     if (!scripted) return;
     isRunning = true;
-    route = const AudioRoute(id: 'usb-dji', label: 'DJI MIC MINI', isExternal: true);
+    route = const AudioRoute(id: 'usb-mic', label: 'USB microphone', isExternal: true);
     diagnostics = AudioDiagnostics()
       ..label = route.label
       ..portType = 'USB device'
@@ -317,7 +317,7 @@ final class DemoTimer implements ShotTimerControlling {
       ..hardwareRate = sampleRate
       ..channels = 2
       ..flowing = true
-      ..isReferenceReceiver = true;
+      ..isExternal = true;
     if (store) {
       voiceDb = 62;
       peakDb = 71;

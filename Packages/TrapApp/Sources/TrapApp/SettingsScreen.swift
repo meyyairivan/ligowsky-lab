@@ -276,7 +276,7 @@ private struct TimerSection: View {
             }
             Button("Reset timer settings") { app.update { $0.timer = TimerSettings(); $0.timing = TimingPreferences() } }
         } header: { Text("Shot timer") } footer: {
-            Text("Tuned with the \(ReferenceReceiver.name). Change one value at a time and check on the range. "
+            Text("Tuned with an external wireless microphone. Change one value at a time and check on the range. "
                  + "Auto call gate: after \(CallGate.warmUp) timed targets it learns your call level and ignores quieter calls, so the next shooter's call is not timed.")
         }
     }

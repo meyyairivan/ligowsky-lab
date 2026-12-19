@@ -285,7 +285,7 @@ public final class TimerSession: ShotTimerControlling {
                 restart(reason: "no audio, restart \(restarts) of 3")
             } else if !reportedDead {
                 reportedDead = true
-                note("No audio is arriving from \(route.label.isEmpty ? "the microphone" : route.label). Unplug and replug the receiver, check the transmitter is on, then Stop and Start timer.")
+                note("No audio is arriving from \(route.isExternal ? "the external microphone" : (route.label.isEmpty ? "the microphone" : route.label)). Unplug and replug the receiver, check the transmitter is on, then Stop and Start timer.")
             }
         }
         let session = AVAudioSession.sharedInstance()
@@ -300,7 +300,8 @@ public final class TimerSession: ShotTimerControlling {
         d.buffers = n
         d.flowing = stalledFor == 0 && n > 0
         d.restarts = restarts
-        d.isReferenceReceiver = ReferenceReceiver.matches(label: d.label, isExternal: port.map { $0.portType != .builtInMic } ?? false)
+        d.isExternal = port.map { $0.portType != .builtInMic } ?? false
+        d.isReferenceReceiver = ReferenceReceiver.matches(label: d.label, isExternal: d.isExternal)
         diagnostics = d
         emit(.diagnostics(d))
     }

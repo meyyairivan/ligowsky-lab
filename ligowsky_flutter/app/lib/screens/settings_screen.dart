@@ -663,7 +663,7 @@ class _TimerCard extends StatelessWidget {
         return _Card(
           title: 'Shot timer',
           footer:
-              'Tuned with the ${ReferenceReceiver.name}. Change one value at a time and check on the range. Auto call gate: '
+              'Tuned with an external wireless microphone. Change one value at a time and check on the range. Auto call gate: '
               'after ${CallGate.warmUp} timed targets it learns your call level and ignores quieter calls, so the next '
               "shooter's call is not timed.",
           children: [

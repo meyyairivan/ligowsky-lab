@@ -132,7 +132,7 @@ final class RecordFlowTests: XCTestCase {
         XCTAssertEqual(m.readout?.second ?? 0, 0.885, accuracy: 1e-9)
         XCTAssertEqual(m.flow.status, "Target 1: 0.464 s, 2nd 0.885 s. Enter direction and result.")
         XCTAssertEqual(m.round.callLevel[0], 91.2)
-        XCTAssertEqual(m.round.timerMic[0], "DJI MIC MINI")
+        XCTAssertEqual(m.round.timerMic[0], "External microphone", "saved without the maker's name")
         XCTAssertEqual(m.flow.phase, .entry)
         XCTAssertEqual(timer.commands.last, "disarm")
 

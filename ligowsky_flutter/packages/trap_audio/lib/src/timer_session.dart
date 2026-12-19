@@ -463,7 +463,7 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
       } else if (!_reportedDead) {
         _reportedDead = true;
         _note(
-          'No audio is arriving from ${_route.label.isEmpty ? 'the microphone' : _route.label}. '
+          'No audio is arriving from ${_route.isExternal ? 'the external microphone' : (_route.label.isEmpty ? 'the microphone' : _route.label)}. '
           'Unplug and replug the receiver, check the transmitter is on, then Stop and Start timer.',
         );
       }
@@ -481,6 +481,7 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
       ..flowing = _stalledFor == 0 && n > 0
       ..restarts = _restarts
       ..isReferenceReceiver = port.isReferenceReceiver
+      ..isExternal = port.isExternal
       ..mode = InputMode.text(_detector.grantedPreset)
       ..tested = TestedPhones.isTested(model: _model, isReferenceReceiver: port.isReferenceReceiver)
       ..device = _deviceNoun
