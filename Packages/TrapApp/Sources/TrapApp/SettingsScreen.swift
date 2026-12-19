@@ -24,6 +24,7 @@ struct SettingsScreen: View {
             AccountSection(flow: $accountFlow)
             ShooterSection()
             NewRoundSection()
+            MicrophoneSection()
             TimerSection()
             BreakSection()
             Section("Weather and reminders") {

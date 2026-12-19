@@ -33,6 +33,7 @@ import '../weather_model.dart' show WeatherModel;
 import 'auth_screens.dart';
 import 'controls.dart';
 import 'export_views.dart';
+import 'microphone_views.dart';
 import 'shared_views.dart';
 import 'whats_new_screen.dart';
 
@@ -56,6 +57,7 @@ class SettingsScreen extends StatelessWidget {
           const _AccountCard(),
           const _ShooterCard(),
           const _NewRoundCard(),
+          const MicrophoneCard(),
           const _TimerCard(),
           const _BreakCard(),
           _Card(

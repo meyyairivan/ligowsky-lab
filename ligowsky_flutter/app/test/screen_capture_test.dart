@@ -288,11 +288,6 @@ void main() {
         await _capture(tester, t, b, '12 Record - final');
       });
 
-      testWidgets('$tag: timer', skip: skip != null, (tester) async {
-        await _show(tester, await _demo(), t, b, section: AppSection.timer);
-        await _capture(tester, t, b, '13 Timer');
-      });
-
       testWidgets('$tag: rounds, a round, sharing', skip: skip != null, (tester) async {
         await _show(tester, await _demo(), t, b, section: AppSection.rounds);
         await _capture(tester, t, b, '14 Rounds');

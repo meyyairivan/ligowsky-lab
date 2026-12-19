@@ -1,15 +1,12 @@
 // The `AppSection` of Packages/TrapApp/Sources/TrapApp/TrapAppRoot.swift. Pure Dart.
 
-/// The seven places of the app: the bottom nav on a phone, sidebar rows on a tablet.
+/// The six places of the app: the bottom nav on a phone, sidebar rows on a tablet.
 enum AppSection {
   /// The dashboard.
   home('Home'),
 
   /// The 25-target entry.
   record('Record'),
-
-  /// The shot timer.
-  timer('Timer'),
 
   /// Saved rounds.
   rounds('Rounds'),
@@ -32,7 +29,7 @@ enum AppSection {
   String get rawValue => name;
 
   /// The places with their own slot on the phone's bottom nav.
-  static const main = [home, record, timer, rounds];
+  static const main = [home, record, rounds];
 
   /// The places behind More.
   static const more = [analysis, schemes, settings];

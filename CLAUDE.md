@@ -55,7 +55,7 @@ reference in `Tools/golden/reference/`; it is never shipped or extended. Progres
   still not in the tree; the app never opens on a sign‑in screen. The Coach role, Apple/Google buttons and coach
   links stay debug‑only (`RoleChoice`, `SocialSignIn`, `CoachLinks`) until the server exists. Done in both apps (Flutter phase P1; Swift in the Mac session of 29 Nov 2026,
   `docs/android/mac-notes.md` item 25). The theme's bottom nav (`BWBottomNav`) on iPhone (Home,
-  Record, Timer, Rounds, and a More menu for Analysis, Schemes and Settings), `NavigationSplitView` with an ink sidebar on iPad. Views are thin; logic lives in TrapCore and `@Observable` models. Everything styled with `TrapDesign`
+  Record, Rounds, and a More menu for Analysis, Schemes and Settings; no Timer screen since 19 Dec 2026), `NavigationSplitView` with an ink sidebar on iPad. Views are thin; logic lives in TrapCore and `@Observable` models. Everything styled with `TrapDesign`
   tokens (`BW.*`, `BWFont`, `BWMetrics`, `.bwCard()`, `.bwPrimary` …). No hard‑coded colours, sizes or fonts in views.
 - **Interchange stays compatible**: document v2 JSON and the CSV column layout are the export formats. Changing them
   breaks the coach's tooling and the golden tests.
@@ -95,8 +95,10 @@ reference in `Tools/golden/reference/`; it is never shipped or extended. Progres
    **No Re‑time button (owner, 18 Dec 2026):** the "Time T#" button is removed from Record in both apps; the row is
    Skip and Undo. A wrong time is taken back with Undo. Do not put the button back without a new owner's decision.
    **Arming (ADR‑030, 9 Dec 2026):** the default is "12 Seconds": one tap on "12 Seconds" on Record per target
-   (the first tap starts the timer when it is off; Start timer on Timer still works); the timer listens for that one target and stops after 12 s without a shot.
-   Automatic arming (the 7.0.7 flow, no limit) stays in Settings. The Timer screen has no arm button.
+   (the first tap starts the timer when it is off); the timer listens for that one target and stops after 12 s without a shot.
+   Automatic arming (the 7.0.7 flow, no limit) stays in Settings; with it Record shows "Start timer" once.
+   **No Timer screen (owner, 19 Dec 2026):** the microphone (input, audio check line, level, Check/Stop microphone) is in
+   Settings → Microphone; the button on Record carries a microphone on a white disc, green with an external microphone, red without.
    **12 Seconds report (ADR‑031):** a tapped target also keeps its tap-to-call time (`Round.readyTime`, document
    key `ready`, written only when present, so documents without it and the CSV are unchanged). `TwelveSeconds`
    in TrapCore makes the report; it has its own card on Analysis and its own PDF, apart from the other reports.

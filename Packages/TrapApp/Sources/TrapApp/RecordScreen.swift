@@ -1,3 +1,5 @@
+import AVFoundation
+import ShotTimer
 import SwiftUI
 import TrapCore
 import TrapDesign
@@ -308,11 +310,24 @@ private struct EntryPanel: View {
             // for 12 s, so the next shooter's call in between is never timed. The button comes back when the 12 s
             // pass without a shot, and for the next target once direction and result are in. With the timer off the
             // tap starts it first.
+            if model.stoppedInBackground {
+                MessageLine(error: DisplayError("Timing stopped when the app left the screen.",
+                                                recovery: model.showsStartTimer ? "Tap Start timer to go on." : "Tap 12 Seconds to go on."), note: nil)
+                    .onTapGesture { model.acknowledgeBackgroundStop() }
+            }
             if model.showsTwelveSeconds {
-                Button("12 Seconds") { model.armTapped() }
+                Button { model.armTapped() } label: { micLabel("12 Seconds") }
                     .buttonStyle(.bwPrimary)
                     .keyboardShortcut(BWKeys.start)
                     .accessibilityIdentifier("record.arm")
+                    .accessibilityValue(MicBadge.spoken(external: model.usesExternalMicrophone))
+            } else if model.showsStartTimer {
+                // automatic arming: no tap per target, so the timer is started once, here (the Timer screen is gone)
+                Button { model.startTimerOnChosenInput() } label: { micLabel("Start timer") }
+                    .buttonStyle(.bwPrimary)
+                    .keyboardShortcut(BWKeys.start)
+                    .accessibilityIdentifier("record.startTimer")
+                    .accessibilityValue(MicBadge.spoken(external: model.usesExternalMicrophone))
             }
 
             Text("Direction").bwLabel()
@@ -375,6 +390,22 @@ private struct EntryPanel: View {
         }
         .bwCard()
         .sensoryFeedback(.impact(weight: .light), trigger: r.recorded)
+        // the badge shows the input the tap would start on, so the list is read when the screen opens and when a
+        // receiver is plugged in or pulled out with the timer off (running, the timer follows the route itself)
+        .onAppear { refreshInputs() }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.routeChangeNotification).receive(on: DispatchQueue.main)) { _ in refreshInputs() }
+    }
+
+    /// The primary button's label: the microphone badge at the leading edge, the title centred on the button.
+    private func micLabel(_ title: String) -> some View {
+        Text(title)
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .leading) { MicBadge(external: model.usesExternalMicrophone) }
+            .padding(.horizontal, BWMetrics.s3)
+    }
+
+    private func refreshInputs() {
+        if !model.timer.isRunning { model.timer.refreshInputs() }
     }
 
     private func machineText(_ r: Round, _ i: Int) -> String {
@@ -395,6 +426,7 @@ private struct EntryPanel: View {
         if r.firstShot[i] != nil {
             Text(timesText(model.shownTime(r.firstShot[i]), model.shownTime(r.secondShot[i])))
                 .font(BWFont.value(.body)).foregroundStyle(BW.text)
+                .accessibilityIdentifier("record.timing")
         } else if model.session.skipped.contains(i) {
             Text("No time for this target.").font(BWFont.note).foregroundStyle(BW.textMuted)
         }

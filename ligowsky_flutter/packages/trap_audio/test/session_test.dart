@@ -155,7 +155,7 @@ void main() {
       rig.detector.failRebuild = true;
       await tester.pump(halfSecond);
       expect(rig.session.isRunning, isFalse);
-      expect(rig.session.lastError, 'The microphone stopped (audio system error -3). Tap Start timer again.');
+      expect(rig.session.lastError, 'The microphone stopped (audio system error -3). Start the timer again.');
       expect(rig.platform.ended, 1);
     });
   });
@@ -247,7 +247,7 @@ void main() {
       expect(rig.detector.stopped, 1);
       expect(rig.platform.ended, 1);
       expect(rig.recorder.finished, 1, reason: 'the recording is closed');
-      expect(rig.session.lastError, 'Timing stopped by a call or alarm. Tap Start timer again.');
+      expect(rig.session.lastError, 'Timing stopped by a call or alarm. Start the timer again.');
       await tester.pump(const Duration(seconds: 3));
       expect(rig.detector.rebuilt, 0, reason: 'no watchdog after the stop');
       await rig.session.start();
@@ -263,7 +263,7 @@ void main() {
       await tester.pump();
       expect(rig.session.isRunning, isFalse);
       expect(rig.detector.stopped, 1);
-      expect(rig.session.lastError, 'Timing stopped when the app left the screen. Tap Start timer to go on.');
+      expect(rig.session.lastError, 'Timing stopped when the app left the screen. Start the timer to go on.');
     });
 
     testWidgets('events after a stop do nothing', (tester) async {

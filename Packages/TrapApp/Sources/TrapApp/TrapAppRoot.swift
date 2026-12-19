@@ -61,15 +61,14 @@ extension TrapAppRoot {
     }
 }
 
-/// The seven places of the app: the bottom nav on iPhone, sidebar rows on iPad.
+/// The six places of the app: the bottom nav on iPhone, sidebar rows on iPad.
 public enum AppSection: String, CaseIterable, Identifiable, Sendable {
-    case home, record, timer, rounds, analysis, schemes, settings
+    case home, record, rounds, analysis, schemes, settings
     public var id: String { rawValue }
     public var title: String {
         switch self {
         case .home: return "Home"
         case .record: return "Record"
-        case .timer: return "Timer"
         case .rounds: return "Rounds"
         case .analysis: return "Analysis"
         case .schemes: return "Schemes"
@@ -80,7 +79,6 @@ public enum AppSection: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .home: return "house"
         case .record: return "square.grid.3x3"
-        case .timer: return "stopwatch"
         case .rounds: return "list.bullet.rectangle"
         case .analysis: return "chart.bar"
         case .schemes: return "tablecells"
@@ -146,6 +144,10 @@ struct AppShell: View {
             app.whatsNewShown()
         }
         .sheet(isPresented: $showWhatsNew) { WhatsNewScreen() }
+        // the screen stays on while the timer runs, whichever place is open
+        .onChange(of: app.timer.isRunning, initial: true) { _, running in
+            if running { ScreenAwake.shared.hold("timer") } else { ScreenAwake.shared.release("timer") }
+        }
         .overlay(alignment: .top) {
             if let problem = app.storeProblem {
                 Text(problem)
@@ -170,7 +172,7 @@ private struct PhoneShell: View {
     @State private var keyboardUp = false
     @State private var navHeight: CGFloat = 0
 
-    private static let main: [AppSection] = [.home, .record, .timer, .rounds]
+    private static let main: [AppSection] = [.home, .record, .rounds]
     private static let more: [AppSection] = [.analysis, .schemes, .settings]
 
     var body: some View {
@@ -250,14 +252,11 @@ private struct Sidebar: View {
 @MainActor
 struct SectionScreen: View {
     let section: AppSection
-    @Environment(\.breakpoint) private var breakpoint
 
     var body: some View {
         switch section {
         case .home: HomeScreen()
-        case .record: AdaptiveSplit { RecordScreen() } detail: { TimerScreen() }
-        // on an iPad the Timer page has room: the bigger readout (beside Record it keeps the usual one)
-        case .timer: TimerScreen(large: breakpoint.isSplit)
+        case .record: RecordScreen()
         case .rounds: RoundsScreen()
         case .analysis: AnalysisScreen()
         case .schemes: SchemesScreen()

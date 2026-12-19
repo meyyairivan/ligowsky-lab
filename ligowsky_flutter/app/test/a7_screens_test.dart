@@ -521,10 +521,12 @@ void main() {
     });
   });
 
-  testWidgets('the power advice is a line on Timer (battery saver, low battery, heat)', (tester) async {
+  testWidgets('the power advice is a line in Settings, with the microphone (battery saver, low battery, heat)', (
+    tester,
+  ) async {
     final power = PowerMonitor();
     final app = await a7App(account: shooter, power: power);
-    await pumpApp(tester, app, section: AppSection.timer);
+    await pumpApp(tester, app, section: AppSection.settings);
     expect(control('timer.power'), findsNothing);
     power.update(level: 0.5, state: BatteryState.unplugged, lowPower: true);
     await tester.pumpAndSettle();

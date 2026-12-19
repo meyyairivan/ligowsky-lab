@@ -13,11 +13,11 @@ void main() {
   test('testSectionsInTabOrder', () {
     expect(
       [for (final s in AppSection.values) s.title],
-      ['Home', 'Record', 'Timer', 'Rounds', 'Analysis', 'Schemes', 'Settings'],
+      ['Home', 'Record', 'Rounds', 'Analysis', 'Schemes', 'Settings'],
     );
   });
 
-  // Record + Timer split beside the sidebar only when the master column gets the width of a phone.
+  // A master and detail split beside the sidebar only when the master column gets the width of a phone.
   // Widths are the detail column: window minus sidebar (180 dp below 1100, 220 dp above).
   test('testAdaptiveSplitNeedsAPhoneWidthMasterColumn', () {
     bool splits(double window) {

@@ -39,39 +39,22 @@ final class RecordFlowUITests: XCTestCase {
         tap("record.undo")
     }
 
-    /// Start the timer on the Timer screen; the scripted timer answers the arm with a 612 ms first shot and the
-    /// readout shows it less the timing offset (0.463 with the 149 ms default, ADR-026). Then the result entry arms the
-    /// next target and the readout returns to 0.000.
+    /// Start the timer on Record (automatic arming); the scripted timer answers the arm with a 612 ms first shot and
+    /// the target shows it less the timing offset (0.463 with the 149 ms default, ADR-026).
     func testScriptedTimerTimesATarget() {
-        // Relaunch straight onto the Timer screen (the same launch argument the screenshot script uses), which
-        // does not depend on how the tab bar or sidebar is exposed to accessibility on this iOS version.
         app.terminate()
-        app.launchArguments = ["-demo", "-uitest", "-autoArm", "-state.section", "timer"]
+        app.launchArguments = ["-demo", "-uitest", "-autoArm", "-state.section", "record"]
         app.launch()
-        let start = app.buttons["timer.start"]
-        if !start.waitForExistence(timeout: 8) { openTimer() }
-        XCTAssertTrue(start.waitForExistence(timeout: 8), "timer.start not found; tree:\n\(app.debugDescription.prefix(3000))")
-        XCTAssertTrue(start.isEnabled, "Start is enabled because the demo round is in progress")
-        tap("timer.start")
-        let readout = app.descendants(matching: .any)["timer.readout"].firstMatch
-        XCTAssertTrue(readout.waitForExistence(timeout: 5))
-        let timed = NSPredicate(format: "label CONTAINS 'First shot 0.463'")
-        expectation(for: timed, evaluatedWith: readout)
-        waitForExpectations(timeout: 8)
-        XCTAssertTrue(app.buttons["timer.stop"].exists, "the timer is running")
-        app.buttons["timer.stop"].tap()
-        XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 5), "stopped")
+        let start = app.buttons["record.startTimer"]
+        XCTAssertTrue(start.waitForExistence(timeout: 8), "record.startTimer not found; tree:\n\(app.debugDescription.prefix(3000))")
+        tap("record.startTimer")
+        let timing = app.descendants(matching: .any)["record.timing"].firstMatch
+        XCTAssertTrue(timing.waitForExistence(timeout: 8), "the target has its time")
+        XCTAssertTrue(timing.label.contains("0.463"), timing.label)
+        XCTAssertFalse(start.exists, "the timer is running")
     }
 
     // MARK: helpers
-
-    private func openTimer() {
-        let tab = app.buttons["nav.timer"]                          // iPhone bottom nav
-        if tab.waitForExistence(timeout: 3) { tab.tap(); return }
-        let row = app.buttons["Timer"].firstMatch                   // iPad sidebar
-        XCTAssertTrue(row.waitForExistence(timeout: 3), "a Timer nav item or sidebar row")
-        row.tap()
-    }
 
     private func tapFirstEnabled(_ ids: [String]) {
         for id in ids where app.buttons[id].exists && app.buttons[id].isEnabled { tap(id); return }

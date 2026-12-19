@@ -10,7 +10,7 @@ import 'package:ligowsky/app_settings.dart';
 import 'package:ligowsky/auth.dart';
 import 'package:ligowsky/demo_mode.dart';
 import 'package:ligowsky/record_model.dart';
-import 'package:ligowsky/screens/timer_screen.dart';
+import 'package:ligowsky/screens/microphone_views.dart';
 import 'package:ligowsky/timing_flow.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trap_audio/trap_audio.dart';
@@ -139,19 +139,17 @@ void main() {
             await show(app, AppSection.record);
             await tapControl(tester, 'record.start');
             expect(find.text('Enter Range, Field before you start.'), findsOneWidget);
-            await show(app, AppSection.timer);
-            expect(find.text('Start the round on Record first.'), findsOneWidget);
 
-            // timing: the Timer screen with the audio check line, the meter and the rejected sounds
+            // timing: the audio check line, the meter and the rejected sounds are in Settings
             await startRound(app.record);
             await app.record.startTimer(input: AudioInput.systemDefault);
             feedTimer(timer);
             timer.send(const TimerFirstShot(612));
             timer.target(612, secondMs: 1034, callDb: 96);
-            await show(app, AppSection.timer);
-            expect(find.text('0.612'), findsOneWidget);
+            await show(app, AppSection.settings);
             expect(control('timer.audioCheck'), findsOneWidget);
             await show(app, AppSection.record);
+            expect(find.textContaining('1st 0.612 s'), findsOneWidget);
             await app.record.record(direction: Direction.right);
             await app.record.record(direction: Direction.right, result: TargetResult.hitFirst);
             app.record.select(5);
@@ -165,13 +163,12 @@ void main() {
             // tap arming, and an error from the timer
             app.update((s) => s.timing.arming = Arming.tap);
             app.record.select(1);
-            await show(app, AppSection.timer);
-            expect(control('timer.arm'), findsNothing, reason: 'the Timer screen only starts and stops (ADR-030)');
-            expect(control('timer.stop'), findsOneWidget);
-            // "12 Seconds" is on Record only, also with the Timer beside it on a wide window
+            await show(app, AppSection.settings);
+            expect(control('settings.mic.stop'), findsOneWidget);
+            // "12 Seconds" is on Record, with the microphone in the button
             await show(app, AppSection.record);
             expect(control('record.arm'), findsOneWidget);
-            expect(control('timer.arm'), findsNothing);
+            expect(find.byType(MicBadge), findsOneWidget);
             expect(find.text('12 Seconds'), findsOneWidget);
             timer.commands.clear();
             await tapControl(tester, 'record.arm');
@@ -182,7 +179,7 @@ void main() {
             await tester.pumpAndSettle();
             expect(timer.commands.last, 'disarm');
             expect(control('record.arm'), findsOneWidget, reason: 'the 12 s are over');
-            await show(app, AppSection.timer);
+            await show(app, AppSection.record);
             timer.send(const TimerError('The microphone could not start (a call or another app is using the audio).'));
             await tester.pumpAndSettle();
 
@@ -196,14 +193,12 @@ void main() {
       }
     }
 
-    testWidgets('a phone has the bottom nav, a tablet the sidebar; Record and Timer share a wide window', (
-      tester,
-    ) async {
+    testWidgets('a phone has the bottom nav, a tablet the sidebar; there is no Timer place', (tester) async {
       final demo = await DemoMode.makeApp(now: demoNow, reports: testReports());
       await pumpApp(tester, demo, section: AppSection.record);
       expect(find.byType(BWBottomNav<AppSection>), findsOneWidget);
       expect(control('nav.home'), findsNothing);
-      expect(control('timer.start'), findsNothing, reason: 'the Timer is its own place on a phone');
+      expect(find.text('Timer'), findsNothing);
       for (final s in AppSection.main) {
         expect(find.descendant(of: find.byType(BWBottomNav<AppSection>), matching: find.text(s.title)), findsOneWidget);
       }
@@ -214,7 +209,6 @@ void main() {
       for (final s in AppSection.values) {
         expect(control('nav.${s.rawValue}'), findsOneWidget);
       }
-      expect(control('timer.start'), findsNothing, reason: 'the content column is narrower than two phones');
       // at 200 % text the names in the sidebar stay on one line each
       await pumpApp(tester, demo, size: const Size(600, 960), textScale: 2, section: AppSection.record);
       for (final s in AppSection.values) {
@@ -224,7 +218,6 @@ void main() {
 
       await pumpApp(tester, demo, size: const Size(1376, 900), section: AppSection.record);
       expect(control('record.noTarget'), findsOneWidget);
-      expect(control('timer.start'), findsOneWidget, reason: 'list and detail side by side');
       await openSection(tester, AppSection.home);
       expect(find.text('Continue round'), findsOneWidget);
     });
@@ -238,27 +231,12 @@ void main() {
       expect(tester.getTopLeft(control('nav.sidebar')), const Offset(0, 24));
     });
 
-    testWidgets('the Timer page of a tablet has the bigger readout; a phone and the Timer beside Record do not', (
-      tester,
-    ) async {
-      final demo = await DemoMode.makeApp(now: demoNow, reports: testReports());
-      double readoutSize() => tester.widget<BWFixedText>(control('timer.readout')).style.fontSize!;
-      await pumpApp(tester, demo, section: AppSection.timer);
-      expect(readoutSize(), BWFont.readout().fontSize);
-      await pumpApp(tester, demo, size: const Size(600, 960), section: AppSection.timer);
-      expect(readoutSize(), BWFont.readout(BWFont.readoutLargeSize).fontSize);
-      // scaled down to the panel: the figure is never wider than the page
-      expect(tester.getRect(control('timer.readout')).right, lessThan(600));
-      await pumpApp(tester, demo, size: const Size(1376, 900), section: AppSection.record);
-      expect(readoutSize(), BWFont.readout().fontSize, reason: 'beside Record the column is a phone wide');
-    });
-
-    testWidgets('every control on Home, Record and Timer is at least 48 dp high and wide', (tester) async {
+    testWidgets('every control on Home, Record and Settings is at least 48 dp high and wide', (tester) async {
       final (app, timer, _, _) = await emptyApp(rounds: DemoMode.sampleRounds(now: demoNow));
       await startRound(app.record);
       await app.record.startTimer(input: AudioInput.systemDefault);
       feedTimer(timer);
-      for (final section in [AppSection.home, AppSection.record, AppSection.timer]) {
+      for (final section in [AppSection.home, AppSection.record, AppSection.settings]) {
         await pumpApp(tester, app, section: section);
         final targets = find.byWidgetPredicate((w) => w is BWPressable || w is PopupMenuButton || w is Switch);
         expect(targets, findsWidgets);
@@ -300,38 +278,31 @@ void main() {
       expect(m.session.phase, RoundPhase.recording);
       expect(find.text('TARGET 1 · STATION 1', findRichText: true), findsOneWidget);
 
-      // Timer: Start timer arms target 1
-      await openSection(tester, AppSection.timer);
-      expect(find.text('0.000'), findsOneWidget);
-      expect(find.text('TIMER OFF'), findsOneWidget);
-      await tapControl(tester, 'timer.start');
+      // automatic arming: Start timer on Record arms target 1
+      await tapControl(tester, 'record.startTimer');
       await tester.pumpAndSettle();
       expect(timer.isRunning, isTrue);
       expect(timer.sessionName, m.round.displayTitle);
       expect(screen.calls, [true], reason: 'the screen stays on while timing');
-      expect(find.text('LISTENING'), findsOneWidget);
-      expect(find.text('Target 1 · Station 1. Listening for the call.'), findsOneWidget);
-      expect(control('timer.start'), findsNothing);
+      expect(m.flow.phase, TimingPhase.armed);
+      expect(m.flow.status, 'Target 1 · Station 1. Listening for the call.');
+      expect(control('record.startTimer'), findsNothing);
 
       timer.send(const TimerFirstShot(612.4));
       await tester.pump();
-      expect(find.text('TIMING'), findsOneWidget);
-      expect(find.text('0.612'), findsOneWidget);
+      expect(m.flow.phase, TimingPhase.timing);
       timer.target(612.4, secondMs: 1034, callDb: 96);
       await tester.pump();
-      expect(find.text('ENTER RESULT'), findsOneWidget);
-      expect(find.text('2nd 1.034 s'), findsOneWidget);
-      expect(find.text('Target 1: 0.612 s, 2nd 1.034 s. Enter direction and result.'), findsOneWidget);
+      expect(m.flow.phase, TimingPhase.entry);
+      expect(find.text('1st 0.612 s · 2nd 1.034 s'), findsOneWidget);
 
       // a shot now is not counted
       timer.target(480);
       await tester.pump();
-      expect(find.text('0.612'), findsOneWidget);
+      expect(find.text('1st 0.612 s · 2nd 1.034 s'), findsOneWidget);
       expect(m.round.firstShot[1], isNull);
 
-      // Record: a result before the direction shows the tip and changes nothing
-      await openSection(tester, AppSection.record);
-      expect(find.text('1st 0.612 s · 2nd 1.034 s'), findsOneWidget);
+      // a result before the direction shows the tip and changes nothing
       await tapControl(tester, 'record.result.hitFirst');
       expect(m.round.results[0], isNull);
       expect(find.text(RecordModel.directionFirst), findsOneWidget);
@@ -349,18 +320,16 @@ void main() {
       expect(m.flow.phase, TimingPhase.armed);
       expect(timer.commands.last, 'arm');
 
-      // the next target: armed, and its readout starts again from the new time
-      await openSection(tester, AppSection.timer);
-      expect(find.text('LISTENING'), findsOneWidget);
-      expect(find.text('Target 2 · Station 2. Listening for the call.'), findsOneWidget);
+      // the next target is armed
+      expect(m.flow.status, 'Target 2 · Station 2. Listening for the call.');
 
-      // Stop timer lets the screen sleep again
-      await tapControl(tester, 'timer.stop');
+      // Stop microphone in Settings lets the screen sleep again
+      await pumpApp(tester, app, section: AppSection.settings);
+      await tapControl(tester, 'settings.mic.stop');
       await tester.pumpAndSettle();
       expect(timer.isRunning, isFalse);
       expect(screen.calls, [true, false]);
-      expect(find.text('Shot timer off.'), findsOneWidget);
-      expect(control('timer.start'), findsOneWidget);
+      expect(control('settings.mic.start'), findsOneWidget);
     });
 
     testWidgets('Skip, Undo and NO TARGET from their buttons; no Time T# button', (tester) async {
@@ -460,16 +429,14 @@ void main() {
       await startRound(app.record);
       for (final reduce in [false, true]) {
         await pumpApp(tester, app, section: AppSection.record, reduceMotion: reduce);
-        final fade = tester.widget<AnimatedOpacity>(
-          find.ancestor(of: find.byType(SizedBox), matching: find.byType(AnimatedOpacity)).first,
-        );
+        final fade = tester.widget<AnimatedOpacity>(control('record.directionTip'));
         expect(fade.duration, reduce ? Duration.zero : BWMotion.fast.duration);
       }
     });
   });
 
   group('gate A5 row 9, as far as a test can go: what a screen reader is given', () {
-    testWidgets('every control on Record and Timer has a label, and the labels say what the control is', (
+    testWidgets('every control on Record and in Settings has a label, and the labels say what the control is', (
       tester,
     ) async {
       final handle = tester.ensureSemantics();
@@ -497,6 +464,7 @@ void main() {
       List<String> controls() {
         final spoken = <String>[];
         for (final n in nodes()) {
+          if (n.isMergedIntoParent) continue; // a switch read with its row (Settings): the row is the control
           final data = n.getSemanticsData();
           if (!data.hasAction(SemanticsAction.tap) && !data.flagsCollection.isTextField) continue;
           final text = [data.label, data.value].where((t) => t.isNotEmpty).join(', ');
@@ -567,21 +535,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getSemantics(find.bySemanticsLabel('Hit 1st')).hint, RecordModel.directionFirst);
 
-      // the Timer
-      await openSection(tester, AppSection.timer);
-      expect(controls(), contains('Stop timer'));
+      // the microphone, in Settings
+      await pumpApp(tester, app, size: tall, section: AppSection.settings);
+      expect(controls(), contains('Stop microphone'));
       // while timing the input is fixed: it is read, and read as off; Round audio is hidden (the app saves no audio)
       expect(find.bySemanticsLabel('Input'), findsOneWidget);
       expect(find.bySemanticsLabel('Round audio'), findsNothing);
-      expect(find.bySemanticsLabel('Enter result. First shot 0.612 seconds, second 1.034'), findsOneWidget);
       expect(find.bySemanticsLabel('Voice level 104 decibels'), findsOneWidget);
       expect(find.bySemanticsLabel('Peak level 131 decibels'), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('^Audio in: External microphone')), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('shot with no call before it', caseSensitive: false)), findsOneWidget);
       await m.stopTimer();
       await tester.pumpAndSettle();
-      expect(controls(), containsAll(['Start timer', 'Input, System default (external microphone)']));
-      expect(find.bySemanticsLabel('Timer off. First shot 0.612 seconds, second 1.034'), findsOneWidget);
+      expect(controls(), containsAll(['Check microphone', 'Input, System default (external microphone)']));
       handle.dispose();
     });
   });
@@ -591,8 +557,8 @@ void main() {
       final (app, timer, screen, _) = await emptyApp();
       final m = app.record;
       await startRound(m);
-      await pumpApp(tester, app, section: AppSection.timer);
-      await tapControl(tester, 'timer.start');
+      await pumpApp(tester, app, section: AppSection.record);
+      await tapControl(tester, 'record.startTimer');
       await tester.pumpAndSettle();
       timer.target(612);
       await m.record(direction: Direction.right);
@@ -613,18 +579,20 @@ void main() {
         await tester.pump();
       }
       await tester.pumpAndSettle();
-      expect(find.text('Timing stopped when the app left the screen. Tap Start timer to go on.'), findsOneWidget);
-      expect(control('timer.start'), findsOneWidget);
-      await tapControl(tester, 'timer.start');
+      expect(find.text('Timing stopped when the app left the screen. Start the timer to go on.'), findsOneWidget);
+      expect(control('record.startTimer'), findsNothing, reason: 'target 1 still waits for its result');
+      await m.record(direction: Direction.right, result: TargetResult.hitFirst);
+      await tester.pumpAndSettle();
+      await tapControl(tester, 'record.startTimer');
       await tester.pumpAndSettle();
       expect(find.textContaining('Timing stopped when the app left'), findsNothing);
-      expect(m.flow.phase, TimingPhase.entry, reason: 'target 1 still waits for its result');
+      expect(m.flow.phase, TimingPhase.armed, reason: 'listening for target 2');
     });
 
-    testWidgets('the input picked on the Timer is the one started, and is kept', (tester) async {
+    testWidgets('the input picked in Settings is the one started, and is kept', (tester) async {
       final (app, timer, _, _) = await emptyApp();
       await startRound(app.record);
-      await pumpApp(tester, app, section: AppSection.timer);
+      await pumpApp(tester, app, section: AppSection.settings);
       await tester.pumpAndSettle();
       await tester.ensureVisible(control('timer.input'));
       await tester.tap(control('timer.input'));
@@ -646,7 +614,7 @@ void main() {
       expect(AppSettings().roundAudio, isFalse, reason: 'off by default');
       app.update((s) => s.roundAudio = true); // as an older version may have left it
       await startRound(app.record);
-      await pumpApp(tester, app, section: AppSection.timer);
+      await pumpApp(tester, app, section: AppSection.settings);
       expect(control('timer.roundAudio'), findsNothing);
       expect(find.text('Round audio'), findsNothing);
       expect(control('timer.shareAudio'), findsNothing);
@@ -658,7 +626,7 @@ void main() {
       // a build made for the owner's own recordings still has the switch
       RoundAudio.debugOverride = true;
       addTearDown(() => RoundAudio.debugOverride = null);
-      await pumpApp(tester, app, section: AppSection.timer);
+      await pumpApp(tester, app, section: AppSection.settings);
       await tester.pumpAndSettle();
       expect(control('timer.roundAudio'), findsOneWidget);
     });
@@ -713,10 +681,10 @@ void main() {
       await startRound(app.record);
       await app.record.startTimer(input: AudioInput.systemDefault);
       feedTimer(timer);
-      await pumpApp(tester, app, section: AppSection.timer);
+      await pumpApp(tester, app, section: AppSection.settings);
       var modelNotified = 0;
       app.record.addListener(() => modelNotified += 1);
-      final status = tester.element(control('timer.status'));
+      final status = tester.element(control('settings.mic.stop'));
       final meter = tester.renderObject<RenderRepaintBoundary>(
         find.ancestor(of: find.byType(LevelMeter), matching: find.byType(RepaintBoundary)).first,
       );

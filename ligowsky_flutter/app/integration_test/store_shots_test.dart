@@ -76,10 +76,11 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('01 Timer with a call-to-shot time', skip: !_on, (tester) async {
-    // automatic arming, as `-autoArm` on iOS: Start timer arms, and the scripted timer answers with a first shot
-    final app = await launch(tester, AppSection.timer, automatic: true);
-    await pumpUntil(tester, control('timer.start'));
-    await tester.tap(control('timer.start'));
+    // automatic arming, as `-autoArm` on iOS: Start timer on Record arms, and the scripted timer answers with a
+    // first shot (the Timer screen is gone; the file keeps its name)
+    final app = await launch(tester, AppSection.record, automatic: true);
+    await pumpUntil(tester, control('record.startTimer'));
+    await tester.tap(control('record.startTimer'));
     final end = DateTime.now().add(const Duration(seconds: 8));
     while (app.record.readout?.first == null && DateTime.now().isBefore(end)) {
       await tester.pump(const Duration(milliseconds: 100));

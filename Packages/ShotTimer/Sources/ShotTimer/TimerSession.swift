@@ -212,7 +212,7 @@ public final class TimerSession: ShotTimerControlling {
             MainActor.assumeIsolated {
                 guard let self, self.isRunning, let raw, AVAudioSession.InterruptionType(rawValue: raw) == .began else { return }
                 self.stop()
-                self.fail("Timing stopped by a call or alarm. Tap Start timer again.")
+                self.fail("Timing stopped by a call or alarm. Start the timer again.")
             }
         })
         // The engine stops itself when the hardware changes (receiver plugged in, sample rate switch).
@@ -261,7 +261,7 @@ public final class TimerSession: ShotTimerControlling {
             emit(.restarted(route: route, sampleRate: sampleRate, reason: reason))
         } catch {
             stop()
-            fail("The microphone stopped (\(error.localizedDescription)). Tap Start timer again.")
+            fail("The microphone stopped (\(error.localizedDescription)). Start the timer again.")
         }
     }
 
@@ -285,7 +285,7 @@ public final class TimerSession: ShotTimerControlling {
                 restart(reason: "no audio, restart \(restarts) of 3")
             } else if !reportedDead {
                 reportedDead = true
-                note("No audio is arriving from \(route.isExternal ? "the external microphone" : (route.label.isEmpty ? "the microphone" : route.label)). Unplug and replug the receiver, check the transmitter is on, then Stop and Start timer.")
+                note("No audio is arriving from \(route.isExternal ? "the external microphone" : (route.label.isEmpty ? "the microphone" : route.label)). Unplug and replug the receiver, check the transmitter is on, then start the timer again.")
             }
         }
         let session = AVAudioSession.sharedInstance()

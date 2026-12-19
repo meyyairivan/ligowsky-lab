@@ -13,7 +13,14 @@ import '../weather_model.dart';
 import 'controls.dart';
 import 'export_views.dart';
 import 'finals_screen.dart';
+import 'microphone_views.dart';
 import 'shared_views.dart';
+
+// The line after the app left the screen with the timer running; the audio plugin words its own stop the same way.
+const _backgroundStop = DisplayError(
+  'Timing stopped when the app left the screen.',
+  recovery: 'Start the timer to go on.',
+);
 
 /// Record: range data and conditions, then the 25-target entry, the score strip, the ledger and the done card.
 class RecordScreen extends StatelessWidget {
@@ -364,6 +371,8 @@ class _EntryPanelState extends State<_EntryPanel> {
     super.initState();
     _recorded = model.round.recorded;
     _ticket = model.directionHintTicket;
+    // the microphone badge shows the input a tap would start on
+    if (!model.timer.isRunning) unawaited(model.timer.refreshInputs());
   }
 
   @override
@@ -538,9 +547,39 @@ class _EntryPanelState extends State<_EntryPanel> {
           // for 12 s, so the next shooter's call in between is never timed. The button comes back when the 12 s
           // pass without a shot, and for the next target once direction and result are in. With the timer off the
           // tap starts it first.
-          if (model.showsTwelveSeconds) ...[
+          // the audio plugin reports the same stop as an error; the line is then shown once
+          if (model.stoppedInBackground && model.error?.text != _backgroundStop.text) ...[
             Layout.gapSmall,
-            BWPrimaryButton(key: const ValueKey('record.arm'), label: '12 Seconds', onPressed: model.armTapped),
+            GestureDetector(
+              onTap: model.acknowledgeBackgroundStop,
+              child: const MessageLine(error: _backgroundStop),
+            ),
+          ],
+          if (model.showsTwelveSeconds || model.showsStartTimer) ...[
+            Layout.gapSmall,
+            // the badge follows the inputs and the route, which change without the model changing
+            ListenableBuilder(
+              listenable: model.timerChanges,
+              builder: (context, _) {
+                final external = model.usesExternalMicrophone;
+                return model.showsTwelveSeconds
+                    ? BWPrimaryButton(
+                        key: const ValueKey('record.arm'),
+                        label: '12 Seconds',
+                        leading: MicBadge(external: external),
+                        semanticHint: MicBadge.spoken(external: external),
+                        onPressed: model.armTapped,
+                      )
+                    // automatic arming: no tap per target, so the timer is started once, here
+                    : BWPrimaryButton(
+                        key: const ValueKey('record.startTimer'),
+                        label: 'Start timer',
+                        leading: MicBadge(external: external),
+                        semanticHint: MicBadge.spoken(external: external),
+                        onPressed: () => unawaited(model.startTimerOnChosenInput()),
+                      );
+              },
+            ),
           ],
           Layout.gapSmall,
           const BWLabel('Direction'),
@@ -580,6 +619,7 @@ class _EntryPanelState extends State<_EntryPanel> {
               children: [
                 const BWLabel('Result'),
                 AnimatedOpacity(
+                  key: const ValueKey('record.directionTip'),
                   opacity: showTip ? 1 : 0,
                   duration: BWMotion.reduced(context) ? Duration.zero : BWMotion.fast.duration,
                   curve: BWMotion.fast.curve,

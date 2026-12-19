@@ -889,9 +889,9 @@ void main() {
     });
   });
 
-  testWidgets('the Timer offers the round audio it saved, and shares that file', (tester) async {
+  testWidgets('Settings offers the round audio the timer saved, and shares that file', (tester) async {
     final t = await testApp();
-    await pumpApp(tester, t.app, section: AppSection.timer);
+    await pumpApp(tester, t.app, section: AppSection.settings);
     expect(control('timer.shareAudio'), findsNothing, reason: 'no recording yet');
   });
 

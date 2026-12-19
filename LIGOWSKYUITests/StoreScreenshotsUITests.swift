@@ -18,14 +18,14 @@ final class StoreScreenshotsUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
     }
 
+    /// A target timed on Record (the Timer screen is gone); the file keeps its name for the script.
     func test01Timer() {
-        launch("timer", scripted: true)
-        let start = app.buttons["timer.start"]
+        launch("record", scripted: true)
+        let start = app.buttons["record.startTimer"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         start.tap()
-        let readout = app.descendants(matching: .any)["timer.readout"].firstMatch
-        let end = Date().addingTimeInterval(8)
-        while Date() < end, !(readout.exists && readout.label.contains("First shot")) { wait(0.2) }
+        let timing = app.descendants(matching: .any)["record.timing"].firstMatch
+        _ = timing.waitForExistence(timeout: 8)
         wait(0.6)
         shot("01-timer")
     }

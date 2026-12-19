@@ -36,6 +36,9 @@ abstract final class Layout {
   /// The avatar on Home.
   static const double avatar = BWMetrics.s12 + BWMetrics.s2;
 
+  /// The white disc behind the microphone in the "12 Seconds" button.
+  static const double micBadge = BWMetrics.s8 - BWMetrics.s1 / 2;
+
   /// Width of the level meter's label column at normal text size.
   static const double meterLabel = BWMetrics.s12 - BWMetrics.s1;
 

@@ -352,11 +352,11 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
         case AudioPlatformEvent.devicesChanged:
           unawaited(_serial(_devicesChanged));
         case AudioPlatformEvent.interrupted:
-          unawaited(_serial(() => _stopBecause('Timing stopped by a call or alarm. Tap Start timer again.')));
+          unawaited(_serial(() => _stopBecause('Timing stopped by a call or alarm. Start the timer again.')));
         // ADR-010: no microphone while the app is not on the screen. The words are the Swift Timer screen's.
         case AudioPlatformEvent.background:
           unawaited(
-            _serial(() => _stopBecause('Timing stopped when the app left the screen. Tap Start timer to go on.')),
+            _serial(() => _stopBecause('Timing stopped when the app left the screen. Start the timer to go on.')),
           );
       }
     });
@@ -417,7 +417,7 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
       _emit(TimerRestarted(route: _route, sampleRate: _sampleRate, reason: reason));
     } on Object catch (error) {
       await _stopNow();
-      _fail('The microphone stopped (${_describe(error)}). Tap Start timer again.');
+      _fail('The microphone stopped (${_describe(error)}). Start the timer again.');
     } finally {
       endMark();
     }
@@ -464,7 +464,7 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
         _reportedDead = true;
         _note(
           'No audio is arriving from ${_route.isExternal ? 'the external microphone' : (_route.label.isEmpty ? 'the microphone' : _route.label)}. '
-          'Unplug and replug the receiver, check the transmitter is on, then Stop and Start timer.',
+          'Unplug and replug the receiver, check the transmitter is on, then start the timer again.',
         );
       }
     }

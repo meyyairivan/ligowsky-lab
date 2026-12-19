@@ -25,7 +25,6 @@ import 'rounds_screen.dart';
 import 'schemes_screen.dart';
 import 'settings_screen.dart';
 import 'shared_views.dart';
-import 'timer_screen.dart';
 import 'whats_new_screen.dart';
 
 /// The whole app below `main`.
@@ -131,7 +130,6 @@ extension AppSectionIcon on AppSection {
   IconData get icon => switch (this) {
     AppSection.home => Icons.home,
     AppSection.record => Icons.grid_on,
-    AppSection.timer => Icons.timer,
     AppSection.rounds => Icons.list_alt,
     AppSection.analysis => Icons.bar_chart,
     AppSection.schemes => Icons.table_chart,
@@ -208,9 +206,7 @@ class _AppShellState extends State<AppShell> {
 
   Widget _screen(AppSection s) => switch (s) {
     AppSection.home => HomeScreen(go: _go, now: widget.now),
-    AppSection.record => const AdaptiveSplit(master: RecordScreen(), detail: TimerScreen()),
-    // on a tablet the Timer page has room: the bigger readout (beside Record it keeps the usual one)
-    AppSection.timer => TimerScreen(large: Breakpoint.of(context).isSplit),
+    AppSection.record => const RecordScreen(),
     AppSection.rounds => RoundsScreen(go: _go),
     AppSection.analysis => const AnalysisScreen(),
     AppSection.schemes => const SchemesScreen(),

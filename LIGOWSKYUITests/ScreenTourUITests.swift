@@ -108,21 +108,21 @@ final class ScreenTourUITests: XCTestCase {
         }
     }
 
+    /// The timer without its own screen: started on Record, the microphone in Settings.
     func test03Timer() {
-        begin("03-Timer", section: "timer", scripted: true)
+        begin("03-Timer", section: "record", scripted: true)
         shot("timer-ready")
-        pickerMenu("Input", shotName: "microphone-picker")
-        tapButton("timer.start")
-        wait(0.3)
-        shot("timer-listening")
-        let readout = app.descendants(matching: .any)["timer.readout"].firstMatch
-        _ = waitFor(readout, label: "First shot 0.463", timeout: 6)   // 612 ms after the call, 149 ms timing offset (ADR-026)
+        tapButton("record.startTimer")
+        let timing = app.descendants(matching: .any)["record.timing"].firstMatch
+        _ = timing.waitForExistence(timeout: 6)   // 612 ms after the call, 149 ms timing offset (ADR-026)
         shot("shot-timed")
-        app.swipeUp(); wait(0.5)
+        relaunch(section: "settings", scripted: true)
+        let check = app.buttons["settings.mic.start"]
+        for _ in 0..<6 where !check.isHittable { app.swipeUp(); wait(0.4) }
+        shot("microphone")
+        if check.isHittable { check.tap(); wait(0.6) }
         shot("level-meter-and-audio-check")
-        scrollToTop()
-        if app.buttons["timer.stop"].exists { app.buttons["timer.stop"].tap(); wait(0.5) }
-        shot("timer-stopped")
+        if app.buttons["settings.mic.stop"].exists { app.buttons["settings.mic.stop"].tap(); wait(0.5) }
     }
 
     func test04Rounds() {
@@ -254,12 +254,6 @@ final class ScreenTourUITests: XCTestCase {
     }
 
     private func wait(_ s: Double) { Thread.sleep(forTimeInterval: s) }
-
-    private func waitFor(_ e: XCUIElement, label: String, timeout: Double) -> Bool {
-        let end = Date().addingTimeInterval(timeout)
-        while Date() < end { if e.exists && e.label.contains(label) { return true }; wait(0.2) }
-        return false
-    }
 
     private func scrollToTop() {
         for _ in 0..<5 { app.swipeDown() }

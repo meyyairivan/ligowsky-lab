@@ -97,7 +97,6 @@ void main() {
     expect(m.round.startStation, 3);
 
     // the timer is off; the first "12 Seconds" on Record starts it
-    final split = control('timer.start').evaluate().isNotEmpty; // a wide tablet shows Record and Timer together
     expect(m.isTimerRunning, isFalse);
     expect(control('record.arm'), findsOneWidget);
 
@@ -163,10 +162,10 @@ void main() {
     expect(Validation.issues(stored), isEmpty);
     expect(await app.repository.count(), 16, reason: 'the 15 demo rounds and this one');
 
-    // the timer says so, and stops
-    if (!split) await open(tester, AppSection.timer);
-    expect(find.text('ROUND DONE'), findsOneWidget);
-    await tapControl(tester, 'timer.stop');
+    // the timer knows the round is done, and is stopped in Settings
+    expect(m.flow.phase, TimingPhase.done);
+    await open(tester, AppSection.settings);
+    await tapControl(tester, 'settings.mic.stop');
     await tester.pumpAndSettle();
     expect(m.isTimerRunning, isFalse);
 

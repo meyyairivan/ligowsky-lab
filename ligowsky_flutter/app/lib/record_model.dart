@@ -428,13 +428,13 @@ class RecordModel extends ChangeNotifier {
 
   /// Tap arming: the scorer taps "12 Seconds" when the athlete is ready; the timer listens for 12 s.
   ///
-  /// With the timer off the tap starts it first (on the input chosen on the Timer screen) and listens as soon as it
-  /// runs, so a round needs no visit to the Timer screen (ADR-030).
+  /// With the timer off the tap starts it first (on the input chosen in Settings) and listens as soon as it runs
+  /// (ADR-030).
   void armTapped() {
     _message = null;
     if (!timer.isRunning) {
       _armWhenStarted = true;
-      unawaited(_startForTap());
+      unawaited(startTimerOnChosenInput());
       return;
     }
     _command(_flow.arm(_session, manual: true, running: true, now: clock()));
@@ -447,11 +447,32 @@ class RecordModel extends ChangeNotifier {
   // "12 Seconds": tap to call of the target being timed, kept from its 1st shot until its times are placed.
   double? _pendingReady;
 
-  Future<void> _startForTap() async {
+  /// Starts the timer on the input chosen in Settings: "Check microphone" there, and "Start timer" on Record with
+  /// automatic arming.
+  Future<void> startTimerOnChosenInput() async {
+    _message = null;
     if (timer.inputs.isEmpty) await timer.refreshInputs();
-    final id = _settings.preferredInputID;
-    await startTimer(input: timer.inputs.where((i) => i.id == id).firstOrNull ?? AudioInput.systemDefault);
+    await startTimer(input: _chosenInput ?? AudioInput.systemDefault);
   }
+
+  // The input picked in Settings, when it is plugged in.
+  AudioInput? get _chosenInput {
+    final id = _settings.preferredInputID;
+    return timer.inputs.where((i) => i.id == id).firstOrNull;
+  }
+
+  /// Colour of the microphone in the "12 Seconds" button: the running timer's input, or the one it would start on.
+  bool get usesExternalMicrophone {
+    if (timer.isRunning) return timer.route.isExternal;
+    return _chosenInput?.isExternal ?? timer.inputs.any((i) => i.isExternal);
+  }
+
+  /// Record shows "Start timer": automatic arming has no tap per target, so the timer is started once there.
+  bool get showsStartTimer =>
+      _flow.phase == TimingPhase.off &&
+      _settings.timing.arming == Arming.auto &&
+      _session.hasStarted &&
+      _flow.slot(_session) != null;
 
   /// Record shows "12 Seconds": the running timer waits for a tap, or (tap arming) the timer is off and the target
   /// on screen can take a time, so the tap starts it.

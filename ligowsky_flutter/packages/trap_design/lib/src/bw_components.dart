@@ -477,10 +477,12 @@ class _ButtonBody extends StatelessWidget {
     required this.style,
     this.edge,
     this.shadow = BWShadow.none,
+    this.leading,
   });
 
   final String label;
   final IconData? icon;
+  final Widget? leading;
   final double height;
   final Color fill;
   final Color foreground;
@@ -492,6 +494,25 @@ class _ButtonBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final edge = this.edge;
     final icon = this.icon;
+    final leading = this.leading;
+    // as tall as the label needs, never as tall as the space offered
+    final body = Center(
+      heightFactor: 1,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: BWMetrics.s2,
+        children: [
+          if (icon != null) Icon(icon, color: foreground, size: BWMetrics.s5, applyTextScaling: true),
+          Flexible(
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: style.copyWith(color: foreground),
+            ),
+          ),
+        ],
+      ),
+    );
     return AnimatedContainer(
       duration: BWMotion.fast.duration,
       curve: BWMotion.fast.curve,
@@ -504,24 +525,19 @@ class _ButtonBody extends StatelessWidget {
         border: edge == null ? null : bwHairlineBorder(edge),
         boxShadow: shadow.boxShadows,
       ),
-      // as tall as the label needs, never as tall as the space offered
-      child: Center(
-        heightFactor: 1,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: BWMetrics.s2,
-          children: [
-            if (icon != null) Icon(icon, color: foreground, size: BWMetrics.s5, applyTextScaling: true),
-            Flexible(
-              child: Text(
-                label,
-                textAlign: TextAlign.center,
-                style: style.copyWith(color: foreground),
-              ),
+      // a leading widget sits at the start edge; the label stays centred on the button and clear of it
+      child: leading == null
+          ? body
+          : Stack(
+              alignment: AlignmentDirectional.centerStart,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: BWMetrics.s8),
+                  child: body,
+                ),
+                leading,
+              ],
             ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -534,6 +550,8 @@ class BWPrimaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.leading,
+    this.semanticHint,
     this.height = BWMetrics.controlHeight,
   });
 
@@ -546,18 +564,26 @@ class BWPrimaryButton extends StatelessWidget {
   /// A leading icon.
   final IconData? icon;
 
+  /// A widget at the start edge (a status badge); the label stays centred.
+  final Widget? leading;
+
+  /// What a screen reader adds after the label.
+  final String? semanticHint;
+
   /// Minimum height; grows with the text size.
   final double height;
 
   @override
   Widget build(BuildContext context) => BWPressable(
     onPressed: onPressed,
+    semanticHint: semanticHint,
     builder: (context, pressed) => BWPressEffect(
       pressed: pressed,
       fades: true,
       child: _ButtonBody(
         label: label,
         icon: icon,
+        leading: leading,
         height: height,
         fill: BW.accentFill,
         foreground: BW.onAccent,

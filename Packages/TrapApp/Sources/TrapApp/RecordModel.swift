@@ -5,7 +5,7 @@ import TrapCore
 import TrapData
 import TrapPlatform
 
-/// The Record and Timer screens' model. Owns the live `RoundSession`, saves after every entry, feeds timer results
+/// The Record screen's model (and the microphone section of Settings). Owns the live `RoundSession`, saves after every entry, feeds timer results
 /// into the round through `TimingFlow`, and keeps the flow and the detector in step (7.0.7 range flow, CLAUDE.md rule 6).
 @MainActor
 @Observable
@@ -63,7 +63,7 @@ final class RecordModel {
         syncGate(force: true)
     }
 
-    /// The call gate line for the Timer tab: "Call gate: 98 dB (athlete call 104 dB)."
+    /// The call gate line in Settings → Microphone: "Call gate: 98 dB (athlete call 104 dB)."
     var gateStatus: String {
         CallGate.status(settings.timer, callLevels: round.callLevel, beep: false)
     }
@@ -205,18 +205,41 @@ final class RecordModel {
     }
 
     /// Tap arming: the scorer taps "12 Seconds" when the athlete is ready; the timer listens for 12 s.
-    /// With the timer off the tap starts it first (on the input chosen on the Timer screen) and listens as soon as
-    /// it runs, so a round needs no visit to the Timer screen (ADR‑030).
+    /// With the timer off the tap starts it first (on the input chosen in Settings) and listens as soon as it runs
+    /// (ADR‑030).
     func armTapped() {
         message = nil
         guard timer.isRunning else {
             armWhenStarted = true
-            if timer.inputs.isEmpty { timer.refreshInputs() }
-            let id = settings.preferredInputID
-            startTimer(input: timer.inputs.first { $0.id == id } ?? .systemDefault)
+            startTimerOnChosenInput()
             return
         }
         command(flow.arm(session, manual: true, running: true, now: clock()))
+    }
+
+    /// Starts the timer on the input chosen in Settings: "Check microphone" there, and "Start timer" on Record with
+    /// automatic arming.
+    func startTimerOnChosenInput() {
+        message = nil
+        if timer.inputs.isEmpty { timer.refreshInputs() }
+        startTimer(input: chosenInput ?? .systemDefault)
+    }
+
+    /// The input picked in Settings, when it is plugged in.
+    private var chosenInput: AudioInput? {
+        let id = settings.preferredInputID
+        return timer.inputs.first { $0.id == id }
+    }
+
+    /// Colour of the microphone in the "12 Seconds" button: the running timer's input, or the one it would start on.
+    var usesExternalMicrophone: Bool {
+        if timer.isRunning { return timer.route.isExternal }
+        return chosenInput?.isExternal ?? timer.inputs.contains(where: \.isExternal)
+    }
+
+    /// Record shows "Start timer": automatic arming has no tap per target, so the timer is started once here.
+    var showsStartTimer: Bool {
+        flow.phase == .off && settings.timing.arming == .auto && session.hasStarted && flow.slot(session) != nil
     }
 
     /// Record shows "12 Seconds": the running timer waits for a tap, or (tap arming) the timer is off and the target
