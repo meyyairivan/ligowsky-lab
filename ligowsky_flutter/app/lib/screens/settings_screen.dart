@@ -664,10 +664,11 @@ class _TimerCard extends StatelessWidget {
         );
         return _Card(
           title: 'Shot timer',
-          footer:
-              'Tuned with an external wireless microphone. Change one value at a time and check on the range. Auto call gate: '
-              'after ${CallGate.warmUp} timed targets it learns your call level and ignores quieter calls, so the next '
-              "shooter's call is not timed.",
+          footer: !TimerTuning.isOffered
+              ? null
+              : 'Tuned with an external wireless microphone. Change one value at a time and check on the range. Auto call gate: '
+                    'after ${CallGate.warmUp} timed targets it learns your call level and ignores quieter calls, so the next '
+                    "shooter's call is not timed.",
           children: [
             LabeledField(
               'Arming',
@@ -679,79 +680,95 @@ class _TimerCard extends StatelessWidget {
                 onChanged: (v) => app.update((s) => s.timing.arming = v),
               ),
             ),
-            stepper('callDb', 'Call threshold', t.callDb, 50, 110, 1, 'dB', (t, v) => t.callDb = v),
-            stepper('shotDb', 'Shot threshold', t.shotDb, 90, 140, 1, 'dB', (t, v) => t.shotDb = v),
-            stepper('echoMs', 'Echo gap', t.echoMs, 50, 400, 10, 'ms', (t, v) => t.echoMs = v),
-            stepper('minCallMs', 'Shortest call', t.minCallMs, 30, 300, 10, 'ms', (t, v) => t.minCallMs = v),
-            stepper('secondWinMs', '2nd shot window', t.secondWinMs, 400, 2000, 50, 'ms', (t, v) => t.secondWinMs = v),
-            stepper('offset', 'Calibration', t.offset, 90, 140, 1, 'dB at full scale', (t, v) => t.offset = v),
-            LabeledField(
-              'Call gate',
-              child: FieldPicker<CallGateMode>(
+            // the tuning rows are hidden in the released app (`TimerTuning`)
+            if (TimerTuning.isOffered) ...[
+              stepper('callDb', 'Call threshold', t.callDb, 50, 110, 1, 'dB', (t, v) => t.callDb = v),
+              stepper('shotDb', 'Shot threshold', t.shotDb, 90, 140, 1, 'dB', (t, v) => t.shotDb = v),
+              stepper('echoMs', 'Echo gap', t.echoMs, 50, 400, 10, 'ms', (t, v) => t.echoMs = v),
+              stepper('minCallMs', 'Shortest call', t.minCallMs, 30, 300, 10, 'ms', (t, v) => t.minCallMs = v),
+              stepper(
+                'secondWinMs',
+                '2nd shot window',
+                t.secondWinMs,
+                400,
+                2000,
+                50,
+                'ms',
+                (t, v) => t.secondWinMs = v,
+              ),
+              stepper('offset', 'Calibration', t.offset, 90, 140, 1, 'dB at full scale', (t, v) => t.offset = v),
+              LabeledField(
                 'Call gate',
-                key: const ValueKey('settings.gateMode'),
-                selection: t.gateMode,
-                options: const [(CallGateMode.auto, 'Auto'), (CallGateMode.fixed, 'Fixed'), (CallGateMode.off, 'Off')],
-                onChanged: (mode) => app.update((s) {
-                  s.timer.gateMode = mode;
-                  // a fixed gate only acts above the call threshold, so it starts 10 dB over it
-                  if (mode == CallGateMode.fixed && s.timer.gateDb == null) s.timer.gateDb = s.timer.callDb + 10;
+                child: FieldPicker<CallGateMode>(
+                  'Call gate',
+                  key: const ValueKey('settings.gateMode'),
+                  selection: t.gateMode,
+                  options: const [
+                    (CallGateMode.auto, 'Auto'),
+                    (CallGateMode.fixed, 'Fixed'),
+                    (CallGateMode.off, 'Off'),
+                  ],
+                  onChanged: (mode) => app.update((s) {
+                    s.timer.gateMode = mode;
+                    // a fixed gate only acts above the call threshold, so it starts 10 dB over it
+                    if (mode == CallGateMode.fixed && s.timer.gateDb == null) s.timer.gateDb = s.timer.callDb + 10;
+                  }),
+                ),
+              ),
+              switch (t.gateMode) {
+                CallGateMode.auto => stepper(
+                  'gateMargin',
+                  'Gate margin',
+                  t.gateMargin,
+                  3,
+                  15,
+                  1,
+                  'dB',
+                  (t, v) => t.gateMargin = v,
+                ),
+                CallGateMode.fixed => stepper(
+                  'gateDb',
+                  'Gate',
+                  t.gateDb ?? t.callDb + 10,
+                  40,
+                  120,
+                  1,
+                  'dB',
+                  (t, v) => t.gateDb = v,
+                ),
+                CallGateMode.off => const SizedBox.shrink(),
+              },
+              LabeledField(
+                'Shot gate',
+                child: FieldPicker<bool>(
+                  'Shot gate',
+                  key: const ValueKey('settings.shotGate'),
+                  selection: t.shotGate,
+                  options: const [(true, 'Auto'), (false, 'Off')],
+                  onChanged: (on) => app.update((s) => s.timer.shotGate = on),
+                ),
+              ),
+              if (t.shotGate)
+                stepper(
+                  'shotGateMargin',
+                  'Shot gate margin',
+                  t.shotGateMargin,
+                  3,
+                  20,
+                  1,
+                  'dB',
+                  (t, v) => t.shotGateMargin = v,
+                ),
+              BWSecondaryButton(
+                key: const ValueKey('settings.resetTimer'),
+                label: 'Reset timer settings',
+                onPressed: () => app.update((s) {
+                  s
+                    ..timer = TimerSettings()
+                    ..timing = TimingPreferences();
                 }),
               ),
-            ),
-            switch (t.gateMode) {
-              CallGateMode.auto => stepper(
-                'gateMargin',
-                'Gate margin',
-                t.gateMargin,
-                3,
-                15,
-                1,
-                'dB',
-                (t, v) => t.gateMargin = v,
-              ),
-              CallGateMode.fixed => stepper(
-                'gateDb',
-                'Gate',
-                t.gateDb ?? t.callDb + 10,
-                40,
-                120,
-                1,
-                'dB',
-                (t, v) => t.gateDb = v,
-              ),
-              CallGateMode.off => const SizedBox.shrink(),
-            },
-            LabeledField(
-              'Shot gate',
-              child: FieldPicker<bool>(
-                'Shot gate',
-                key: const ValueKey('settings.shotGate'),
-                selection: t.shotGate,
-                options: const [(true, 'Auto'), (false, 'Off')],
-                onChanged: (on) => app.update((s) => s.timer.shotGate = on),
-              ),
-            ),
-            if (t.shotGate)
-              stepper(
-                'shotGateMargin',
-                'Shot gate margin',
-                t.shotGateMargin,
-                3,
-                20,
-                1,
-                'dB',
-                (t, v) => t.shotGateMargin = v,
-              ),
-            BWSecondaryButton(
-              key: const ValueKey('settings.resetTimer'),
-              label: 'Reset timer settings',
-              onPressed: () => app.update((s) {
-                s
-                  ..timer = TimerSettings()
-                  ..timing = TimingPreferences();
-              }),
-            ),
+            ],
           ],
         );
       },

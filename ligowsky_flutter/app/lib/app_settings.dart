@@ -195,3 +195,15 @@ abstract final class RoundAudio {
   /// Whether the Timer shows the switch and the timer may save audio.
   static bool get isOffered => debugOverride ?? const bool.fromEnvironment('ROUND_AUDIO');
 }
+
+/// The shot timer's tuning rows in Settings (thresholds, echo gap, shortest call, 2nd shot window, calibration,
+/// call gate, shot gate, reset) are hidden (owner's decision, 20 Dec 2026): Settings shows Arming only. The stored
+/// values keep working as they are. A build made with `--dart-define=TIMER_TUNING=true` still shows the rows, for
+/// the owner's own tuning on the range.
+abstract final class TimerTuning {
+  /// A test's answer in place of the build's.
+  static bool? debugOverride;
+
+  /// Whether Settings shows the tuning rows.
+  static bool get isOffered => debugOverride ?? const bool.fromEnvironment('TIMER_TUNING');
+}

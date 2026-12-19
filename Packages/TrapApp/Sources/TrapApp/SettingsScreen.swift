@@ -251,35 +251,43 @@ private struct TimerSection: View {
                 Text("12 Seconds").tag(TimingPreferences.Arming.tap)
                 Text("Automatic").tag(TimingPreferences.Arming.auto)
             }
-            stepper("Call threshold", s(\.timer.callDb), 50...110, 1, "dB")
-            stepper("Shot threshold", s(\.timer.shotDb), 90...140, 1, "dB")
-            stepper("Echo gap", s(\.timer.echoMs), 50...400, 10, "ms")
-            stepper("Shortest call", s(\.timer.minCallMs), 30...300, 10, "ms")
-            stepper("2nd shot window", s(\.timer.secondWinMs), 400...2000, 50, "ms")
-            stepper("Calibration", s(\.timer.offset), 90...140, 1, "dB at full scale")
-            Picker("Call gate", selection: Binding(get: { app.settings.timer.gateMode }, set: { mode in
-                app.update {
-                    $0.timer.gateMode = mode
-                    // a fixed gate only acts above the call threshold, so it starts 10 dB over it
-                    if mode == .fixed, $0.timer.gateDb == nil { $0.timer.gateDb = $0.timer.callDb + 10 }
-                }
-            })) {
-                Text("Auto").tag(TimerSettings.CallGateMode.auto)
-                Text("Fixed").tag(TimerSettings.CallGateMode.fixed)
-                Text("Off").tag(TimerSettings.CallGateMode.off)
-            }
-            switch app.settings.timer.gateMode {
-            case .auto: stepper("Gate margin", s(\.timer.gateMargin), 3...15, 1, "dB")
-            case .fixed:
-                stepper("Gate", Binding(get: { app.settings.timer.gateDb ?? app.settings.timer.callDb + 10 },
-                                        set: { v in app.update { $0.timer.gateDb = v } }), 40...120, 1, "dB")
-            case .off: EmptyView()
-            }
-            Button("Reset timer settings") { app.update { $0.timer = TimerSettings(); $0.timing = TimingPreferences() } }
+            if TimerTuning.isOffered { tuning(s) }
         } header: { Text("Shot timer") } footer: {
-            Text("Tuned with an external wireless microphone. Change one value at a time and check on the range. "
-                 + "Auto call gate: after \(CallGate.warmUp) timed targets it learns your call level and ignores quieter calls, so the next shooter's call is not timed.")
+            if TimerTuning.isOffered {
+                Text("Tuned with an external wireless microphone. Change one value at a time and check on the range. "
+                     + "Auto call gate: after \(CallGate.warmUp) timed targets it learns your call level and ignores quieter calls, so the next shooter's call is not timed.")
+            }
         }
+    }
+
+    /// The tuning rows, shown only where `TimerTuning.isOffered`.
+    @ViewBuilder
+    private func tuning(_ s: SettingBinding) -> some View {
+        stepper("Call threshold", s(\.timer.callDb), 50...110, 1, "dB")
+        stepper("Shot threshold", s(\.timer.shotDb), 90...140, 1, "dB")
+        stepper("Echo gap", s(\.timer.echoMs), 50...400, 10, "ms")
+        stepper("Shortest call", s(\.timer.minCallMs), 30...300, 10, "ms")
+        stepper("2nd shot window", s(\.timer.secondWinMs), 400...2000, 50, "ms")
+        stepper("Calibration", s(\.timer.offset), 90...140, 1, "dB at full scale")
+        Picker("Call gate", selection: Binding(get: { app.settings.timer.gateMode }, set: { mode in
+            app.update {
+                $0.timer.gateMode = mode
+                // a fixed gate only acts above the call threshold, so it starts 10 dB over it
+                if mode == .fixed, $0.timer.gateDb == nil { $0.timer.gateDb = $0.timer.callDb + 10 }
+            }
+        })) {
+            Text("Auto").tag(TimerSettings.CallGateMode.auto)
+            Text("Fixed").tag(TimerSettings.CallGateMode.fixed)
+            Text("Off").tag(TimerSettings.CallGateMode.off)
+        }
+        switch app.settings.timer.gateMode {
+        case .auto: stepper("Gate margin", s(\.timer.gateMargin), 3...15, 1, "dB")
+        case .fixed:
+            stepper("Gate", Binding(get: { app.settings.timer.gateDb ?? app.settings.timer.callDb + 10 },
+                                    set: { v in app.update { $0.timer.gateDb = v } }), 40...120, 1, "dB")
+        case .off: EmptyView()
+        }
+        Button("Reset timer settings") { app.update { $0.timer = TimerSettings(); $0.timing = TimingPreferences() } }
     }
 
     private func stepper(_ title: String, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ step: Double, _ unit: String) -> some View {

@@ -77,3 +77,18 @@ public enum RoundAudio {
         #endif
     }
 }
+
+/// The shot timer's tuning rows in Settings (thresholds, echo gap, shortest call, 2nd shot window, calibration,
+/// call gate, reset) are hidden (owner's decision, 20 Dec 2026): Settings shows Arming only. The stored values
+/// keep working as they are. A debug build started with the argument `-timerTuning` still shows the rows, for
+/// the owner's own tuning on the range.
+public enum TimerTuning {
+    /// Whether Settings shows the tuning rows.
+    public static var isOffered: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-timerTuning")
+        #else
+        return false
+        #endif
+    }
+}

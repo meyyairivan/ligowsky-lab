@@ -269,7 +269,21 @@ void main() {
       // its value, reset
       expect(control('settings.startSignal'), findsNothing);
       expect(control('settings.arming'), findsOneWidget);
-      for (final s in ['callDb', 'shotDb', 'echoMs', 'minCallMs', 'secondWinMs', 'offset', 'gateMargin']) {
+      // the tuning rows are hidden in the released app (owner, 20 Dec 2026); the owner's tuning build shows them
+      const tuning = ['callDb', 'shotDb', 'echoMs', 'minCallMs', 'secondWinMs', 'offset', 'gateMargin'];
+      for (final s in tuning) {
+        expect(control('settings.$s.plus'), findsNothing, reason: s);
+      }
+      for (final s in ['gateMode', 'shotGate', 'resetTimer']) {
+        expect(control('settings.$s'), findsNothing, reason: s);
+      }
+      TimerTuning.debugOverride = true;
+      addTearDown(() => TimerTuning.debugOverride = null);
+      // a real change and its way back, so the card is built again with the rows
+      app.update((s) => s.timer.callDb += 1);
+      app.update((s) => s.timer.callDb -= 1);
+      await tester.pumpAndSettle();
+      for (final s in tuning) {
         expect(control('settings.$s.plus'), findsOneWidget, reason: s);
       }
       final call = app.settings.timer.callDb;
