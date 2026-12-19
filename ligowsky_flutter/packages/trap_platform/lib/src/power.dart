@@ -170,12 +170,10 @@ class PowerMonitor extends ChangeNotifier {
       return const PowerAdvice.conserve('The phone is hot. The level meter updates less often until it cools.');
     }
     if (lowPower) {
-      return const PowerAdvice.conserve(
-        'Battery saver is on. The level meter updates less often; round audio is off by default.',
-      );
+      return const PowerAdvice.conserve('Battery saver is on. The level meter updates less often.');
     }
     if (!charging && level >= 0 && level < 0.20) {
-      return const PowerAdvice.conserve('Battery under 20 %. Round audio is off by default.');
+      return const PowerAdvice.conserve('Battery under 20 %. The level meter updates less often.');
     }
     return PowerAdvice.normal;
   }

@@ -498,7 +498,7 @@ enum LegalDocument: String, Identifiable {
                 "No account is needed. The app opens without one, and a name and photo for your scorecard are optional (Settings → Profile).",
                 "Account (optional): your name, email and mobile number are stored on this device only. Your password is never stored; only a salted hash is kept in the device Keychain, which is not synced or backed up to other devices.",
                 "Athlete details (all optional, with an account): country, date of birth, shooter category, national shooter ID, ISSF ID, arms license number and type, weapon type, make, model and manufacturing details (which may include a serial number). They are stored on this device only and are never uploaded.",
-                "Rounds, settings and round audio stay on the device and leave it only when you share or export a file yourself.",
+                "Rounds and settings stay on the device and leave it only when you share or export a file yourself. The app does not save audio.",
                 "Microphone: used only while the shot timer runs. Location: used only for the optional weather fill; the rounded position is sent once to Open-Meteo and not stored.",
                 "Deleting: Settings → Account → Delete account removes the account and its details from this device. Settings → Erase all data removes everything the app has stored. Deleting the app does the same.",
                 "Questions: ligowskylab@meyyairivan.com"

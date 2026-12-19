@@ -54,6 +54,9 @@ final class ScriptedTimer implements ShotTimerControlling {
   /// The name the last start was given.
   String? sessionName;
 
+  /// Whether the last start asked for the audio to be saved.
+  bool? startedWithRecord;
+
   @override
   Future<void> start({
     AudioInput input = AudioInput.systemDefault,
@@ -61,6 +64,7 @@ final class ScriptedTimer implements ShotTimerControlling {
     String sessionName = '',
   }) async {
     isRunning = true;
+    startedWithRecord = record;
     this.sessionName = sessionName;
     onEvent?.call(TimerStarted(route: route, sampleRate: sampleRate));
   }

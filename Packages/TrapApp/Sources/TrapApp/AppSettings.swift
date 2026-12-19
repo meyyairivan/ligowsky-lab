@@ -26,7 +26,7 @@ public struct AppSettings: Equatable, Codable, Sendable {
     public var weatherAutoFill = true
     /// The quiet reminder for a round left unfinished (ADR-011).
     public var unfinishedReminder = true
-    /// Record round audio while timing (off by default when the battery is low).
+    /// Record round audio while timing. Used only where `RoundAudio.isOffered`; the released app never saves audio.
     public var roundAudio = false
     /// The input the shooter picked; "" is System default (DJI receiver first).
     public var preferredInputID = ""
@@ -62,4 +62,18 @@ enum AppState {
     static let sectionKey = "state.section"
     /// The version whose "What's new" was last shown, or kept on a fresh install (ADR-022). Erase all data keeps it.
     static let whatsNewSeenKey = "state.whatsNewSeen"
+}
+
+/// Round audio, the switch that saves what the microphone hears, is hidden (owner's decision, 19 Dec 2026): the
+/// released app has no such switch and never saves audio, whatever an older version stored in the settings.
+/// A debug build started with the argument `-roundAudio` still offers it, for the owner's own detector recordings.
+public enum RoundAudio {
+    /// Whether the Timer shows the switch and the timer may save audio.
+    public static var isOffered: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("-roundAudio")
+        #else
+        return false
+        #endif
+    }
 }

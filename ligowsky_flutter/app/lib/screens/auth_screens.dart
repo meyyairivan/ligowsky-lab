@@ -1223,7 +1223,7 @@ enum LegalDocument {
       ('Athlete details (all optional, with an account): country, date of birth, shooter category, national shooter '
           'ID, ISSF ID, arms license number and type, weapon type, make, model and manufacturing details (which may '
           'include a serial number). They are stored on this device only and are never uploaded.'),
-      'Rounds, settings and round audio stay on the device and leave it only when you share or export a file yourself.',
+      'Rounds and settings stay on the device and leave it only when you share or export a file yourself. The app does not save audio.',
       ('Microphone: used only while the shot timer runs. Location: used only for the optional weather fill; the '
           'rounded position is sent once to Open-Meteo and not stored.'),
       ('Deleting: Settings → Account → Delete account removes the account and its details from this device. Settings '

@@ -41,10 +41,13 @@ struct TimerScreen: View {
                     LevelMeter(voice: timer.voiceDb, peak: timer.peakDb, callDb: timer.settings.callDb, shotDb: timer.settings.shotDb)
                 }
                 Text(model.gateStatus).font(BWFont.note).foregroundStyle(BW.textSecondary)
-                Toggle("Round audio", isOn: Binding(get: { app.settings.roundAudio }, set: { v in app.update { $0.roundAudio = v } }))
-                    .disabled(timer.isRunning)
-                if timer.lastRecordingURL != nil, let url = timer.recordingToShareIfPresent {
-                    ShareLink(item: url) { Label("Share round audio", systemImage: "square.and.arrow.up") }
+                // hidden in the released app, which never saves audio (`RoundAudio`)
+                if RoundAudio.isOffered {
+                    Toggle("Round audio", isOn: Binding(get: { app.settings.roundAudio }, set: { v in app.update { $0.roundAudio = v } }))
+                        .disabled(timer.isRunning)
+                    if timer.lastRecordingURL != nil, let url = timer.recordingToShareIfPresent {
+                        ShareLink(item: url) { Label("Share round audio", systemImage: "square.and.arrow.up") }
+                    }
                 }
             }
             .bwCard()

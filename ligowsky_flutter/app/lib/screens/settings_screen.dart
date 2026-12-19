@@ -910,9 +910,11 @@ class _DataCardState extends State<DataCard> {
           Layout.gapSmall,
           if (r != null) ...[
             ValueRow('Rounds store', StorageReport.text(r.storeBytes)),
-            ValueRow('Round audio', '${r.recordingsCount} files · ${StorageReport.text(r.recordingsBytes)}'),
+            // the app no longer saves audio (`RoundAudio`): the line and the note are for files an older version left
+            if (r.recordingsCount > 0 || RoundAudio.isOffered)
+              ValueRow('Round audio', '${r.recordingsCount} files · ${StorageReport.text(r.recordingsBytes)}'),
             if (r.freeBytes != null) ValueRow('Free on this device', StorageReport.text(r.freeBytes!)),
-            if (r.lowOnSpace)
+            if (r.lowOnSpace && (r.recordingsCount > 0 || RoundAudio.isOffered))
               Text(
                 'Space is low. Delete old round audio or move it to your files.',
                 style: BWFont.note.copyWith(color: bw.warning.foreground),

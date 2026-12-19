@@ -570,10 +570,9 @@ void main() {
       // the Timer
       await openSection(tester, AppSection.timer);
       expect(controls(), contains('Stop timer'));
-      // while timing the input and the round audio are fixed: they are read, and read as off
+      // while timing the input is fixed: it is read, and read as off; Round audio is hidden (the app saves no audio)
       expect(find.bySemanticsLabel('Input'), findsOneWidget);
-      expect(find.bySemanticsLabel('Round audio'), findsOneWidget);
-      expect(controls(), isNot(contains('Round audio')));
+      expect(find.bySemanticsLabel('Round audio'), findsNothing);
       expect(find.bySemanticsLabel('Enter result. First shot 0.612 seconds, second 1.034'), findsOneWidget);
       expect(find.bySemanticsLabel('Voice level 104 decibels'), findsOneWidget);
       expect(find.bySemanticsLabel('Peak level 131 decibels'), findsOneWidget);
@@ -581,7 +580,7 @@ void main() {
       expect(find.bySemanticsLabel(RegExp('shot with no call before it', caseSensitive: false)), findsOneWidget);
       await m.stopTimer();
       await tester.pumpAndSettle();
-      expect(controls(), containsAll(['Start timer', 'Input, System default (DJI Mic Mini 2)', 'Round audio']));
+      expect(controls(), containsAll(['Start timer', 'Input, System default (DJI Mic Mini 2)']));
       expect(find.bySemanticsLabel('Timer off. First shot 0.612 seconds, second 1.034'), findsOneWidget);
       handle.dispose();
     });
@@ -636,10 +635,31 @@ void main() {
       await tester.pumpAndSettle();
       expect(app.settings.preferredInputID, '3');
       expect(AppSettings.load(app.defaults).preferredInputID, '3', reason: 'saved');
-      await tester.tap(control('timer.roundAudio'));
-      await tester.pump();
-      expect(app.settings.roundAudio, isTrue);
       expect(timer.isRunning, isFalse);
+    });
+
+    testWidgets('Round audio is hidden: no switch, and the timer saves no audio even where the setting was on', (
+      tester,
+    ) async {
+      final (app, timer, _, _) = await emptyApp();
+      expect(AppSettings().roundAudio, isFalse, reason: 'off by default');
+      app.update((s) => s.roundAudio = true); // as an older version may have left it
+      await startRound(app.record);
+      await pumpApp(tester, app, section: AppSection.timer);
+      expect(control('timer.roundAudio'), findsNothing);
+      expect(find.text('Round audio'), findsNothing);
+      expect(control('timer.shareAudio'), findsNothing);
+      await app.record.startTimer(input: AudioInput.systemDefault);
+      expect(timer.isRunning, isTrue);
+      expect(timer.startedWithRecord, isFalse, reason: 'started with saving off');
+      await app.record.stopTimer();
+
+      // a build made for the owner's own recordings still has the switch
+      RoundAudio.debugOverride = true;
+      addTearDown(() => RoundAudio.debugOverride = null);
+      await pumpApp(tester, app, section: AppSection.timer);
+      await tester.pumpAndSettle();
+      expect(control('timer.roundAudio'), findsOneWidget);
     });
 
     testWidgets('a store that could not open is said in a line, and the app still records', (tester) async {

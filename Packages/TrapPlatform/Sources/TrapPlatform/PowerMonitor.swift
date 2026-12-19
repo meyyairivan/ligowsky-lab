@@ -64,8 +64,8 @@ public final class PowerMonitor {
         let charging = state == .charging || state == .full
         if !charging, level >= 0, level < 0.10 { return .critical("Battery under 10 %. Plug in, or expect timing to stop when the device shuts down.") }
         if thermal == .serious { return .conserve("The device is hot. The level meter updates less often until it cools.") }
-        if lowPower { return .conserve("Low Power Mode is on. The level meter updates less often; round audio is off by default.") }
-        if !charging, level >= 0, level < 0.20 { return .conserve("Battery under 20 %. Round audio is off by default.") }
+        if lowPower { return .conserve("Low Power Mode is on. The level meter updates less often.") }
+        if !charging, level >= 0, level < 0.20 { return .conserve("Battery under 20 %. The level meter updates less often.") }
         return .normal
     }
 }

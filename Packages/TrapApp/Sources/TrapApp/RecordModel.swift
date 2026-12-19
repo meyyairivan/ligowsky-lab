@@ -195,7 +195,7 @@ final class RecordModel {
     func startTimer(input: AudioInput) {
         stoppedInBackground = false
         rejected = [:]
-        timer.start(input: input, record: settings.roundAudio, sessionName: round.displayTitle.isEmpty ? "round" : round.displayTitle)
+        timer.start(input: input, record: RoundAudio.isOffered && settings.roundAudio, sessionName: round.displayTitle.isEmpty ? "round" : round.displayTitle)
     }
 
     func stopTimer() {

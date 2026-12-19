@@ -114,7 +114,7 @@ final class AppSettings {
   /// The quiet reminder for a round left unfinished (ADR-011).
   bool unfinishedReminder = true;
 
-  /// Record round audio while timing.
+  /// Record round audio while timing. Used only where [RoundAudio.isOffered]; the released app never saves audio.
   bool roundAudio = false;
 
   /// The input the shooter picked; "" is System default (DJI receiver first).
@@ -183,4 +183,15 @@ abstract final class AppState {
 
   /// The version whose "What's new" this install has seen (phase P2). Not personal data: Erase all data keeps it.
   static const whatsNewSeenKey = 'state.whatsNewSeen';
+}
+
+/// Round audio, the switch that saves what the microphone hears, is hidden (owner's decision, 19 Dec 2026): the
+/// released app has no such switch and never saves audio, whatever an older version stored in the settings.
+/// A build made with `--dart-define=ROUND_AUDIO=true` still offers it, for the owner's own detector recordings.
+abstract final class RoundAudio {
+  /// A test's answer in place of the build's.
+  static bool? debugOverride;
+
+  /// Whether the Timer shows the switch and the timer may save audio.
+  static bool get isOffered => debugOverride ?? const bool.fromEnvironment('ROUND_AUDIO');
 }

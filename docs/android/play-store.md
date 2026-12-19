@@ -196,7 +196,7 @@ from the facts in the "Why" column.
 | Processed ephemerally? | Yes | We keep no copy; only the weather that comes back is saved with the round, on the device |
 | Required or optional? | Optional | It is sent only when the shooter allows location; everything works without it |
 | Purpose (collected and shared) | App functionality | To fill in the range weather |
-| Every other data type | Not collected, not shared | Rounds, round audio, the profile and the account's details stay on the device; no analytics, no ads, no crash SDK |
+| Every other data type | Not collected, not shared | Rounds, the profile and the account's details stay on the device; audio is not saved; no analytics, no ads, no crash SDK |
 
 Expected on the store page: "This app may share these data types with third parties: Location" and "This app may
 collect these data types: Location".

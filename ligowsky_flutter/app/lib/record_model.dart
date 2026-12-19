@@ -405,7 +405,11 @@ class RecordModel extends ChangeNotifier {
     _error = null;
     notifyListeners();
     final title = round.displayTitle;
-    await timer.start(input: input, record: _settings.roundAudio, sessionName: title.isEmpty ? 'round' : title);
+    await timer.start(
+      input: input,
+      record: RoundAudio.isOffered && _settings.roundAudio,
+      sessionName: title.isEmpty ? 'round' : title,
+    );
     notifyListeners();
   }
 

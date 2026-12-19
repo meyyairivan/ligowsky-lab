@@ -324,9 +324,13 @@ private struct DataSection: View {
     var body: some View {
         Section {
             LabeledContent("Rounds store", value: StorageReport.text(report.storeBytes))
-            LabeledContent("Round audio", value: "\(report.recordingsCount) files · " + StorageReport.text(report.recordingsBytes))
+            // the app no longer saves audio (`RoundAudio`): the line and the note are for files an older version left
+            let hasAudio = report.recordingsCount > 0 || RoundAudio.isOffered
+            if hasAudio {
+                LabeledContent("Round audio", value: "\(report.recordingsCount) files · " + StorageReport.text(report.recordingsBytes))
+            }
             if let free = report.freeBytes { LabeledContent("Free on this device", value: StorageReport.text(free)) }
-            if report.lowOnSpace {
+            if report.lowOnSpace, hasAudio {
                 Text("Space is low. Delete old round audio or move it to Files.").font(BWFont.note).foregroundStyle(BW.warning.foreground)
             }
             if !recordings.isEmpty {

@@ -301,9 +301,10 @@ void main() {
       await tapControl(tester, 'settings.unfinishedReminder');
       expect(app.settings.unfinishedReminder, isFalse);
       // Data and About
-      for (final t in ['Rounds store', 'Round audio', 'Free on this device']) {
+      for (final t in ['Rounds store', 'Free on this device']) {
         expect(find.text(t), findsOneWidget, reason: t);
       }
+      expect(find.text('Round audio'), findsNothing, reason: 'the app saves no audio, and none is on the phone');
       for (final k in [
         'data.backup',
         'data.csv',
@@ -527,10 +528,7 @@ void main() {
     expect(control('timer.power'), findsNothing);
     power.update(level: 0.5, state: BatteryState.unplugged, lowPower: true);
     await tester.pumpAndSettle();
-    expect(
-      find.text('Battery saver is on. The level meter updates less often; round audio is off by default.'),
-      findsOneWidget,
-    );
+    expect(find.text('Battery saver is on. The level meter updates less often.'), findsOneWidget);
     power.update(lowPower: false, level: 0.05);
     await tester.pumpAndSettle();
     expect(find.textContaining('Battery under 10 %'), findsOneWidget);

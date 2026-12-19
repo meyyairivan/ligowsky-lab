@@ -31,13 +31,13 @@ sees your IP address. We never receive either (see Location below).
   account from the device. It cannot be undone; make a backup first if you want to keep your rounds. Deleting the
   app removes everything too.
 
-- **Rounds, settings and round audio** stay on your iPhone or iPad. They leave it only when you share or export a file
-  yourself (scorecard, CSV, backup, round audio, diagnostics).
+- **Rounds and settings** stay on your iPhone or iPad. They leave it only when you share or export a file
+  yourself (scorecard, CSV, backup, diagnostics).
 - **Microphone**: LIGOWSKY LAB uses an external wireless microphone worn by the athlete, or the device's built-in
   microphone, solely while the timer is running, to detect the athlete's call and gunshots for call-to-shot timing.
-  Audio is processed in real time in memory on the device and is never uploaded; nothing is saved unless the athlete
-  turns on the optional "Round audio" switch, which saves audio on the device only. The saved file is in the app's
-  folder, which you can see in the Files app.
+  Audio is processed in real time in memory on the device, is never uploaded and is not saved. Audio files that an
+  earlier version saved with its "Round audio" switch stay in the app's folder, which you can see in the Files app,
+  until you delete them (Settings → Data, or Erase all data).
 - **Location**: used only when you tap Weather, or when automatic weather fill is on and a new round is opened. The
   latitude and longitude, rounded to two decimal places (about 1 km), are sent once to Open‑Meteo (open-meteo.com) to get the current
   temperature, humidity, sky and wind. Open‑Meteo also sees your IP address, as any web server does. Nothing else is

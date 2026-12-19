@@ -9,6 +9,7 @@ import 'package:trap_core/trap_core.dart';
 import 'package:trap_design/trap_design.dart';
 
 import '../app_model.dart';
+import '../app_settings.dart';
 import '../library_actions.dart';
 import '../record_model.dart';
 import '../timing_flow.dart';
@@ -133,21 +134,23 @@ class _TimerScreenState extends State<TimerScreen> {
                   Layout.gapSmall,
                   Text(model.gateStatus, style: BWFont.note.copyWith(color: bw.textSecondary)),
                   Text(model.shotGateStatus, style: BWFont.note.copyWith(color: bw.textSecondary)),
-                  MergeSemantics(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text('Round audio', style: BWFont.body.copyWith(color: bw.text)),
-                        ),
-                        Switch(
-                          key: const ValueKey('timer.roundAudio'),
-                          value: app.settings.roundAudio,
-                          onChanged: timer.isRunning ? null : (v) => app.update((s) => s.roundAudio = v),
-                        ),
-                      ],
+                  // hidden in the released app, which never saves audio (`RoundAudio`)
+                  if (RoundAudio.isOffered)
+                    MergeSemantics(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text('Round audio', style: BWFont.body.copyWith(color: bw.text)),
+                          ),
+                          Switch(
+                            key: const ValueKey('timer.roundAudio'),
+                            value: app.settings.roundAudio,
+                            onChanged: timer.isRunning ? null : (v) => app.update((s) => s.roundAudio = v),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  if (timer.lastRecordingPath != null)
+                  if (RoundAudio.isOffered && timer.lastRecordingPath != null)
                     if (timer.recordingToShare() case final path?) ...[
                       Layout.gapSmall,
                       ShareActionButton(
