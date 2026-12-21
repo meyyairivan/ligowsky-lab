@@ -13,6 +13,7 @@
 		7A11AC1F0000000000000C0E /* ScreenTourUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11AC1F0000000000000C0D /* ScreenTourUITests.swift */; };
 		7A11AC1F0000000000000C1E /* StoreScreenshotsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11AC1F0000000000000C1D /* StoreScreenshotsUITests.swift */; };
 		7A11AC1F0000000000000C2E /* RoundsLayoutUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11AC1F0000000000000C2D /* RoundsLayoutUITests.swift */; };
+		7A11AC1F0000000000000C3E /* ThreeRoundsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A11AC1F0000000000000C3D /* ThreeRoundsUITests.swift */; };
 		D7E79F1CB89CC573FF298988 /* LIGOWSKYApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60792BEF2E5DEB86C489F487 /* LIGOWSKYApp.swift */; };
 		DCB5039E1B8D057334E9C8BE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 32BB636196F91ED59D7A4919 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
@@ -36,6 +37,7 @@
 		7A11AC1F0000000000000C0D /* ScreenTourUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTourUITests.swift; sourceTree = "<group>"; };
 		7A11AC1F0000000000000C1D /* StoreScreenshotsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshotsUITests.swift; sourceTree = "<group>"; };
 		7A11AC1F0000000000000C2D /* RoundsLayoutUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundsLayoutUITests.swift; sourceTree = "<group>"; };
+		7A11AC1F0000000000000C3D /* ThreeRoundsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreeRoundsUITests.swift; sourceTree = "<group>"; };
 		D2A57DC1D883FD21FB995169 /* LIGOWSKY.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LIGOWSKY.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -65,6 +67,7 @@
 				7A11AC1F0000000000000C0D /* ScreenTourUITests.swift */,
 				7A11AC1F0000000000000C1D /* StoreScreenshotsUITests.swift */,
 				7A11AC1F0000000000000C2D /* RoundsLayoutUITests.swift */,
+				7A11AC1F0000000000000C3D /* ThreeRoundsUITests.swift */,
 			);
 			path = LIGOWSKYUITests;
 			sourceTree = "<group>";
@@ -199,6 +202,7 @@
 				7A11AC1F0000000000000C0E /* ScreenTourUITests.swift in Sources */,
 				7A11AC1F0000000000000C1E /* StoreScreenshotsUITests.swift in Sources */,
 				7A11AC1F0000000000000C2E /* RoundsLayoutUITests.swift in Sources */,
+				7A11AC1F0000000000000C3E /* ThreeRoundsUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
