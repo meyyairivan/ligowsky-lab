@@ -116,10 +116,10 @@ void main() {
     print('${table}Swift tests of TrapAppTests $swiftCount, Dart twins $dartCount; none left for a later phase');
   });
 
-  test('RecordFlowTests has its thirteen tests, and AuthRulesTests its twenty', () {
+  test('RecordFlowTests has its fourteen tests, and AuthRulesTests its twenty', () {
     final record = swiftTestsByClass(File('$swiftTests/RecordFlowTests.swift').readAsStringSync());
-    expect(record['RecordFlowTests'], hasLength(13));
-    expect("test('test".allMatches(File('test/record_flow_test.dart').readAsStringSync()).length, 13);
+    expect(record['RecordFlowTests'], hasLength(14));
+    expect("test('test".allMatches(File('test/record_flow_test.dart').readAsStringSync()).length, 14);
     final auth = swiftTestsByClass(File('$swiftTests/AuthAndHomeTests.swift').readAsStringSync());
     expect(auth['AuthRulesTests'], hasLength(20));
     expect(auth['HomeStatsTests'], hasLength(2));

@@ -258,13 +258,10 @@ void main() {
       }
       await type(tester, 'settings.gun', 'Over-under 12 gauge');
       expect(app.settings.profile.weapon, 'Over-under 12 gauge');
-      // New rounds
-      await tapControl(tester, 'settings.scheme');
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Scheme 7').last);
-      await tester.pumpAndSettle();
-      expect(app.settings.defaultScheme, 7);
-      expect(control('settings.type'), findsOneWidget);
+      // New rounds is hidden (owner, 21 Dec 2026): scheme and type are set on Record, in Range data
+      expect(find.text('New rounds'), findsNothing);
+      expect(control('settings.scheme'), findsNothing);
+      expect(control('settings.type'), findsNothing);
       // Shot timer: one picker (no start signal: there is no beep start, ADR-036), six steppers, the gate and
       // its value, reset
       expect(control('settings.startSignal'), findsNothing);

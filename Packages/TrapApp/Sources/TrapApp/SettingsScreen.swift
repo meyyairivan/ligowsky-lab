@@ -23,7 +23,6 @@ struct SettingsScreen: View {
             ProfileSection()
             AccountSection(flow: $accountFlow)
             ShooterSection()
-            NewRoundSection()
             MicrophoneSection()
             TimerSection()
             if BreakSettingsSection.isOffered { BreakSection() }
@@ -221,22 +220,6 @@ private struct EraseSection: View {
             busy = false
             error = e
             if e == nil { section = AppSection.home.rawValue }
-        }
-    }
-}
-
-@MainActor
-private struct NewRoundSection: View {
-    @Environment(AppModel.self) private var app
-    var body: some View {
-        let s = SettingBinding(app: app)
-        Section("New rounds") {
-            Picker("Scheme", selection: s(\.defaultScheme)) {
-                ForEach(Array(Schemes.numbers), id: \.self) { Text("Scheme \($0)").tag($0) }
-            }
-            Picker("Type", selection: s(\.defaultType)) {
-                Text("Training").tag("Training"); Text("Competition").tag("Competition")
-            }
         }
     }
 }

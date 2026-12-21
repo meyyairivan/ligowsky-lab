@@ -51,6 +51,25 @@ final class RecordFlowTests: XCTestCase {
         m.updateSetup { r in r.place = "Al Ain"; r.field = 2; r.sky = "sun"; r.temperature = 31; r.humidity = 40 }
     }
 
+    /// Owner's decision, 21 Dec 2026: Settings has no "New rounds" section; a new round starts like the one before it.
+    func testANewRoundTakesTheSchemeAndTypeOfTheRoundBeforeIt() {
+        let repo = InMemoryRoundRepository()
+        let (m, _, d) = makeModel(repo: repo)
+        XCTAssertEqual(m.round.scheme, Schemes.defaultScheme)     // no round yet
+        XCTAssertEqual(m.round.type, "Training")
+        m.newRound()
+        m.updateSetup { $0.scheme = 7; $0.type = "Competition" }
+        m.newRound()
+        XCTAssertEqual(m.round.scheme, 7)
+        XCTAssertEqual(m.round.type, "Competition")
+        // a saved Settings value is ignored
+        var s = AppSettings(); s.defaultScheme = 4; s.defaultType = "Training"
+        d.removeObject(forKey: AppState.currentRoundKey)
+        let next = RecordModel(repository: repo, timer: ScriptedTimer(), settings: s, defaults: d)
+        XCTAssertEqual(next.round.scheme, 7)
+        XCTAssertEqual(next.round.type, "Competition")
+    }
+
     func testStartNeedsTheRangeData() {
         let (m, _, _) = makeModel()
         m.start()

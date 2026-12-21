@@ -102,10 +102,11 @@ final class AppSettings {
   /// Break-distance model.
   BreakSettings breakDistance = BreakSettings();
 
-  /// Scheme for new rounds.
+  /// Not used since 21 Dec 2026: a new round takes the scheme of the round before it (RecordModel). Kept so a
+  /// saved settings file still reads and writes the same keys.
   int defaultScheme = Schemes.defaultScheme;
 
-  /// Round type for new rounds ("Training" or "Competition").
+  /// Not used since 21 Dec 2026, as [defaultScheme]: a new round takes the type of the round before it.
   String defaultType = 'Training';
 
   /// Fill the conditions from the weather service when a round is opened (never on a metered connection).

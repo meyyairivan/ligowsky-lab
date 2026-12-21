@@ -1,4 +1,4 @@
-// Twin of Packages/TrapApp/Tests/TrapAppTests/RecordFlowTests.swift: the same thirteen tests under the same names
+// Twin of Packages/TrapApp/Tests/TrapAppTests/RecordFlowTests.swift: the same fourteen tests under the same names
 // (test/gate_test.dart checks the names against the Swift file).
 
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +11,21 @@ import 'package:trap_data/trap_data.dart';
 import 'support/scripted_timer.dart';
 
 void main() {
+  // Owner's decision, 21 Dec 2026: Settings has no "New rounds" card; a new round starts like the one before it.
+  test('testANewRoundTakesTheSchemeAndTypeOfTheRoundBeforeIt', () async {
+    final (m, _, _) = await makeModel();
+    expect(m.round.scheme, Schemes.defaultScheme); // no round yet
+    expect(m.round.type, 'Training');
+    await m.newRound();
+    await m.updateSetup((r) {
+      r.scheme = 7;
+      r.type = 'Competition';
+    });
+    await m.newRound();
+    expect(m.round.scheme, 7);
+    expect(m.round.type, 'Competition');
+  });
+
   test('testStartNeedsTheRangeData', () async {
     final (m, _, _) = await makeModel();
     await m.start();

@@ -1,4 +1,4 @@
-// Port of Packages/TrapApp/Sources/TrapApp/SettingsScreen.swift: Profile, Gun and ammunition, New rounds, Shot
+// Port of Packages/TrapApp/Sources/TrapApp/SettingsScreen.swift: Profile, Gun and ammunition, Shot
 // timer, Break distance, Weather and reminders, Data, Erase, About, and the hidden debug screen.
 //
 // ADR-021 (26 Nov 2026): Profile holds the optional name and photo, kept on this phone, and Erase all data removes
@@ -56,7 +56,6 @@ class SettingsScreen extends StatelessWidget {
           const _ProfileCard(),
           const _AccountCard(),
           const _ShooterCard(),
-          const _NewRoundCard(),
           const MicrophoneCard(),
           const _TimerCard(),
           // hidden from Settings in the released app (`BreakSettingsCard`)
@@ -588,45 +587,6 @@ class _ShooterCard extends StatelessWidget {
           children: [
             field('gun', 'Gun', p.weapon, (p, v) => p.weapon = v),
             field('ammo', 'Ammunition', p.ammo, (p, v) => p.ammo = v),
-          ],
-        );
-      },
-    );
-  }
-}
-
-// MARK: New rounds
-
-class _NewRoundCard extends StatelessWidget {
-  const _NewRoundCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return _OnApp(
-      builder: (context, app) {
-        return _Card(
-          title: 'New rounds',
-          children: [
-            LabeledField(
-              'Scheme',
-              child: FieldPicker<int>(
-                'Scheme',
-                key: const ValueKey('settings.scheme'),
-                selection: app.settings.defaultScheme,
-                options: [for (final n in Schemes.numbers) (n, 'Scheme $n')],
-                onChanged: (v) => app.update((s) => s.defaultScheme = v),
-              ),
-            ),
-            LabeledField(
-              'Type',
-              child: FieldPicker<String>(
-                'Type',
-                key: const ValueKey('settings.type'),
-                selection: app.settings.defaultType,
-                options: const [('Training', 'Training'), ('Competition', 'Competition')],
-                onChanged: (v) => app.update((s) => s.defaultType = v),
-              ),
-            ),
           ],
         );
       },

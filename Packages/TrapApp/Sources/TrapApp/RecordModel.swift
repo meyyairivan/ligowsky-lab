@@ -75,7 +75,8 @@ final class RecordModel {
         if force || s != timer.settings { timer.apply(s) }
     }
 
-    /// Starts a new round with the profile's defaults. The unfinished one stays saved in Rounds.
+    /// Starts a new round with the profile's gun and ammunition and the last round's scheme and type. The unfinished
+    /// one stays saved in Rounds.
     func newRound() {
         session = RoundSession(round: freshRound())
         readout = nil; message = nil; error = nil
@@ -105,9 +106,21 @@ final class RecordModel {
         var r = (try? repository.makeRound(now: Date(), shooter: settings.profile.name)) ?? Round.new()
         r.shooter = settings.profile.name
         r.weapon = settings.profile.weapon; r.ammo = settings.profile.ammo
-        r.scheme = settings.defaultScheme; r.type = settings.defaultType
+        let last = lastSetup()
+        r.scheme = last.scheme; r.type = last.type
         r.appVersion = AppInfo.version
         return r
+    }
+
+    /// Scheme and type for a new round: those of the newest round in the store, so a new round starts like the one
+    /// before it (owner's decision, 21 Dec 2026; Settings no longer has a "New rounds" section). With no round yet,
+    /// or a value a new round cannot take, the scheme is `Schemes.defaultScheme` and the type "Training".
+    private func lastSetup() -> (scheme: Int, type: String) {
+        var setup = (scheme: Schemes.defaultScheme, type: "Training")
+        guard let last = (try? repository.summaries(filter: RoundFilter(), limit: 1, offset: 0))?.first else { return setup }
+        if Schemes.numbers.contains(last.scheme) { setup.scheme = last.scheme }
+        if ["Training", "Competition"].contains(last.type) { setup.type = last.type }
+        return setup
     }
 
     // MARK: setup

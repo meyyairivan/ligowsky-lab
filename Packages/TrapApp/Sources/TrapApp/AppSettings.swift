@@ -18,9 +18,10 @@ public struct AppSettings: Equatable, Codable, Sendable {
     public var timer = TimerSettings()
     public var timing = TimingPreferences()
     public var breakDistance = BreakSettings()
-    /// Scheme for new rounds.
+    /// Not used since 21 Dec 2026: a new round takes the scheme of the round before it (`RecordModel`). Kept so a
+    /// saved settings file still reads and writes the same keys.
     public var defaultScheme = Schemes.defaultScheme
-    /// Round type for new rounds ("Training" or "Competition").
+    /// Not used since 21 Dec 2026, as `defaultScheme`: a new round takes the type of the round before it.
     public var defaultType = "Training"
     /// Fill the conditions from the weather service when a round is opened (never on Low Data Mode).
     public var weatherAutoFill = true

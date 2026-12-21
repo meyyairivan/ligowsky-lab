@@ -255,12 +255,24 @@ class RecordModel extends ChangeNotifier {
     } on Object {
       r = Round.create();
     }
+    // Scheme and type are those of the newest round in the store, so a new round starts like the one before it
+    // (owner's decision, 21 Dec 2026; Settings no longer has a "New rounds" card). With no round yet, or a value a
+    // new round cannot take, the scheme is Schemes.defaultScheme and the type "Training".
+    RoundSummary? last;
+    try {
+      final rows = await repository.fetchSummaries(limit: 1);
+      last = rows.isEmpty ? null : rows.first;
+    } on Object {
+      last = null;
+    }
+    final scheme = last != null && Schemes.isValid(last.scheme) ? last.scheme : Schemes.defaultScheme;
+    final type = last != null && const ['Training', 'Competition'].contains(last.type) ? last.type : 'Training';
     return r
       ..shooter = settings.profile.name
       ..weapon = settings.profile.weapon
       ..ammo = settings.profile.ammo
-      ..scheme = settings.defaultScheme
-      ..type = settings.defaultType
+      ..scheme = scheme
+      ..type = type
       ..appVersion = AppInfo.version;
   }
 
