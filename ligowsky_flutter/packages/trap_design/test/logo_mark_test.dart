@@ -107,7 +107,7 @@ void main() {
 
     test('Reduce Motion: the whole mark and caption fade in, stay and fade out, nothing moves', () {
       expect(LogoIntroTimeline.length(reduceMotion: true), const Duration(milliseconds: 1600));
-      for (final ms in [0, 150, 300, 800, 1300, 1450, 1600]) {
+      for (final ms in [0, 149, 300, 800, 1300, 1450, 1600]) {
         final f = at(ms, reduce: true);
         expect([f.loop, f.flight, f.crosshair, f.scale], [1, 1, 1, 1], reason: '$ms ms');
         expect(f.burst, 0);
@@ -159,7 +159,7 @@ void main() {
 
       await _run(tester, 2100);
       expect(_overlay, findsOneWidget);
-      await _run(tester, 150);
+      await _run(tester, 149);
       await tester.pump();
       expect(_overlay, findsNothing);
       expect(done, 1);
@@ -196,7 +196,7 @@ void main() {
       expect(frame.loop, lessThan(1), reason: 'the loop is still drawing in');
       expect(frame.flight, 0, reason: 'the clay has not left');
       await _run(tester, 2000);
-      expect(_overlay, findsOneWidget, reason: 'three stalled frames used 150 ms of the shot');
+      expect(_overlay, findsOneWidget, reason: 'three stalled frames used part of the shot time');
       await _run(tester, 100);
       await tester.pump();
       expect(_overlay, findsNothing);
@@ -219,7 +219,7 @@ void main() {
         await _run(tester, 125);
         expect(ground(), isNot(LogoIntro.launchGround));
         expect(ground(), isNot(BW.forBrightness(Brightness.dark).surface), reason: 'fades, does not jump');
-        await _run(tester, 150);
+        await _run(tester, 149);
         expect(ground(), BW.forBrightness(Brightness.dark).surface);
         await _run(tester, 3000);
       }
@@ -300,7 +300,7 @@ void main() {
       await tester.pump(); // the clock starts after the first frame
       await _run(tester, 1500);
       expect(_overlay, findsOneWidget);
-      await _run(tester, 150);
+      await _run(tester, 149);
       await tester.pump();
       expect(_overlay, findsNothing);
       expect(calls, isEmpty);
@@ -367,7 +367,7 @@ void main() {
         );
         await tester.pump(); // the clock starts after the first frame
         var last = 0;
-        for (final ms in [0, 150, 300, 450, 600, 750, 850, 950, 1100, 1400, 2000, 2150]) {
+        for (final ms in [0, 149, 300, 450, 600, 750, 850, 950, 1100, 1400, 2000, 2150]) {
           await _run(tester, ms - last);
           last = ms;
           await tester.runAsync(() async {

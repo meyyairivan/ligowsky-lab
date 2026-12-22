@@ -53,7 +53,7 @@ final class LogoIntroTests: XCTestCase {
     /// Reduce Motion: nothing moves; the mark fades in on a covering background, stays and the overlay fades out.
     func testReduceMotionOnlyFades() {
         XCTAssertEqual(LogoIntroTimeline.length(reduceMotion: true), 1.6)
-        for ms in [0, 150, 300, 800, 1300, 1450, 1600] {
+        for ms in [0, 149, 300, 800, 1300, 1450, 1600] {
             let f = at(ms, reduce: true)
             XCTAssertEqual([f.loop, f.flight, f.crosshair, f.scale], [1, 1, 1, 1], "\(ms) ms")
             XCTAssertEqual(f.burst, 0)
