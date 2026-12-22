@@ -281,7 +281,7 @@ final class ProfileTests: XCTestCase {
     /// The timing offset is fixed (owner, 20 Dec 2026): a value an earlier build saved loads as the default.
     func testSavedTimingOffsetLoadsAsTheFixedValue() {
         let defaults = freshDefaults()
-        var s = AppSettings(); s.breakDistance.timingOffsetMs = 150; s.breakDistance.claySpeed = 30
+        var s = AppSettings(); s.breakDistance.timingOffsetMs = 120; s.breakDistance.claySpeed = 30
         let store = AppSettings.settingsStore(in: defaults)
         store.save(s)
         XCTAssertEqual(store.load().breakDistance.timingOffsetMs, 149)

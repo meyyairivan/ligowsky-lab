@@ -483,8 +483,7 @@ Alternatives considered: keep the Premium code unreachable for a later paid rele
 would stay in the Android build); keep Premium with a paid Open‑Meteo plan (rejected by the owner's decision).
 
 
-**ADR‑025 The timing offset is 149 ms (7 Dec 2026; fixed, amended 20 Dec 2026).** Owner's decision, branch
-`delay-time-150ms`. Since 20 Dec 2026 the offset is fixed in both apps (items 1 and 4).
+**ADR‑025 The timing offset is 149 ms (7 Dec 2026; fixed, amended 20 Dec 2026).** Owner's decision, on the delay-time branch. Since 20 Dec 2026 the offset is fixed in both apps (items 1 and 4).
 
 1. **What changes.** `BreakSettings.timingOffsetMs` (Swift, `TrapCore/BreakDistance.swift`) and its Dart port
    (`trap_core/lib/src/break_distance.dart`) default to 149 ms instead of 50 ms. The model itself is unchanged.
@@ -498,7 +497,7 @@ would stay in the Android build); keep Premium with a paid Open‑Meteo plan (re
    −2.8 to −3.1 m). Timer readings, saved shot times, scores and the file formats do not change; the
    `timing_offset_ms` CSV column (renamed by ADR‑038) carries the value used.
 4. **Every phone uses 149 ms (amended 20 Dec 2026).** Settings are stored whole (`settings.v1`), so a phone could
-   still hold an offset an earlier build saved (150 ms, or the shooter's own figure). That value is now ignored: when
+   still hold an offset an earlier build saved (an older figure, or the shooter's own). That value is now ignored: when
    the saved settings load, the offset is set to the default (`AppSettings.init(from:)` in Swift, `AppSettings.load`
    in Dart). The other break settings (clay speed, shot speed, shot size) are kept. `BreakSettings.timingOffsetMs`
    stays a settable field in TrapCore, because the golden tests build the model with the page's 50 ms (item 5).

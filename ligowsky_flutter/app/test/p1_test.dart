@@ -333,7 +333,7 @@ void main() {
     test('testSavedTimingOffsetLoadsAsTheFixedValue', () async {
       final defaults = MemoryKeyValueStore();
       final s = AppSettings()
-        ..breakDistance.timingOffsetMs = 150
+        ..breakDistance.timingOffsetMs = 120
         ..breakDistance.claySpeed = 30;
       await s.save(defaults);
       final loaded = AppSettings.load(defaults);
