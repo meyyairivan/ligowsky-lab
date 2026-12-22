@@ -98,7 +98,7 @@ void main() {
     test('testNoTargetAndUndo', () {
       final s = RoundSession(round: _ready())..start();
       s.record(direction: Direction.left);
-      s.recordTiming(0, firstShot: 0.7, secondShot: null, callLevel: 90, mic: 'DJI');
+      s.recordTiming(0, firstShot: 0.7, secondShot: null, callLevel: 90, mic: 'External microphone');
       s.skipTiming(0);
       s.noTarget();
       expect(s.round.directions[0], isNull);

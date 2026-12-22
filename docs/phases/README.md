@@ -26,7 +26,7 @@ These phases remain the Swift app's and do not change.
 | 1 | Foundation, tooling, design tokens | CMS · SEF · TAB | **done** (CI green; design preview not yet rendered) | baseline 7.0.7 builds; CI green; `TrapDesign` preview renders light and dark; breakpoints published |
 | 2 | Pure domain core | OOP · DSA · SEF | **done** (`swift test` green in CI) | all golden fixtures pass; `RoundSession` tests pass; zero UI or storage imports in TrapCore |
 | 3 | Local store and repositories | SD · DSA · CMS · SEF | **done** (`swift test` green in CI; 2,000‑round timing on device pending) | summaries, search, paging and `saveMany` rollback tests green; import of 7.x shapes |
-| 4 | Shot timer engine | OOP · CMS · DSA | package tests green in CI; DJI Mic Mini 2 is the reference receiver; device verification pending | detector regression set within 7 ms on every fixture; receiver plug/unplug recovers; watchdog restarts; 1 h timing < 10 % battery |
+| 4 | Shot timer engine | OOP · CMS · DSA | package tests green in CI; External microphone is the reference receiver; device verification pending | detector regression set within 7 ms on every fixture; receiver plug/unplug recovers; watchdog restarts; 1 h timing < 10 % battery |
 | 5 | Record and Timer screens | OOP · CMS · TAB · SEF | next | a full round recorded on a real range with the native app; kill‑and‑resume restores the round; iPad split layout verified |
 | 6 | Rounds, Analysis, Schemes, exporters | DSA · TAB · SEF | after 5 | 2,000‑round list first screen < 50 ms; scorecard PDF text is selectable; CSV byte‑identical to the web app for the same round |
 | 7 | Settings, data, platform behaviours | CMS · SD · SEF | after 6 | backup/restore round‑trips the library; lifecycle, notifications, power and network policies observed on device; Web folder deleted |
@@ -69,7 +69,7 @@ Phase files: `phase-0.md` … `phase-9.md`. Gate record template: `gates/PHASE_G
 | First schema change after TestFlight breaks existing stores | 7+ | Low | High | versioned schemas with a migration plan already in place; add V2 and a lightweight stage, test on a copied store |
 | App Review questions the microphone or wants an account | 8 | Medium | Medium | review notes, no login, privacy manifest, demo instructions (say "pull", clap twice) |
 | Battery drain during long sessions | 4, 5 | Medium | Medium | `PowerMonitor` advice, screen‑awake only while timing, level meter throttled |
-| External receiver behaviour differs per device | 4, 5 | High | Medium | route handling kept from 7.0.4, audio check line, TestFlight with DJI users |
+| External receiver behaviour differs per device | 4, 5 | High | Medium | route handling kept from 7.0.4, audio check line, TestFlight with external microphone users |
 | Scope creep toward sync and coach features | 7, 9 | Medium | Medium | ADR‑001; iCloud evaluated only in Phase 9 as an option |
 | iPad layouts break in Split View and Slide Over | 5, 6 | Medium | Low | window‑width breakpoints, `AdaptiveSplit`, tested at 320/600/1100 pt |
 

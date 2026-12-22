@@ -805,7 +805,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
         <p class="note">Shoot 10 targets in a squad. Then fill in the counts.</p>
         <div class="grid flush">
           <div class="field"><label for="stFlDate">Date</label><input type="date" id="stFlDate"></div>
-          <div class="field"><label for="stFlMic">Mic</label><input id="stFlMic" placeholder="e.g. DJI Mic Mini 2" autocomplete="off"></div>
+          <div class="field"><label for="stFlMic">Mic</label><input id="stFlMic" placeholder="e.g. external microphone" autocomplete="off"></div>
           <div class="field"><label for="stFlTargets">Targets shot</label><input type="number" id="stFlTargets" min="0" inputmode="numeric"></div>
           <div class="field"><label for="stFlRecorded">Targets timed</label><input type="number" id="stFlRecorded" min="0" inputmode="numeric"></div>
           <div class="field"><label for="stFlWrong">Wrong targets</label><input type="number" id="stFlWrong" min="0" inputmode="numeric"></div>
@@ -852,7 +852,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
         <li>Tap <b>Share last recording</b> and send the .m4a file with the round's CSV.</li>
         <li>Files also appear in the Files app: <b>On My iPhone &gt; Shooter Pro &gt; Recordings</b>. A 25-target round takes about <b>15 MB</b>.</li>
       </ol>
-      <h3>Mic setup (DJI Mic Mini 2)</h3>
+      <h3>Mic setup (external microphone)</h3>
       <ol>
         <li>Plug the receiver into the iPhone. Switch on the transmitter.</li>
         <li>Clip the transmitter to the collar, 15 to 20 cm from the mouth, on the side away from the gun.</li>
@@ -3337,7 +3337,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
     var field = Object.assign({ checks: {}, log: {}, val: [] }, lget(FK, {}) || {});
     function fsave() { lset(FK, field); }
     var CHECKS = [
-      "DJI receiver plugged in. Transmitter on and clipped to the collar.",
+      "external microphone plugged in. Transmitter on and clipped to the collar.",
       "Noise cancellation off. Gain fixed at mid level.",
       "External mic: External only.",
       "Badge shows green, External · Live.",

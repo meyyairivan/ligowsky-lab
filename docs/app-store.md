@@ -87,7 +87,7 @@ part of the Developer Program). The review notes say so.
 
 - **Name**: LIGOWSKY LAB (30 chars max; the repository, project and bundle id keep the short `LIGOWSKY` identifier). **Subtitle**: Trap shot timer & scorecard (27 of 30 characters).
 - **Keywords** (92 of 100 bytes): trap,shotgun,clay,shooting,clay target,range,training,practice,coach,score,stats,bunker,shot
-- **Not in the name, subtitle or keywords**: "Olympic", "ISSF" and "DJI" (other organisations' trademarks; Apple rejects them in these fields, Store Content Guide 3.1). Owner approved 11 Dec 2026.
+- **Not in the name, subtitle or keywords**: "Olympic", "ISSF" and "external microphone" (other organisations' trademarks; Apple rejects them in these fields, Store Content Guide 3.1). Owner approved 11 Dec 2026.
 - **Promotional text** (161 of 170 characters; can be changed at any time without review):
 
   > Time every call to the millisecond, record your 25 targets station by station, and see where you lose targets. No account needed. Your rounds stay on your phone.

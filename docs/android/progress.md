@@ -21,13 +21,13 @@ Proof paths are relative to `docs/android/gates/`. "Phone" in the last column me
 | A7 Sign-in, Settings, platform | 12 | 4 | 8 | — | OPEN |
 | A8 Device certification and release build | 10 | 2 | 8 | — | OPEN |
 | A9 Google Play (optional) | 5 | — | — | 5 | not started (owner's decision) |
-| D0 Desktop decision and audio proof | 9 | 1 | 8 | — | OPEN (no DJI, no recordings) |
+| D0 Desktop decision and audio proof | 9 | 1 | 8 | — | OPEN (no external microphone, no recordings) |
 | D1 The app on desktop | 12 | — | — | 12 | not started |
 | D2 Desktop certification and installer | 10 | — | — | 10 | not started |
 | **All** | **124** | **47** | **50** | **27** | |
 
 Every row of A1 and A2 passes and both wait only for the owner's sign-off (29 Nov 2026, first green `flutter-android` run on GitHub, checked from the Mac). Every other
-Android phase is open; the app has run on one phone with the DJI receiver once (vivo V2338, 1 Dec 2026: A0 row 2), nothing with the regression recordings; the
+Android phase is open; the app has run on one phone with the External microphone once (vivo V2338, 1 Dec 2026: A0 row 2), nothing with the regression recordings; the
 whole `tool/ci.sh`, debug APK included, passes on the Mac too (29 Nov, `docs/mac-sessions/2026-11-29.md`). The Swift half of the
 gates was run on the Mac the same day (Session 3): every Swift twin passes; no row changed state. Later that day A6 row 6 passed: the one Android defect found against the iOS exports (a Finals analysis card taller than a page) was fixed, and `tool/regress.dart` now takes `--wav`. On 30 Nov (Session 5) A3 row 3 passed on a backup made by the Swift app in the simulator, and the Mac confirmation of A3 row 4 was done (a Dart backup restored by the Swift code and by the Swift app); no Dart change.
 
@@ -36,12 +36,12 @@ gates was run on the Mac the same day (Session 3): every Swift twin passes; no r
 | # | Row | State | Proof / what closes it |
 |---|---|---|---|
 | 1 | ADR-019, README line, CLAUDE.md Android section | PASS | `A0.md` row 1 (`docs/architecture.md` ADR-019) |
-| 2 | miniaudio grants the unprocessed preset and opens the DJI by device id | PASS | `A0.md` row 2 (vivo V2338 with the DJI, 1 Dec 2026, `A0/vivo-V2338-2026-12-01.log`) |
-| 3 | DJI over USB-C delivers 48 kHz with no resampling; channel stated | OPEN | 48 kHz, resampler 0 read on the vivo (1 Dec 2026); the channel line needs the spike with the DJI |
+| 2 | miniaudio grants the unprocessed preset and opens the external microphone by device id | PASS | `A0.md` row 2 (vivo V2338 with the external microphone, 1 Dec 2026, `A0/vivo-V2338-2026-12-01.log`) |
+| 3 | external microphone over USB-C delivers 48 kHz with no resampling; channel stated | OPEN | 48 kHz, resampler 0 read on the vivo (1 Dec 2026); the channel line needs the spike with the external microphone |
 | 4 | Dart detector on 2–3 recordings: within 1 ms of Swift, within 7 ms of expected | OPEN | Recordings (PC) + Mac items 1, 2 |
-| 5 | Recordings played at the phone, live with the DJI: within 7 ms | OPEN | Phone: section 3 (spike) |
+| 5 | Recordings played at the phone, live with the external microphone: within 7 ms | OPEN | Phone: section 3 (spike) |
 | 6 | One hour of capture: lost samples 0, lag under 100 ms | OPEN | Phone: checklist row 10 (spike hour) |
-| 7 | Start beep from the phone speaker with the DJI plugged in | OPEN | Phone: section 3 |
+| 7 | Start beep from the phone speaker with the external microphone plugged in | OPEN | Phone: section 3 |
 | 8 | minSdk and miniaudio version fixed and recorded | PASS | `A0.md` row 8 (`docs/android/packages.md`) |
 | 9 | Go / no-go written by the owner | OPEN | Owner, after rows 2–7 |
 
@@ -91,7 +91,7 @@ gates was run on the Mac the same day (Session 3): every Swift twin passes; no r
 | 1 | Regression runner: every fixture within 1 ms of Swift, 7 ms of expected | OPEN | recordings (PC), Mac items 1, 10 |
 | 2 | Runner in CI, fails the build on any difference | OPEN | a fixture and one CI run |
 | 3 | Ported `ShotTimerTests` all pass | OPEN | 17 of 18; the 18th is row 1 (Swift side: 16 pass, the same test and the print test skip, Mac 29 Nov 2026) |
-| 4 | Live with the DJI: fixtures played back within 7 ms | OPEN | Phone: section 3 (timer check build) |
+| 4 | Live with the external microphone: fixtures played back within 7 ms | OPEN | Phone: section 3 (timer check build) |
 | 5 | Unplug / plug while timing: line, fallback, recovery | OPEN | Phone: checklist row 5 |
 | 6 | Incoming call: clean stop, resumes on demand | OPEN | Phone: checklist row 6 |
 | 7 | Forced stall: watchdog within 1 s, three times, then error | OPEN | Phone: section 3 |
@@ -153,7 +153,7 @@ gates was run on the Mac the same day (Session 3): every Swift twin passes; no r
 
 | # | Row | State | Proof / what closes it |
 |---|---|---|---|
-| 1 | Checklist 18 of 18 on each listed phone with the DJI | OPEN | Phone day; `docs/android/device-checklist.md` |
+| 1 | Checklist 18 of 18 on each listed phone with the external microphone | OPEN | Phone day; `docs/android/device-checklist.md` |
 | 2 | Regression fixtures live on each listed phone, within 7 ms | OPEN | recordings + phone day |
 | 3 | A phone off the list shows "not tested for timing" and works | OPEN | test passes on this PC (`A8/trap-audio-tests.log`); the screenshot on a phone: checklist row 3 |
 | 4 | Signed APK/AAB from a clean checkout with one command | PASS | `A8/release-run.log` (throwaway key) |
@@ -186,13 +186,13 @@ frames, so the app uses shared mode. The Flutter Windows build works: 122 s on t
 | # | Row | State | Proof / what closes it |
 |---|---|---|---|
 | 1 | ADR-020; minimum Windows version and installer format | PASS | `docs/architecture.md` ADR-020 (Windows 10 22H2 / 11 x64; Inno Setup per-user, signed) |
-| 2 | miniaudio opens the DJI by device id over WASAPI | OPEN | works by key with the PC microphone; the DJI (`D0.md` step 3) |
-| 3 | 48 kHz, no resampling; channel stated | OPEN | PC microphone: 48000, resampler 0, 47,792 frames/s measured; the DJI line |
-| 4 | Windows audio enhancements off (raw mode) or stated | OPEN | miniaudio raw patch written and built (21 Nov); run it with the DJI plugged in (`D0.md` row 4) |
+| 2 | miniaudio opens the external microphone by device id over WASAPI | OPEN | works by key with the PC microphone; the external microphone (`D0.md` step 3) |
+| 3 | 48 kHz, no resampling; channel stated | OPEN | PC microphone: 48000, resampler 0, 47,792 frames/s measured; the external microphone line |
+| 4 | Windows audio enhancements off (raw mode) or stated | OPEN | miniaudio raw patch written and built (21 Nov); run it with the external microphone plugged in (`D0.md` row 4) |
 | 5 | Regression fixtures: same times as Android to the sample, within 7 ms | OPEN | recordings (runner ready: `dart run tool/regress.dart`) |
-| 6 | Fixtures played at the PC, live with the DJI | OPEN | recordings + DJI |
+| 6 | Fixtures played at the PC, live with the external microphone | OPEN | recordings + external microphone |
 | 7 | One hour of capture; the background rule written | OPEN | rule written in ADR-020; the hour on the PC |
-| 8 | Start beep from the PC speakers with the DJI in | OPEN | owner's check |
+| 8 | Start beep from the PC speakers with the external microphone in | OPEN | owner's check |
 | 9 | Go / no-go by the owner | OPEN | owner, after rows 2–8 |
 
 ## D1 — The app on desktop (not started)
@@ -201,7 +201,7 @@ frames, so the app uses shared mode. The Flutter Windows build works: 122 s on t
 |---|---|---|
 | 1 | Every package's tests pass on Windows | not started |
 | 2 | A5 integration test on the Windows build | not started |
-| 3 | One 25-target round timed on the PC with the DJI | not started |
+| 3 | One 25-target round timed on the PC with the external microphone | not started |
 | 4 | Window sizes and 200 % text, light and dark | not started |
 | 5 | Range flow by keyboard only | not started |
 | 6 | Android → Windows → Android backup; an iPhone backup restores | not started |
@@ -209,7 +209,7 @@ frames, so the app uses shared mode. The Flutter Windows build works: 122 s on t
 | 8 | Account round trip; hash in Windows protected storage | not started |
 | 9 | Only Open-Meteo; usable offline | not started |
 | 10 | Nothing asked at launch; microphone off is a line | not started |
-| 11 | DJI unplug, lock, sleep follow the D0 rule | not started |
+| 11 | external microphone unplug, lock, sleep follow the D0 rule | not started |
 | 12 | No Windows-only code outside the three places; Android still passes A8 | not started |
 
 ## D2 — Desktop certification and installer (not started)

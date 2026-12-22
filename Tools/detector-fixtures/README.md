@@ -12,15 +12,15 @@ same file stand in for it.
 
 ```
 Tools/detector-fixtures/
-  2026-10-18-dji-s3.m4a      mono, 48 kHz, AAC (or .caf / .wav); the audio as the iPhone heard it
-  2026-10-18-dji-s3.json     the expected times
+  2026-10-18-ext-mic-s3.m4a      mono, 48 kHz, AAC (or .caf / .wav); the audio as the iPhone heard it
+  2026-10-18-ext-mic-s3.json     the expected times
 ```
 
 ```json
 {
-  "name": "2026-10-18 mic test, DJI Mic Mini 2, station 3",
-  "audio": "2026-10-18-dji-s3.m4a",
-  "receiver": "DJI Mic Mini 2",
+  "name": "2026-10-18 mic test, External microphone, station 3",
+  "audio": "2026-10-18-ext-mic-s3.m4a",
+  "receiver": "External microphone",
   "notes": "two shooters on the line; the neighbour's shots at 41 s and 43 s must be ignored",
   "settings": { "callDb": 85, "shotDb": 112 },
   "toleranceMs": 7,
@@ -43,7 +43,7 @@ The owner has nine range videos and the 18 October microphone test. `make-fixtur
 file into the mono 48 kHz `.m4a` the detector expects and writes a JSON skeleton to fill in:
 
 ```bash
-Tools/detector-fixtures/make-fixture.sh ~/Videos/range-2026-09-12-s3.mp4 2026-09-12-s3 "DJI Mic Mini 2"
+Tools/detector-fixtures/make-fixture.sh ~/Videos/range-2026-09-12-s3.mp4 2026-09-12-s3 "External microphone"
 ```
 
 Then the expected times. Open the `.m4a` in Audacity (or any editor with a sample-accurate cursor), find each

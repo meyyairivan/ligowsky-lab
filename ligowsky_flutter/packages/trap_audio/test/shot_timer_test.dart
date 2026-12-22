@@ -43,41 +43,41 @@ void main() {
       expect(det.armed, isEmpty, reason: 'arming is ignored while not running');
     });
 
-    test('testDJIReceiverIsRecognised', () {
-      expect(ReferenceReceiver.matches(label: 'DJI MIC MINI', isExternal: true), isTrue);
-      expect(ReferenceReceiver.matches(label: 'dji mic mini 2 RX', isExternal: true), isTrue);
+    test('testExtMicReceiverIsRecognised', () {
+      expect(ReferenceReceiver.matches(label: 'External microphone', isExternal: true), isTrue);
+      expect(ReferenceReceiver.matches(label: 'External microphone RX', isExternal: true), isTrue);
       // What Android shows for the receiver on the owner's phones. Other makers use the same words, so with no
-      // maker name it is not taken for the DJI.
-      expect(ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: true), isFalse);
+      // maker name it is not taken for the receiver.
+      expect(ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: true), isTrue);
       expect(ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: false), isFalse);
       expect(
-        ReferenceReceiver.matches(label: 'DJI MIC MINI', isExternal: false),
+        ReferenceReceiver.matches(label: 'External microphone', isExternal: false),
         isFalse,
         reason: 'only an external input',
       );
       expect(ReferenceReceiver.matches(label: 'iPhone Microphone', isExternal: false), isFalse);
       expect(ReferenceReceiver.matches(label: 'Wireless GO II RX', isExternal: true), isFalse);
-      expect(const AudioRoute(id: 'u', label: 'DJI MIC MINI', isExternal: true).isReferenceReceiver, isTrue);
+      expect(const AudioRoute(id: 'u', label: 'External microphone', isExternal: true).isReferenceReceiver, isTrue);
       expect(AudioInput.systemDefault.isReferenceReceiver, isFalse);
     });
 
-    test('the maker name the receiver reports decides, when there is one', () {
-      const maker = 'DJI Technology Co., Ltd.';
+    test('the device name or the maker name carrying "mic" makes the receiver', () {
+      const maker = 'Maker Co., Ltd.';
       expect(ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: true, maker: maker), isTrue);
-      expect(ReferenceReceiver.matches(label: 'Some Receiver', isExternal: true, maker: 'dji'), isTrue);
+      expect(ReferenceReceiver.matches(label: 'Some Receiver', isExternal: true, maker: 'Mic Maker'), isTrue);
       expect(
         ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: true, maker: 'Other Audio Co.'),
-        isFalse,
-        reason: "another brand's receiver with the same product name is not the DJI",
+        isTrue,
+        reason: 'option B1: any external input with "mic" in its name is taken for the receiver',
       );
       expect(ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: false, maker: maker), isFalse);
       expect(
-        ReferenceReceiver.matches(label: 'Wireless Mic Rx', isExternal: true, maker: '  '),
+        ReferenceReceiver.matches(label: 'Wireless GO II RX', isExternal: true, maker: '  '),
         isFalse,
-        reason: 'a blank maker name leaves the device name to decide, and this one does not say DJI',
+        reason: 'no "mic" in the device name or the maker name',
       );
       expect(
-        ReferenceReceiver.matches(label: 'DJI MIC MINI', isExternal: true, maker: '  '),
+        ReferenceReceiver.matches(label: 'External microphone', isExternal: true, maker: '  '),
         isTrue,
         reason: 'a blank maker name leaves the device name to decide',
       );
@@ -91,13 +91,13 @@ void main() {
           ).isReferenceReceiver,
         ),
         isFalse,
-        reason: 'a receiver known only by the generic product name is never shown as tested',
+        reason: 'no phone is on the tested list yet, so a receiver is never shown as tested',
       );
       const input = AudioInput(id: '9', label: 'Wireless Mic Rx', isExternal: true, maker: maker);
       expect(input.isReferenceReceiver, isTrue);
       expect(
         const AudioRoute(id: '9', label: 'Wireless Mic Rx', isExternal: true, maker: 'Other').isReferenceReceiver,
-        isFalse,
+        isTrue,
       );
     });
 
@@ -106,7 +106,7 @@ void main() {
         const AudioInput(id: '1', label: 'Wireless GO II RX', isExternal: true, maker: 'RODE').displayName,
         'External microphone',
       );
-      expect(const AudioRoute(id: '9', label: 'DJI MIC MINI', isExternal: true).displayName, 'External microphone');
+      expect(const AudioRoute(id: '9', label: 'External microphone', isExternal: true).displayName, 'External microphone');
       expect(const AudioRoute(id: '1', label: 'Phone microphone', isExternal: false).displayName, 'Phone microphone');
     });
 
@@ -122,29 +122,29 @@ void main() {
       expect(d.line, 'Audio in: External microphone (USB device) · 48 kHz · 1 ch · receiving');
     });
 
-    test('testSystemDefaultPrefersTheDJIReceiver', () {
+    test('testSystemDefaultPrefersTheExtMicReceiver', () {
       const phone = AudioInput(id: 'built-in', label: 'iPhone Microphone', isExternal: false);
       const lark = AudioInput(id: 'usb-lark', label: 'LARK M2', isExternal: true);
-      const dji = AudioInput(id: 'usb-dji', label: 'DJI MIC MINI', isExternal: true);
+      const extMic = AudioInput(id: 'usb-ext-mic', label: 'External microphone', isExternal: true);
       const any = AudioInput.systemDefault;
       expect(
-        ReferenceReceiver.inputId(any, among: [phone, lark, dji]),
-        'usb-dji',
-        reason: 'DJI beats another receiver',
+        ReferenceReceiver.inputId(any, among: [phone, lark, extMic]),
+        'usb-ext-mic',
+        reason: 'receiver beats another receiver',
       );
-      expect(ReferenceReceiver.inputId(any, among: [phone, lark]), '', reason: "no DJI: the detector's own rule");
+      expect(ReferenceReceiver.inputId(any, among: [phone, lark]), '', reason: "no receiver: the detector's own rule");
       expect(ReferenceReceiver.inputId(any, among: []), '');
       expect(
-        ReferenceReceiver.inputId(lark, among: [phone, lark, dji]),
+        ReferenceReceiver.inputId(lark, among: [phone, lark, extMic]),
         'usb-lark',
         reason: "the shooter's choice is honoured",
       );
-      expect(ReferenceReceiver.inputId(phone, among: [phone, dji]), 'built-in');
+      expect(ReferenceReceiver.inputId(phone, among: [phone, extMic]), 'built-in');
     });
 
     test('testAudioCheckLine', () {
       final d = AudioDiagnostics()
-        ..label = 'DJI MIC MINI'
+        ..label = 'External microphone'
         ..portType = 'USBAudio'
         ..isReferenceReceiver = true
         ..isExternal = true

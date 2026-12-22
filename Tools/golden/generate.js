@@ -60,7 +60,7 @@ function mkRound(seed, o) {
       if (o.timed !== false && rnd() < 0.9) {
         r.t1[i] = Math.round((0.55 + rnd() * 0.35) * 1000) / 1000;
         if (st === "Y" || (st === "R" && rnd() < 0.5)) r.t2[i] = Math.round((r.t1[i] + 0.25 + rnd() * 0.4) * 1000) / 1000;
-        r.call[i] = Math.round((88 + rnd() * 10) * 10) / 10; r.tmic[i] = rnd() < 0.5 ? "DJI Mic Mini 2" : "iPhone Microphone";
+        r.call[i] = Math.round((88 + rnd() * 10) * 10) / 10; r.tmic[i] = rnd() < 0.5 ? "External microphone" : "iPhone Microphone";
       }
       if (rnd() < 0.08) r.nt[i] = 1 + Math.floor(rnd() * 2);
     } else { dirs += "-"; res += "-"; }
@@ -123,7 +123,7 @@ app.setRounds([]);
 // norm (document import) on messy inputs
 const normCases = [
   { id: "d0", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z" } },
-  { id: "d1", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 9, scheme: 99, session: "2", field: null, temp: 31.5, hum: null, dirs: "RSL", res: "GGG", t1: [0.7, "x", null, 0.81], t2: "no", call: [90, null], tmic: ["DJI", 5], nt: [2, -1, 1.6, 0] } },
+  { id: "d1", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 9, scheme: 99, session: "2", field: null, temp: 31.5, hum: null, dirs: "RSL", res: "GGG", t1: [0.7, "x", null, 0.81], t2: "no", call: [90, null], tmic: ["External microphone", 5], nt: [2, -1, 1.6, 0] } },
   { id: "d2", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 5, scheme: 10, session: 3, field: 1, dirs: "RRSLLRRSLLRRSLLRRSLLRRSLL", res: "GYRGYRGYRGYRGYRGYRGYRGYRG", t1: new Array(30).fill(0.6), t2: [], type: "Competition", sky: "rain", wind: "strong", shooter: "A B", place: "P", notes: "n", weapon: "w", ammo: "a", ver: "6.9", uid: "ignored", startTime: "07:15", sessionId: "S-1" } },
   { id: "d3", doc: { date: "2026-10-01", createdAt: "2026-10-01T05:00:00.000Z", startStn: 0, scheme: 3.5, dirs: "RRSLLRRSLLRRSLLRRSLLRRSL", nt: [1, 1, 1] } }
 ];

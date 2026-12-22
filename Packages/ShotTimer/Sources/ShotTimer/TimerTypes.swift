@@ -59,21 +59,21 @@ public struct TimerSettings: Equatable, Codable, Sendable {
     }
 }
 
-/// The receiver the timer is tuned and tested with: a DJI Mic Mini 2, transmitter on the shooter, receiver plugged into
-/// the iPhone. Recognised by its port name, which iOS takes from the receiver ("DJI …"); the exact name is checked on a
+/// The receiver the timer is tuned and tested with: an External microphone, transmitter on the shooter, receiver plugged into
+/// the iPhone. Recognised by its port name, which iOS takes from the receiver ("mic …"); the exact name is checked on a
 /// device in Phase 4. Preference lives here and in `TimerSession`, never in `AudioDetector`.
 public enum ReferenceReceiver {
     /// What the app calls any external input, on screen and in the round's data: no maker's or product's name is
     /// shown or saved (owner's decision, 19 Dec 2026). The port name is used only to recognise the receiver.
     public static let shownName = "External microphone"
 
-    /// True for an external input whose port name contains "DJI", in any case.
+    /// True for an external input whose port name contains "mic", in any case.
     public static func matches(label: String, isExternal: Bool) -> Bool {
-        isExternal && label.range(of: "DJI", options: .caseInsensitive) != nil
+        isExternal && label.range(of: "mic", options: .caseInsensitive) != nil
     }
 
     /// The input id to hand the detector. An input the shooter picked is always honoured. Under System default a
-    /// connected DJI receiver wins over other external inputs; with none, "" keeps the detector's own rule
+    /// connected External microphone wins over other external inputs; with none, "" keeps the detector's own rule
     /// (first external input, else the phone mic).
     public static func inputID(for choice: AudioInput, among inputs: [AudioInput]) -> String {
         guard choice.id.isEmpty else { return choice.id }
@@ -85,14 +85,14 @@ public enum ReferenceReceiver {
 public struct AudioInput: Equatable, Identifiable, Sendable {
     public let id: String
     public let label: String
-    /// True for anything but the built‑in microphone (DJI, Lark, wired).
+    /// True for anything but the built‑in microphone (external microphone, Lark, wired).
     public let isExternal: Bool
     public init(id: String, label: String, isExternal: Bool) { self.id = id; self.label = label; self.isExternal = isExternal }
-    /// The DJI Mic Mini 2 receiver (`ReferenceReceiver`).
+    /// The External microphone (`ReferenceReceiver`).
     public var isReferenceReceiver: Bool { ReferenceReceiver.matches(label: label, isExternal: isExternal) }
     /// The name to show: an external input is "External microphone", whatever it calls itself.
     public var shownName: String { isExternal ? ReferenceReceiver.shownName : label }
-    /// "System default": a plugged‑in DJI receiver first, then any other receiver, then the phone mic.
+    /// "System default": a plugged‑in External microphone first, then any other receiver, then the phone mic.
     public static let systemDefault = AudioInput(id: "", label: "System default", isExternal: false)
 }
 
@@ -102,7 +102,7 @@ public struct AudioRoute: Equatable, Sendable {
     public let label: String
     public let isExternal: Bool
     public init(id: String, label: String, isExternal: Bool) { self.id = id; self.label = label; self.isExternal = isExternal }
-    /// The DJI Mic Mini 2 receiver (`ReferenceReceiver`).
+    /// The External microphone (`ReferenceReceiver`).
     public var isReferenceReceiver: Bool { ReferenceReceiver.matches(label: label, isExternal: isExternal) }
     /// The name to show and to save with a target: an external input is "External microphone".
     public var shownName: String { isExternal ? ReferenceReceiver.shownName : label }
@@ -133,7 +133,7 @@ public struct AudioDiagnostics: Equatable, Sendable {
     public var buffers = 0
     public var flowing = false
     public var restarts = 0
-    /// The input is the DJI Mic Mini 2 receiver.
+    /// The input is the External microphone.
     public var isReferenceReceiver = false
     /// The input is not the phone's own microphone.
     public var isExternal = false

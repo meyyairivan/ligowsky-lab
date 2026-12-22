@@ -15,12 +15,12 @@ Discussion and plan, based on a full read of the 7.0.7 iPhone project zip.
 
 The page is the same PWA that runs on GitHub Pages; the iOS app only replaces the browser microphone with a native one. The README says it so: "To update it, replace `Web/index.html` and press Run. No Swift changes are needed."
 
-**The native part that matters most is finished and good.** `AudioDetector.swift` is a careful, real‑time, lock‑protected detector that runs on the audio thread, validated against 9 range videos and the 18 Oct mic test (every 1st shot within 7 ms, calls within 3 ms). `MicBridge.swift` handles DJI receivers, route changes, interruptions, a watchdog and restarts. `RoundRecorder.swift` writes AAC on a background queue. These three files should be **kept, not rewritten**.
+**The native part that matters most is finished and good.** `AudioDetector.swift` is a careful, real‑time, lock‑protected detector that runs on the audio thread, validated against 9 range videos and the 18 Oct mic test (every 1st shot within 7 ms, calls within 3 ms). `MicBridge.swift` handles External microphones, route changes, interruptions, a watchdog and restarts. `RoundRecorder.swift` writes AAC on a background queue. These three files should be **kept, not rewritten**.
 
 **Feature inventory** (what a native rewrite must reproduce):
 
 - **Record tab**: range data (date, time, session, type, scheme 1–10, field, place), conditions (sky, wind, temp, humidity, auto‑filled from location + Open‑Meteo), 25‑target entry (station 1–5, direction L/S/R, result G/Y/R = hit 1st barrel / hit 2nd barrel / lost), direction quota prediction, Skip, Re‑time, Undo, **NO TARGET** counter, scorecard, targets ledger, done card, share panel.
-- **Timer tab**: start/stop, input picker (phone mic vs DJI/Lark receiver, "System default" prefers external), audio‑in diagnostic line, live level meter, rejected‑sounds log, timer settings (call dB, shot dB, echo ms, offset, min call ms, 2nd‑shot window, call gate), **Break distance** model (timing offset, clay speed, shot V1, shot size, with scheme angle/height and air drag), round audio record + share, "Time a recording" (offline analysis of an audio file), tap and beep arming modes.
+- **Timer tab**: start/stop, input picker (phone mic vs external microphone/Lark receiver, "System default" prefers external), audio‑in diagnostic line, live level meter, rejected‑sounds log, timer settings (call dB, shot dB, echo ms, offset, min call ms, 2nd‑shot window, call gate), **Break distance** model (timing offset, clay speed, shot V1, shot size, with scheme angle/height and air drag), round audio record + share, "Time a recording" (offline analysis of an audio file), tap and beep arming modes.
 - **Rounds tab**: list, open, delete, per‑round exports.
 - **Analysis tab**: overview tiles, trend, 8 dimensions (direction, station, angle band, height band, position in round, scheme, sky, wind), per‑scheme trap analysis with a least‑squares geometry fit and plain‑language findings.
 - **Schemes tab**: ISSF scheme table (10 schemes × 5 stations × 3 machines: side, angle, height).
@@ -157,7 +157,7 @@ Each phase ends with something installable on the phone. Estimates assume one de
 1. **Quality**: Dynamic Type, VoiceOver labels on the entry buttons, dark mode (drop the forced light style), landscape or at least iPad decision, haptics on target entry, keep‑screen‑awake only while timing.
 2. **Range testing**: TestFlight external beta with your test shooters (Yugan, Khalid, Pittu). Run the regression set on the final build.
 3. **Store assets**: name check (availability and trademark of the app name), icon set, screenshots (6.9" and 6.5"), description, keywords, category Sports, age rating, privacy policy page (short, since nothing leaves the device), App Privacy answers, support URL.
-4. **Review notes**: explain the microphone use (times the athlete's call and shots in Olympic Trap), that no account is needed, and that external receivers (DJI Mic Mini 2) are supported. Olympic/ISSF sport shooting is an accepted category; the notes should say so plainly.
+4. **Review notes**: explain the microphone use (times the athlete's call and shots in Olympic Trap), that no account is needed, and that external receivers (External microphone) are supported. Olympic/ISSF sport shooting is an accepted category; the notes should say so plainly.
 5. Submit.
 
 ### Phase 4 — After launch (optional, in order of value)

@@ -1,7 +1,7 @@
 # Phase 4 — Shot timer engine `[OOP · CMS · DSA]` — `ShotTimerTests` green in CI; device verification pending
 
-Reference receiver: **DJI Mic Mini 2** (`ReferenceReceiver` in `TimerTypes.swift`; see `Packages/ShotTimer/README.md`).
-The device checks below are run with it first; confirm the port name iOS reports contains "DJI".
+Reference receiver: **External microphone** (`ReferenceReceiver` in `TimerTypes.swift`; see `Packages/ShotTimer/README.md`).
+The device checks below are run with it first; confirm the port name iOS reports contains "external microphone".
 
 `Packages/ShotTimer`: `AudioDetector.swift` and `RoundRecorder.swift` byte for byte; `TimerSession` replaces `MicBridge`.
 
@@ -11,7 +11,7 @@ The device checks below are run with it first; confirm the port name iOS reports
 2. `FileAnalyzer`: feed a file through the detector (needs `process` and `setup` made internal in `AudioDetector.swift`;
    the only change ever made to that file, done with the regression set in place).
 3. Detector regression test target that runs every fixture and asserts within 7 ms (1st shot) and 3 ms (call onset).
-4. Device checks: phone mic, DJI Mic Mini 2 plugged in before Start, plugged in during timing, unplugged during timing,
+4. Device checks: phone mic, External microphone plugged in before Start, plugged in during timing, unplugged during timing,
    phone call during timing, Low Power Mode, 1 hour continuous timing.
 
 **Exit gate:** every fixture within tolerance; the four receiver scenarios recover as in 7.0.4 (restart within 0.5 s,

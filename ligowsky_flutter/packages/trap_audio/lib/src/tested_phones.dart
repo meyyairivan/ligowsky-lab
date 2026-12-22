@@ -1,12 +1,12 @@
 // THE TESTED-PHONE LIST: a reviewed data file (gate A8, build item "the tested-phone table inside the app").
 //
 // What it decides: the audio check line on the Timer tab says "tested phone" only for a phone listed here, with the
-// DJI Mic Mini 2 receiver as its input; every other phone, or a listed phone on another input, reads "This phone is
+// External microphone as its input; every other phone, or a listed phone on another input, reads "This phone is
 // not tested for timing" and times exactly the same way (fixed decision 3 of docs/android/phases.md).
 //
 // Rules for changing it (docs/android/device-checklist.md, "Adding a phone to the list"):
 //   * a phone is added only when its filled checklist is in docs/android/gates/A8/phones/, with 18 of 18 rows
-//     passing with the DJI receiver, gate A8 row 2's regression table, and the owner's signed line;
+//     passing with the External microphone, gate A8 row 2's regression table, and the owner's signed line;
 //   * never a phone that was not certified, never "the same model as a certified one" from another seller or with
 //     another Android version without its own checklist;
 //   * `model` is `Build.MANUFACTURER + ' ' + Build.MODEL` exactly as the app's debug screen and support bundle show it;

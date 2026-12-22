@@ -49,7 +49,7 @@ final class TwelveSecondsTests: XCTestCase {
         var r = Round.new(); r.place = "Al Ain"; r.field = 1
         var s = RoundSession(round: r)
         try s.start()
-        s.recordTiming(at: 0, firstShot: 0.6, secondShot: nil, callLevel: 90, readyTime: 4.62, mic: "DJI")
+        s.recordTiming(at: 0, firstShot: 0.6, secondShot: nil, callLevel: 90, readyTime: 4.62, mic: "External microphone")
         XCTAssertEqual(s.round.readyTime[0], 4.62)
         s.retime(at: 0)
         XCTAssertNil(s.round.readyTime[0], "Re-time clears it with the times")

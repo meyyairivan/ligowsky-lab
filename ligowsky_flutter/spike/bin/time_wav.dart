@@ -1,7 +1,7 @@
 // Command-line runner: feeds recordings through the Dart detector and prints the times.
 //
 //   dart run bin/time_wav.dart recording.wav [more.wav ...]
-//   dart run bin/time_wav.dart ../../Tools/detector-fixtures/2026-10-18-dji-s3.json
+//   dart run bin/time_wav.dart ../../Tools/detector-fixtures/2026-10-18-ext-mic-s3.json
 //   dart run bin/time_wav.dart ../../Tools/detector-fixtures          (every *.json in the folder)
 //   dart run bin/time_wav.dart --compare swift-times.txt ../../Tools/detector-fixtures
 //

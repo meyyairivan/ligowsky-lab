@@ -136,12 +136,11 @@ class TimerSettings {
   );
 }
 
-/// The receiver the timer is tuned and tested with: a DJI Mic Mini 2, transmitter on the shooter, receiver plugged
-/// into the phone. Recognised by the maker's name the receiver itself reports over USB ("DJI …"), which the Android
+/// The receiver the timer is tuned and tested with: an External microphone, transmitter on the shooter, receiver plugged
+/// into the phone. Recognised by the maker's name the receiver itself reports over USB ("… mic …"), which the Android
 /// plugin reads for every USB input, so no list of brands or vendor numbers is kept here. Where the platform gives
-/// no maker name, only a device name containing "DJI" counts. "Wireless Mic Rx", the product name the receiver
-/// gave the owner's phones (24 Nov and 1 Dec 2026), is not a rule: other makers' receivers use the same words, and
-/// one of them must never be shown as the DJI or as tested. Any DJI receiver counts; the model is not told apart.
+/// no maker name, only a device name containing "mic" counts. "Wireless Mic Rx", the product name the receiver
+/// gave the owner's phones (24 Nov and 1 Dec 2026), is taken for the receiver under option B1: other makers' receivers with the same words are counted too. Any External microphone counts; the model is not told apart.
 /// Preference lives here and in `TimerSession`, never in `AudioDetector`.
 abstract final class ReferenceReceiver {
   /// The name shown to the shooter.
@@ -149,19 +148,17 @@ abstract final class ReferenceReceiver {
   /// shown or saved (owner's decision, 19 Dec 2026). The device's own name is used only to recognise the receiver.
   static const shownName = 'External microphone';
 
-  /// The brand, in lower case, looked for in the maker's name and in the device name.
-  static const brand = 'dji';
+  /// The word, in lower case, looked for in the device name and in the maker's name.
+  static const brand = 'mic';
 
-  /// True for an external input made by DJI. A known [maker] decides alone; with no maker name the device name
-  /// must itself contain "DJI", in any case. A product name alone ("Wireless Mic Rx") is never enough.
+  /// True for an external input whose device name or maker name contains "mic", in any case.
   static bool matches({required String label, required bool isExternal, String maker = ''}) {
     if (!isExternal) return false;
-    if (maker.trim().isNotEmpty) return maker.toLowerCase().contains(brand);
-    return label.toLowerCase().contains(brand);
+    return label.toLowerCase().contains(brand) || maker.toLowerCase().contains(brand);
   }
 
   /// The input id to hand the detector. An input the shooter picked is always honoured. Under System default a
-  /// connected DJI receiver wins over other external inputs; with none, "" keeps the detector's own rule
+  /// connected External microphone wins over other external inputs; with none, "" keeps the detector's own rule
   /// (first external input, else the phone mic).
   static String inputId(AudioInput choice, {required List<AudioInput> among}) {
     if (choice.id.isNotEmpty) return choice.id;
@@ -183,23 +180,23 @@ class AudioInput {
   /// The device's name.
   final String label;
 
-  /// True for anything but the built-in microphone (DJI, Lark, wired).
+  /// True for anything but the built-in microphone (external microphone, Lark, wired).
   final bool isExternal;
 
   /// The device type in words, for the audio check line.
   final String kind;
 
-  /// The maker's name the device reports over USB ("DJI Technology Co., Ltd."); "" when the platform does not tell.
+  /// The maker's name the device reports over USB ("[maker name]"); "" when the platform does not tell.
   final String maker;
 
   /// The name to show, and to save with a target: an external input is "External microphone", whatever it calls
   /// itself.
   String get displayName => isExternal ? ReferenceReceiver.shownName : label;
 
-  /// A DJI receiver (`ReferenceReceiver`).
+  /// An External microphone (`ReferenceReceiver`).
   bool get isReferenceReceiver => ReferenceReceiver.matches(label: label, isExternal: isExternal, maker: maker);
 
-  /// "System default": a plugged-in DJI receiver first, then any other receiver, then the phone mic.
+  /// "System default": a plugged-in External microphone first, then any other receiver, then the phone mic.
   static const systemDefault = AudioInput(id: '', label: 'System default', isExternal: false);
 
   @override
@@ -235,14 +232,14 @@ class AudioRoute {
   /// The device type in words, for the audio check line.
   final String kind;
 
-  /// The maker's name the device reports over USB ("DJI Technology Co., Ltd."); "" when the platform does not tell.
+  /// The maker's name the device reports over USB ("[maker name]"); "" when the platform does not tell.
   final String maker;
 
   /// The name to show, and to save with a target: an external input is "External microphone", whatever it calls
   /// itself.
   String get displayName => isExternal ? ReferenceReceiver.shownName : label;
 
-  /// A DJI receiver (`ReferenceReceiver`).
+  /// An External microphone (`ReferenceReceiver`).
   bool get isReferenceReceiver => ReferenceReceiver.matches(label: label, isExternal: isExternal, maker: maker);
 
   /// Nothing is carrying audio.
@@ -299,7 +296,7 @@ enum RejectReason {
 }
 
 /// The phones the timing promise covers (fixed decision 3 of docs/android/phases.md): a phone that passed the
-/// device certification of phase A8, with the USB-C DJI Mic Mini 2. The list itself is the reviewed data file
+/// device certification of phase A8, with the USB-C External microphone. The list itself is the reviewed data file
 /// `tested_phones.dart` ([TestedPhoneList]); every phone off it reads "This phone is not tested for timing".
 abstract final class TestedPhones {
   /// `Build.MANUFACTURER MODEL` of each certified phone, as the plugin reports it.
@@ -362,7 +359,7 @@ class AudioDiagnostics {
   /// Watchdog restarts since audio last flowed for five seconds.
   int restarts = 0;
 
-  /// The input is the DJI Mic Mini 2 receiver.
+  /// The input is the External microphone.
   bool isReferenceReceiver = false;
 
   /// The input is not the phone's own microphone.

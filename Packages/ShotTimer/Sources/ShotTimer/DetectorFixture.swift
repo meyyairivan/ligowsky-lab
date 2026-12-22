@@ -6,9 +6,9 @@ import Foundation
 ///
 /// ```json
 /// {
-///   "name": "2026-10-18 mic test, DJI, station 3",
-///   "audio": "2026-10-18-dji-s3.m4a",
-///   "receiver": "DJI Mic Mini 2",
+///   "name": "2026-10-18 mic test, external microphone, station 3",
+///   "audio": "2026-10-18-ext-mic-s3.m4a",
+///   "receiver": "External microphone",
 ///   "notes": "windy, two shooters; the second shooter's shots must be ignored",
 ///   "settings": { "callDb": 85, "shotDb": 112 },
 ///   "toleranceMs": 7,

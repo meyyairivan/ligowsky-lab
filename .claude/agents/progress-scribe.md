@@ -49,7 +49,7 @@ Read `docs/progress.md` fully. Change a row only when the session's evidence cov
 
 - "Design preview rendered light and dark ⏳ Mac" → ✅ only if the design-reviewer's verdict says it rendered (not
   "screenshots reviewed").
-- Device rows (⏳ iPhone, ⏳ iPhone + DJI) → ✅ only from a device session with the row's measurement in the record.
+- Device rows (⏳ iPhone, ⏳ iPhone + external microphone) → ✅ only from a device session with the row's measurement in the record.
 - A row that was ✅ and now fails on the Mac → 🔨 with a short note, and the failure goes under "Open".
 - Never invent a new legend symbol; the legend at the top is fixed.
 - Update "*Last updated: <date>*" to today.

@@ -10,7 +10,7 @@ session, then update its status line here and in the files it names.*
 | App | State |
 |---|---|
 | **iOS (Swift)**, `LIGOWSKY.xcodeproj` + `Packages/` | Builds and passes every suite on this MacBook's Xcode 27.2 (Sessions 1–4, 29 Nov). Since Session 4 it opens on Home with an optional profile and Erase all data (P1), has "What's new" (P2) and Premium with StoreKit 2 (P3, `Packages/TrapStore`); the App Store Connect products and a sandbox purchase are still to do. Never run on an iPhone. |
-| **Android (Flutter)**, `ligowsky_flutter/` | Phases A1–A8 built on Windows, plus P1 (no sign-in), P2 ("What's new"), P3 (Premium with Google Play). `bash tool/ci.sh` passes on Windows. 47 of 124 gate rows pass (every row of A1 and A2 passes after GitHub CI, 29 Nov; both wait for the owner's sign-off; A0 row 2 on the owner's vivo with the DJI, 1 Dec); the rest need the phone + DJI receiver, the range recordings or the Mac (`docs/android/progress.md`). First run on a real phone 1 Dec (vivo V2338, test-signed); no release key yet. |
+| **Android (Flutter)**, `ligowsky_flutter/` | Phases A1–A8 built on Windows, plus P1 (no sign-in), P2 ("What's new"), P3 (Premium with Google Play). `bash tool/ci.sh` passes on Windows. 47 of 124 gate rows pass (every row of A1 and A2 passes after GitHub CI, 29 Nov; both wait for the owner's sign-off; A0 row 2 on the owner's vivo with the external microphone, 1 Dec); the rest need the phone + External microphone, the range recordings or the Mac (`docs/android/progress.md`). First run on a real phone 1 Dec (vivo V2338, test-signed); no release key yet. |
 | **Desktop (Windows)** | Removed on 8 Dec 2026 (ADR-027). No Windows PC is needed. |
 | **Releases** | Neither store has anything. Version 1 of iOS was local-only by decision (16 Nov); the first store release is "release 2" (`docs/release-2/`, `store-phase-plans.md`, `release-readiness.md`). |
 
@@ -44,7 +44,7 @@ session, then update its status line here and in the files it names.*
 ## 3. The prompt for every Mac session
 
 > Read MAC-START-HERE.md and CLAUDE.md. Do the first session in section 4 that is not done, following the files it
-> names. Stop where those files say to stop (push, signing, uploads, anything that needs the iPhone, the DJI
+> names. Stop where those files say to stop (push, signing, uploads, anything that needs the iPhone, the external microphone
 > receiver or me). At the end, update the session's status line in MAC-START-HERE.md and tell me what passed,
 > what you fixed, what is open, what needs me, and the next session.
 
@@ -78,8 +78,8 @@ must pass; then rerun `/mac-build`.
 mac-notes items **7** and **8**: a backup made by the Swift app into `Tools/backup-fixtures/`, and a Dart backup
 restored by Swift. Closes A3 rows 3 and 4.
 
-### Session 6: the device day (owner + Claude) — status: partly done 1 Dec 2026 (no iPhone that day; the Android release app, test-signed, installed on the owner's vivo V2338 and used with the DJI: "all works", A0 row 2 passes, the receiver reads `Wireless Mic Rx`; the 18 Android rows were not run row by row by the owner's decision; open: every iPhone row, items 13, 20, 22, 23, the recordings, the range round; record `docs/mac-sessions/2026-12-01.md`)
-Needs the iPhone, the Android phone, the DJI Mic Mini 2 and a cable.
+### Session 6: the device day (owner + Claude) — status: partly done 1 Dec 2026 (no iPhone that day; the Android release app, test-signed, installed on the owner's vivo V2338 and used with the external microphone: "all works", A0 row 2 passes, the receiver reads `Wireless Mic Rx`; the 18 Android rows were not run row by row by the owner's decision; open: every iPhone row, items 13, 20, 22, 23, the recordings, the range round; record `docs/mac-sessions/2026-12-01.md`)
+Needs the iPhone, the Android phone, the External microphone and a cable.
 - iPhone: `/mac-device` (18 rows), and mac-notes items 13, 20 (receiver name), 22, 23 (backup round trip with Android).
 - Android phone: `docs/android/device-checklist.md` (the phone day; adb commands there are written for Windows,
   use `adb` from the Android SDK on the Mac).

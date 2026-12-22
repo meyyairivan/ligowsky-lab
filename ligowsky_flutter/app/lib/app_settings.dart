@@ -118,7 +118,7 @@ final class AppSettings {
   /// Record round audio while timing. Used only where [RoundAudio.isOffered]; the released app never saves audio.
   bool roundAudio = false;
 
-  /// The input the shooter picked; "" is System default (DJI receiver first).
+  /// The input the shooter picked; "" is System default (External microphone first).
   String preferredInputID = '';
 
   /// The dark theme. Off by default: the app opens light whatever the phone's own theme (owner, 24 Nov 2026), and

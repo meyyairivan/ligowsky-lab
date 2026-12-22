@@ -111,7 +111,7 @@ final class AudioDetector {
         if !preferredInput.isEmpty, let port = session.availableInputs?.first(where: { $0.uid == preferredInput }) {
             try? session.setPreferredInput(port)
         } else if let external = session.availableInputs?.first(where: { $0.portType != .builtInMic }) {
-            // System default: use a plugged-in receiver (DJI, Lark) over the phone mic
+            // System default: use a plugged-in receiver (external microphone, Lark) over the phone mic
             try? session.setPreferredInput(external)
         } else {
             try? session.setPreferredInput(nil)

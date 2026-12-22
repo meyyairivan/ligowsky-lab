@@ -129,7 +129,7 @@ void main() {
       final a = _full()
         ..temperature = 24
         ..firstShot[3] = 0.7
-        ..timerMic[3] = 'DJI'
+        ..timerMic[3] = 'External microphone'
         ..noTarget[4] = 1;
       final b = a.copy();
       expect(b, a);
@@ -344,7 +344,7 @@ void main() {
         'startStn': 9,
         'session': true,
         'dirs': 'RSL',
-        'tmic': ['DJI', 7],
+        'tmic': ['External microphone', 7],
         'nt': [2.5, -1, 'x', 20000],
         't1': [0.7, '0.8', true],
       }, now: DateTime.utc(2026, 11, 20));
@@ -354,7 +354,7 @@ void main() {
       expect(r.startStation, 1);
       expect(r.session, 1);
       expect(r.directions.every((d) => d == null), isTrue, reason: 'a direction text of the wrong length is dropped');
-      expect(r.timerMic.take(3), ['DJI', '', '']);
+      expect(r.timerMic.take(3), ['External microphone', '', '']);
       expect(r.noTarget.take(5), [3, 0, 0, 9999, 0]);
       expect(r.firstShot.take(4), [0.7, null, null, null]);
       expect(r.createdAt, '2026-11-20T00:00:00.000Z');
@@ -429,14 +429,14 @@ void main() {
       s.skipTiming(4);
       expect(s.undoStack.length, 1, reason: 'a second skip of the same target is not a step');
       expect(s.undoStack.single, const UndoEntry.skip(index: 4));
-      s.recordTiming(4, firstShot: 0.71, secondShot: 1.1, callLevel: 88, mic: 'DJI');
+      s.recordTiming(4, firstShot: 0.71, secondShot: 1.1, callLevel: 88, mic: 'External microphone');
       s.retime(4);
       expect(s.skipped, isEmpty);
       expect(s.round.firstShot[4], isNull);
       expect(s.round.timerMic[4], '');
       expect(s.undo(), 'Time removed from target 5.');
       expect((s.round.firstShot[4], s.round.secondShot[4], s.round.callLevel[4]), (0.71, 1.1, 88));
-      expect(s.round.timerMic[4], 'DJI');
+      expect(s.round.timerMic[4], 'External microphone');
     });
 
     test('NO TARGET on a complete round reopens it, and undo completes it again', () {

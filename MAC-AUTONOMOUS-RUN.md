@@ -54,7 +54,7 @@ Each session:
 **You must stop and ask me before:**
 - Any `git push`, pull request or merge.
 - Any signing, archive, TestFlight or App Store upload (`/mac-release`).
-- Any step that needs the iPhone, the DJI Mic Mini 2 receiver, the microphone or me physically present (`/mac-device`).
+- Any step that needs the iPhone, the External microphone, the microphone or me physically present (`/mac-device`).
 - Changing `AudioDetector.swift` detection logic, regenerating fixtures in `Packages/TrapCore/Tests/TrapCoreTests/Fixtures`,
   touching `Tools/golden/`, or changing the document v2 JSON or CSV layouts.
 - Deleting a failing test (skip it with `XCTSkip` and a reason instead, or fix it).
@@ -119,7 +119,7 @@ cannot.
 | 1 | Foundation, tooling, tokens | stages 0–2 and 6: CI green locally, design preview rendered light and dark | nothing |
 | 2 | Pure domain core | `swift test` for TrapCore and the golden tests (stages 1–3) | any fixture regeneration |
 | 3 | Local store and repositories | `TrapData` tests, `saveMany` rollback, import of 7.x shapes (stages 1–3) | the 2,000-round list timing on the phone |
-| 4 | Shot timer engine | `ShotTimer` package tests; the detector regression set if `Tools/detector-fixtures/` has recordings (stage 1) | the DJI receiver checks, plug and unplug, the one-hour battery row, any detector change |
+| 4 | Shot timer engine | `ShotTimer` package tests; the detector regression set if `Tools/detector-fixtures/` has recordings (stage 1) | the External microphone checks, plug and unplug, the one-hour battery row, any detector change |
 | 5 | Record and Timer screens | UI test (`ui-test` step), demo-mode screenshots, iPad layout in the simulator | a full round on a real range, kill-and-resume on the phone, iPad Split View on the device |
 | 6 | Rounds, Analysis, Schemes, exporters | exporter and analysis tests, CSV byte-identical check on golden fixtures | the 2,000-round first-screen timing, selectable scorecard PDF text on the device |
 | 7 | Settings, data, platform behaviour | backup and restore round-trip tests, notification and network policy tests | every lifecycle, power and network check on the device; deleting the Web folder (ask first) |

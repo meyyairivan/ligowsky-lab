@@ -17,11 +17,11 @@ Test Case '-[ShotTimerTests.DetectorRegressionTests testSyntheticCallAndShotsAre
 Test Case '-[ShotTimerTests.DetectorRegressionTests testUnreadableFileThrows]' passed (0.007 seconds).
 	 Executed 6 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.895 (0.897) seconds
 Test Case '-[ShotTimerTests.ShotTimerTests testAudioCheckLine]' passed (0.001 seconds).
-Test Case '-[ShotTimerTests.ShotTimerTests testDJIReceiverIsRecognised]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testExtMicReceiverIsRecognised]' passed (0.001 seconds).
 Test Case '-[ShotTimerTests.ShotTimerTests testEventsFlowFromDetectorCallbacks]' passed (0.001 seconds).
 Test Case '-[ShotTimerTests.ShotTimerTests testRecordingToShareWithoutFile]' passed (0.001 seconds).
 Test Case '-[ShotTimerTests.ShotTimerTests testSettingsMapToDetectorConfig]' passed (0.001 seconds).
-Test Case '-[ShotTimerTests.ShotTimerTests testSystemDefaultPrefersTheDJIReceiver]' passed (0.001 seconds).
+Test Case '-[ShotTimerTests.ShotTimerTests testSystemDefaultPrefersTheExtMicReceiver]' passed (0.001 seconds).
 	 Executed 6 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
 	 Executed 18 tests, with 2 tests skipped and 0 failures (0 unexpected) in 0.912 (0.920) seconds
 Test Suite 'All tests' passed at 2026-11-29 21:12:30.413.

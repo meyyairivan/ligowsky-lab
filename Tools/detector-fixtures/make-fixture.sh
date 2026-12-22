@@ -4,7 +4,7 @@
 #
 # Usage: Tools/detector-fixtures/make-fixture.sh <input video or audio> <fixture name> [receiver] [start] [duration]
 #   start and duration are ffmpeg time specs (e.g. 00:01:30 90) to trim to the targets.
-# Example: Tools/detector-fixtures/make-fixture.sh ~/Videos/range-s3.mp4 2026-09-12-s3 "DJI Mic Mini 2" 00:00:12 110
+# Example: Tools/detector-fixtures/make-fixture.sh ~/Videos/range-s3.mp4 2026-09-12-s3 "External microphone" 00:00:12 110
 set -euo pipefail
 IN="${1:?input file}"; NAME="${2:?fixture name, e.g. 2026-09-12-s3}"; RECEIVER="${3:-iPhone microphone}"
 START="${4:-}"; DURATION="${5:-}"

@@ -225,7 +225,7 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
     // From here (the permission dialog left out) to the first level reading: the `timer.start` budget.
     _endStartMark();
     _startMark = marks.begin('timer.start');
-    if (_inputs.isEmpty) await _readInputs(); // System default needs the list to find the DJI receiver
+    if (_inputs.isEmpty) await _readInputs(); // System default needs the list to find the External microphone
     try {
       _choice = input;
       await _platform.beginSession();
@@ -274,7 +274,7 @@ class TimerSession extends ChangeNotifier implements ShotTimerControlling {
     final meta = <String, Object?>{
       'app': 'LIGOWSKY-LAB',
       'session': _recordName,
-      'mic': _route.label,
+      'mic': _route.displayName,
       'timer': <String, Object?>{
         'callDb': _settings.callDb,
         'shotDb': _settings.shotDb,

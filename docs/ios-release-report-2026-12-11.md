@@ -28,7 +28,7 @@ the real-iPhone checks are open, and five inputs are waiting on the owner.
 | Weather credit | Done | "Weather data by Open-Meteo.com" on Record and in Settings (screenshot) |
 | Company name in About | Done | "LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP." (screenshot) |
 | Device testing, simulator | Done | See the next table |
-| Device testing, real iPhone | Pending | Microphone, DJI receiver, timing |
+| Device testing, real iPhone | Pending | Microphone, External microphone, timing |
 
 Simulator checks (iPhone 18 Pro and iPad Pro 13-inch, commit `65fd82b`):
 

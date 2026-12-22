@@ -8,10 +8,10 @@ time.
 |---|---|---|---|
 | 1 | Design preview rendered light and dark | `/mac-build` stage 6 (`design-reviewer`) | Mac |
 | 3 | 2,000 rounds first list screen < 50 ms | `/mac-device` row 11 | Mac + iPhone |
-| 4 | Port name of the DJI receiver confirmed | `/mac-device` row 2 | Mac + iPhone + DJI |
+| 4 | Port name of the External microphone confirmed | `/mac-device` row 2 | Mac + iPhone + external microphone |
 | 4 | Detector regression recordings with expected times | `/detector-fixtures` (ffmpeg on any machine; the owner's nine videos and the 18 Oct test) | owner + any machine |
 | 4 | `FileAnalyzer` and regression test target | written: `FileAnalyzer.swift`, `DetectorFixture.swift`, `DetectorRegressionTests`; runs in CI and `/mac-build` stage 1; passes for real once fixtures exist | done, awaits fixtures |
-| 4 | Device checks: plug/unplug, call, Low Power Mode, 1 h battery | `/mac-device` rows 1, 5, 6, 8, 10 | Mac + iPhone + DJI |
+| 4 | Device checks: plug/unplug, call, Low Power Mode, 1 h battery | `/mac-device` rows 1, 5, 6, 8, 10 | Mac + iPhone + external microphone |
 | 5 | Record and Timer screens, tabs, split, Dynamic Type, VoiceOver (🟡) | `/mac-build` stage 4 (`app-verifier`), `/mac-device` row 17 | Mac, then iPhone |
 | 5 | Range flow through a scripted timer | written: `LIGOWSKYUITests` through `DemoTimer -uitest`; CI step "UI test"; `/mac-build` stage 1 `ui-test` | done, verified by CI |
 | 5 | Full round on a real range; kill-and-resume on device | range session (owner); `/mac-device` row 13 | owner; Mac + iPhone |
@@ -31,5 +31,5 @@ time.
 
 ## Order on the first Mac day
 
-`/mac-build` → `/mac-device` (with the DJI receiver) → `/detector-fixtures` for any recordings already on hand →
+`/mac-build` → `/mac-device` (with the External microphone) → `/detector-fixtures` for any recordings already on hand →
 `/mac-release` when the account is active. `/operate` begins after the first TestFlight build is in testers' hands.

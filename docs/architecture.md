@@ -11,7 +11,7 @@ One shooter, one device, on a trap range with poor signal. The app must time cal
 ```
 ┌─────────────┐  sound   ┌──────────────────────────────────────────────────────┐  files   ┌───────────┐
 │ Shooter,    │ ───────▶ │ iPhone / iPad                                        │ ───────▶ │ Files app │
-│ gun, DJI    │          │  mic / receiver → ShotTimer → Record screen → TrapData│  share   │ AirDrop   │
+│ gun, external microphone    │          │  mic / receiver → ShotTimer → Record screen → TrapData│  share   │ AirDrop   │
 │ receiver    │ ◀─────── │  readout, haptics, scorecard, CSV, PDF, backup       │ ───────▶ │ Mail      │
 └─────────────┘  screen  └──────────────────────────────────────────────────────┘          └───────────┘
                                              │ optional, failure tolerated
@@ -222,7 +222,7 @@ in a phase:
    gate: the detector moves into C++ too.
 2. **Kotlin plugin, three jobs only:** write and read AAC `.m4a`; send the start beep to the built‑in speaker; report
    raw‑input support and the input device list.
-3. **Scope of the timing promise:** tested phones with the USB‑C DJI Mic Mini 2. Other phones work, with the line
+3. **Scope of the timing promise:** tested phones with the USB‑C External microphone. Other phones work, with the line
    "This phone is not tested for timing" on the audio check line.
 4. **The Swift app is not touched.**
 5. **Same formats:** document v2 JSON, the CSV column layout, backup JSON, `.m4a` mono 128 kbit/s (ADR‑004). An iPhone
@@ -266,7 +266,7 @@ The nine decisions of ADR‑019 apply, read for Windows as follows:
 |---|---|
 | 1 Route | The same Dart detector in the same timing isolate, the same C ring buffer (`capture.c`, unchanged between the two platforms except for the backend, the export macro and the log). miniaudio opens **WASAPI** instead of AAudio. No detection logic in C. |
 | 2 Three plugin jobs | No Kotlin. The three jobs get a Windows implementation behind the same Dart interfaces: the device list and raw‑input support from miniaudio enumeration plus the endpoint's property store (`windows/devices_win.c`); the start beep on a miniaudio playback device chosen by name (`capture.c`); AAC `.m4a` through Media Foundation (phase D1). |
-| 3 Timing promise | The owner's PC with the DJI Mic Mini 2 receiver on USB. Every other PC works and reads "This computer is not tested for timing". |
+| 3 Timing promise | The owner's PC with the External microphone on USB. Every other PC works and reads "This computer is not tested for timing". |
 | 6 Same rules | No server, no analytics, no network at launch, weather the only call, sign‑in on the device only. "Timer stops in background" gets the desktop rule below. |
 | 9 Platform code | Windows‑only code stays in `trap_audio` (including its `windows/` folder), `trap_platform` and the app's generated `windows/` runner. |
 
@@ -280,7 +280,7 @@ The capture therefore opens **shared mode** at the mix format's rate, so neither
 (measured 47,792 frames a second over 10 s, start-up included; passthrough). The check line says `Windows shared mode
 (not raw)`. Windows' processing objects may run on a shared stream. Raw mode on Windows stays open in gate D0 row 4:
 either `AUDCLNT_STREAMOPTIONS_RAW` set before `Initialize` (a reviewed patch of miniaudio, or a small WASAPI capture of
-our own for Windows), or the record states that the DJI's USB driver applies no processing. The endpoint's own claim
+our own for Windows), or the record states that the external microphone's USB driver applies no processing. The endpoint's own claim
 (`System.Devices.AudioDevice.RawProcessingSupported`) and its shared‑mode format are read and logged next to the
 stream's. **Resolved by the owner, 21 Nov 2026: a reviewed miniaudio patch.** One switch, `wasapi.rawCapture`, adds
 `AUDCLNT_STREAMOPTIONS_RAW` to the `SetClientProperties` call miniaudio already makes before `Initialize`; the device

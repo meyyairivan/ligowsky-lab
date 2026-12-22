@@ -12,7 +12,7 @@ import TrapPlatform
 /// `-autoArm` sets Arming to Automatic (the default is "12 Seconds" on Record, ADR‑030), for the UI tests and
 /// screenshots that time a target with one tap on Record.
 /// `-store` (with `-uitest`) is for the App Store screenshots (`Scripts/store-screenshots.sh`): the scripted timer
-/// reports the DJI Mic Mini 2 receiver receiving, as at the range (owner, 11 Dec 2026), and leaves out the demo note.
+/// reports the External microphone receiving, as at the range (owner, 11 Dec 2026), and leaves out the demo note.
 /// For screenshots in CI, previews and review; nothing is written to the real store.
 enum DemoMode {
     static var isOn: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
@@ -153,7 +153,7 @@ struct SeededRandom {
     mutating func next(_ upper: Int) -> Int { min(upper - 1, Int(unit() * Double(upper))) }
 }
 
-/// A timer for demo mode: lists a DJI receiver and the phone mic, never starts the microphone.
+/// A timer for demo mode: lists an External microphone and the phone mic, never starts the microphone.
 /// With the extra launch argument `-uitest` it is the scripted timer of the UI tests (docs/testing.md): Start reports
 /// a started route, and every arm is answered 0.4 s later with a first shot at 612 ms and a target at 612 / 1034 ms,
 /// so the Record flow can be driven end to end in the simulator without audio.

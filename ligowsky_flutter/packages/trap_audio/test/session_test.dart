@@ -49,19 +49,19 @@ class Rig {
 void main() {
   group('start and stop', () {
     testWidgets('start asks for the microphone, sets the audio up once, and reports', (tester) async {
-      final rig = Rig(inputs: [phone, lark, dji]);
+      final rig = Rig(inputs: [phone, lark, extMic]);
       await rig.session.start();
       expect(rig.platform.asked, 1);
       expect(rig.platform.began, 1);
-      expect(rig.detector.preferred, [dji.id], reason: 'System default prefers the DJI receiver');
+      expect(rig.detector.preferred, [extMic.id], reason: 'System default prefers the External microphone');
       expect(rig.session.isRunning, isTrue);
       expect(
         rig.session.route,
-        const AudioRoute(id: '27', label: 'DJI MIC MINI', isExternal: true, kind: 'USB device'),
+        const AudioRoute(id: '27', label: 'External microphone', isExternal: true, kind: 'USB device'),
       );
       expect(rig.of<TimerStarted>().single, TimerStarted(route: rig.session.route, sampleRate: 48000));
       expect(rig.events.first, isA<TimerInputs>(), reason: 'the list is read first: System default needs it');
-      expect(rig.of<TimerInputs>().last.inputs, [phone, lark, dji]);
+      expect(rig.of<TimerInputs>().last.inputs, [phone, lark, extMic]);
       rig.session.arm(beep: false, once: true);
       expect(rig.detector.armed, [(false, true)]);
       await rig.session.stop();
@@ -72,8 +72,8 @@ void main() {
       expect(rig.detector.stopped, 1, reason: 'stop twice is one stop');
     });
 
-    testWidgets("the shooter's pick is honoured over the DJI receiver", (tester) async {
-      final rig = Rig(inputs: [phone, lark, dji]);
+    testWidgets("the shooter's pick is honoured over the External microphone", (tester) async {
+      final rig = Rig(inputs: [phone, lark, extMic]);
       await rig.session.start(input: lark);
       expect(rig.detector.preferred, [lark.id]);
       expect(rig.session.route.label, 'LARK M2');
@@ -109,7 +109,7 @@ void main() {
 
   group('gate A4 row 7: watchdog', () {
     testWidgets('a stall restarts the capture within 1 s, three times at most, then says so', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       await rig.session.start();
       await rig.flow(tester, 4); // 2 s of audio
       expect(rig.detector.rebuilt, 0);
@@ -162,7 +162,7 @@ void main() {
 
   group('gate A4 row 5: plug and unplug', () {
     testWidgets('unplug falls back to the phone mic, plug in recovers; the audio is set up once', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       await rig.session.start(record: true);
       expect(rig.session.route.isReferenceReceiver, isTrue);
       rig.events.clear();
@@ -174,7 +174,7 @@ void main() {
       expect(rig.detector.rebuilt, 0, reason: 'waits for the route to settle');
       await tester.pump(const Duration(milliseconds: 300));
       expect(rig.detector.rebuilt, 1);
-      expect(rig.detector.preferred.last, '', reason: 'System default with no DJI: the detector picks');
+      expect(rig.detector.preferred.last, '', reason: 'System default with no receiver: the detector picks');
       expect(rig.events, [
         const TimerInputs([phone]),
         const TimerRouteChanged(
@@ -188,11 +188,11 @@ void main() {
       expect(rig.detector.taps.last, 41);
 
       // and put back
-      rig.platform.inputs = [phone, dji];
+      rig.platform.inputs = [phone, extMic];
       rig.platform.controller.add(AudioPlatformEvent.devicesChanged);
       await tester.pump(const Duration(milliseconds: 300));
       expect(rig.detector.rebuilt, 2);
-      expect(rig.detector.preferred.last, dji.id);
+      expect(rig.detector.preferred.last, extMic.id);
       expect(rig.session.route.isReferenceReceiver, isTrue);
 
       expect(rig.platform.began, 1, reason: 'no re-application of the audio set-up while timing');
@@ -201,10 +201,10 @@ void main() {
       await rig.session.stop();
     });
 
-    testWidgets('an explicit pick stays the pick when the DJI is plugged in', (tester) async {
+    testWidgets('an explicit pick stays the pick when the receiver is plugged in', (tester) async {
       final rig = Rig(inputs: [phone, lark]);
       await rig.session.start(input: lark);
-      rig.platform.inputs = [phone, lark, dji];
+      rig.platform.inputs = [phone, lark, extMic];
       rig.platform.controller.add(AudioPlatformEvent.devicesChanged);
       await tester.pump(const Duration(milliseconds: 300));
       expect(rig.detector.preferred.last, lark.id);
@@ -212,7 +212,7 @@ void main() {
     });
 
     testWidgets('a device event with the same inputs restarts nothing', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       await rig.session.start();
       rig.platform.controller.add(AudioPlatformEvent.devicesChanged); // Android reports the list once on registering
       await rig.flow(tester, 2);
@@ -222,7 +222,7 @@ void main() {
     });
 
     testWidgets('a new sample rate after the change closes the recording and opens a new one', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       await rig.session.start(record: true);
       rig.detector.rateAfterRebuild = 44100;
       rig.platform.inputs = [phone];
@@ -281,7 +281,7 @@ void main() {
 
   group('round audio', () {
     testWidgets('recording starts with the timer; the tap is removed before the file is closed', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       rig.session.apply(
         TimerSettings()
           ..gateMode = CallGateMode.fixed
@@ -293,7 +293,7 @@ void main() {
       expect(rig.detector.taps.last, 41);
       expect(rig.recorder.meta['app'], 'LIGOWSKY-LAB');
       expect(rig.recorder.meta['session'], '20261120-0930-MT');
-      expect(rig.recorder.meta['mic'], 'DJI MIC MINI');
+      expect(rig.recorder.meta['mic'], 'External microphone');
       expect((rig.recorder.meta['timer']! as Map<String, Object?>)['gateDb'], 95);
       expect((rig.recorder.meta['timer']! as Map<String, Object?>)['gateMode'], 'fixed');
       await rig.session.stop();
@@ -318,7 +318,7 @@ void main() {
 
   group('gate A4 row 12: audio check line', () {
     testWidgets('device, sample rate, channel, mode, tested or not', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       rig.detector
         ..inputChannels = 2
         ..activeChannel = 1;
@@ -352,7 +352,7 @@ void main() {
       expect(InputMode.text(-1), 'input mode unknown');
     });
 
-    test('no phone is on the tested list before A8; a listed phone needs the DJI receiver', () {
+    test('no phone is on the tested list before A8; a listed phone needs the External microphone', () {
       expect(TestedPhones.models, isEmpty);
       expect(TestedPhones.isTested(model: 'Any Phone', isReferenceReceiver: true), isFalse);
     });
@@ -360,7 +360,7 @@ void main() {
 
   group('phase A8 (finding F1): the docs/performance.md intervals', () {
     testWidgets('timer.start runs from the granted microphone to the first level reading, once', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       await rig.session.start();
       expect(rig.marks.log, ['begin timer.start'], reason: 'still open: no level reading yet');
       rig.detector.onLevel?.call(-30, -20);
@@ -388,7 +388,7 @@ void main() {
     });
 
     testWidgets('timer.restart spans each rebuild of the capture', (tester) async {
-      final rig = Rig(inputs: [phone, dji]);
+      final rig = Rig(inputs: [phone, extMic]);
       await rig.session.start();
       rig.detector.onLevel?.call(-30, -20);
       await rig.flow(tester, 4);
@@ -397,7 +397,7 @@ void main() {
       expect(rig.marks.log, ['begin timer.start', 'end timer.start', 'begin timer.restart', 'end timer.restart']);
       await rig.session.stop();
 
-      final failing = Rig(inputs: [phone, dji]);
+      final failing = Rig(inputs: [phone, extMic]);
       await failing.session.start();
       failing.detector.onLevel?.call(-30, -20);
       failing.detector.failRebuild = true;

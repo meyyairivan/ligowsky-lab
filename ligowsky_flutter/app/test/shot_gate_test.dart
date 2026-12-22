@@ -94,7 +94,7 @@ void main() {
     expect(timer.settings.gateDb, isNull);
     await threeTargets(m, timer);
     expect(jsonDecode(store.string(AppState.gateMemoryKey)!), {
-      'mic': 'DJI MIC MINI',
+      'mic': 'External microphone',
       'callDb': 104.0,
       'shotDb': 118.0,
     });

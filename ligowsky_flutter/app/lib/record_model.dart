@@ -156,7 +156,7 @@ class RecordModel extends ChangeNotifier {
   bool _dropTarget = false;
 
   /// The memory, when it was learned on the microphone in use.
-  GateMemory? get _seed => _memory?.on(timer.route.label);
+  GateMemory? get _seed => _memory?.on(timer.route.displayName);
 
   double? get _shotGate => ShotGate.value(_settings.timer, shotLevels: _shotLevels, beep: _beep, seed: _seed?.shotDb);
 
@@ -180,7 +180,7 @@ class RecordModel extends ChangeNotifier {
     final m = GateMemory.learned(
       before: _memory,
       // not shown anywhere: the device's own name, so a level learned on one microphone is not used on another
-      mic: timer.route.label,
+      mic: timer.route.displayName,
       callLevels: round.callLevel,
       shotLevels: _shotLevels,
     );

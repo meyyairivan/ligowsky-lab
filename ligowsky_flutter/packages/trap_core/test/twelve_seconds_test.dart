@@ -68,7 +68,7 @@ void main() {
         ..place = 'Al Ain'
         ..field = 1;
       final s = RoundSession(round: r)..start();
-      s.recordTiming(0, firstShot: 0.6, secondShot: null, callLevel: 90, readyTime: 4.62, mic: 'DJI');
+      s.recordTiming(0, firstShot: 0.6, secondShot: null, callLevel: 90, readyTime: 4.62, mic: 'External microphone');
       expect(s.round.readyTime[0], 4.62);
       s.retime(0);
       expect(s.round.readyTime[0], isNull, reason: 'Re-time clears it with the times');

@@ -10,28 +10,28 @@
 Not yet ported: "Time a recording" (file analysis). It needs the detector's `process` and `setup` to be callable from a
 file reader; that is a two-word access change in `AudioDetector.swift`, done together with its regression fixtures.
 
-## Reference receiver: DJI Mic Mini 2
+## Reference receiver: External microphone
 
-The timer is tuned and tested with a DJI Mic Mini 2: transmitter on the shooter, receiver plugged into the iPhone.
+The timer is tuned and tested with an External microphone: transmitter on the shooter, receiver plugged into the iPhone.
 The phone mic is the fallback. `AudioDetector` is not changed for it; everything is in `TimerTypes`/`TimerSession`:
 
 | Where | What |
 |---|---|
-| `ReferenceReceiver.matches` | an external input whose port name contains "DJI" (any case) is the receiver |
-| `ReferenceReceiver.inputID` | System default: the DJI receiver over any other external input; none present → `""`, the detector's own rule (first external, else phone mic). An input the shooter picked always wins |
+| `ReferenceReceiver.matches` | an external input whose port name contains "external microphone" (any case) is the receiver |
+| `ReferenceReceiver.inputID` | System default: the External microphone over any other external input; none present → `""`, the detector's own rule (first external, else phone mic). An input the shooter picked always wins |
 | `AudioInput` / `AudioRoute.isReferenceReceiver` | for the Settings picker and the Timer tab |
-| `AudioDiagnostics.line` | the 7.0.7 audio check line, with the receiver named: `Audio in: DJI Mic Mini 2 receiver (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving` |
+| `AudioDiagnostics.line` | the 7.0.7 audio check line, with the receiver named: `Audio in: External microphone (USBAudio) · 48 kHz · 2 ch, using ch 1 · receiving` |
 
 Already in the detector and kept as is: a receiver can deliver 2 channels with only one transmitter live, so the
 louder channel is followed; a fresh engine after any hardware change; a watchdog restart after 1.5 s without audio
 (up to 3 times).
 
-To confirm on a device (Phase 4): the port name and port type iOS reports for the receiver (the match assumes "DJI"
+To confirm on a device (Phase 4): the port name and port type iOS reports for the receiver (the match assumes "external microphone"
 appears in the name), plug in before Start, plug in and unplug during timing, transmitter off and on.
 
-Verify on a device, never only in the simulator: the simulator has no DJI receiver, route changes or real latency.
+Verify on a device, never only in the simulator: the simulator has no External microphone, route changes or real latency.
 
 `RoundRecorder.folder` is `Documents/Recordings`; `TrapCore.AppConstants.recordingsFolder` carries the same name for the platform package.
 
 Tests (`ShotTimerTests`, simulator, run in CI): settings mapping, event flow through fake detector callbacks, share
-guard, DJI recognition, System default preference, audio check line.
+guard, external microphone recognition, System default preference, audio check line.

@@ -29,7 +29,7 @@ public struct AppSettings: Equatable, Codable, Sendable {
     public var unfinishedReminder = true
     /// Record round audio while timing. Used only where `RoundAudio.isOffered`; the released app never saves audio.
     public var roundAudio = false
-    /// The input the shooter picked; "" is System default (DJI receiver first).
+    /// The input the shooter picked; "" is System default (External microphone first).
     public var preferredInputID = ""
 
     public init() {}

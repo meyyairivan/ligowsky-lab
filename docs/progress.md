@@ -13,7 +13,7 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 
 > **State on 1 December 2026 (owner).** Both apps are complete and free (ADR‑024: nothing sold, no store library in
 > either build, Analysis open to everyone). The owner checked the Android app on a real phone and reports it working.
-> The iPhone + DJI, range and App Store rows below stay ⏳: the owner runs the real‑phone checks later, starting from
+> The iPhone + external microphone, range and App Store rows below stay ⏳: the owner runs the real‑phone checks later, starting from
 > the 1.0.0 (1) development build made on the Mac today.
 
 > **Correction (22 October 2026, `d4852de`).** Until this commit the iOS CI job could not fail: `xcodebuild | xcpretty`
@@ -26,7 +26,7 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 | Where | What it can prove |
 |---|---|
 | GitHub Actions (macOS runners) | compiles every package and the app; unit and simulator tests; golden fixtures |
-| Owner's iPhone + DJI Mic Mini 2 | timing, receiver behaviour, battery, kill‑and‑resume, real‑range round |
+| Owner's iPhone + External microphone | timing, receiver behaviour, battery, kill‑and‑resume, real‑range round |
 | A Mac with Xcode | SwiftUI previews, Instruments, archive and App Store submission; driven by `/mac-build`, `/mac-device`, `/mac-release` (phase map: `.claude/skills/mac-build/reference/phase-map.md`) |
 
 ## Phase 0 — Discovery and decisions ✅
@@ -66,11 +66,11 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 |---|---|
 | Detector and recorder byte‑identical to the app; `TimerSession` replaces `MicBridge` | ✅ |
 | `ShotTimerTests` run in CI | ✅ |
-| DJI Mic Mini 2 as reference receiver: recognised, preferred under System default, named on the check line | ✅ |
-| Port name of the DJI receiver confirmed on a device | ⏳ iPhone + DJI |
+| External microphone as reference receiver: recognised, preferred under System default, named on the check line | ✅ |
+| Port name of the External microphone confirmed on a device | ⏳ iPhone + external microphone |
 | Detector regression recordings (9 range videos, 18 Oct mic test) with expected times | ⏳ owner; intake with `/detector-fixtures` (`Tools/detector-fixtures/`) |
 | `FileAnalyzer` ("Time a recording"), `DetectorFixture`, `DetectorRegressionTests` (skips until fixtures exist; synthetic call-and-shot test always runs) | 🟡 |
-| Device checks: plug/unplug, call, Low Power Mode, 1 h < 10 % battery | ⏳ iPhone + DJI |
+| Device checks: plug/unplug, call, Low Power Mode, 1 h < 10 % battery | ⏳ iPhone + external microphone |
 
 ## Phase 5 — Record and Timer screens
 
@@ -138,7 +138,7 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 | 2026‑10‑22 | `d3dd287` | TrapCore: `toFixed` rounding fixed, CI TrapCore green |
 | 2026‑10‑22 | `a769e74` | TrapData: NaN crash and test fixed; whole CI green |
 | 2026‑10‑22 | `e268864` | Docs record the green CI |
-| 2026‑10‑22 | `2aa796f` | ShotTimer: DJI Mic Mini 2 preferred; ShotTimer tests in CI |
+| 2026‑10‑22 | `2aa796f` | ShotTimer: External microphone preferred; ShotTimer tests in CI |
 | 2026‑10‑22 | `3964ab8` | TrapReports tested in CI; this tracker |
 | 2026‑10‑22 | `27f40f5` | `TrapApp` package linked into the Xcode project (ADR‑017); hybrid sources out of the target |
 | 2026‑10‑22 | `31cd9c7` | Native Record, Timer, Rounds, Analysis, Schemes, Settings; `TimingFlow`; CI green |

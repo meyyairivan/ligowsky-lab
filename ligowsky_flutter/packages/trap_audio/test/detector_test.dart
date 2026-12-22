@@ -132,8 +132,8 @@ void main() {
 
   group('input rule and recorder files', () {
     test('the detector opens the preferred device, else the first external, else the system default', () {
-      expect(LiveDetector.resolveDeviceId('27', [phone, lark, dji]), 27);
-      expect(LiveDetector.resolveDeviceId('', [phone, lark, dji]), 21, reason: 'the first external input');
+      expect(LiveDetector.resolveDeviceId('27', [phone, lark, extMic]), 27);
+      expect(LiveDetector.resolveDeviceId('', [phone, lark, extMic]), 21, reason: 'the first external input');
       expect(LiveDetector.resolveDeviceId('', [phone]), 0, reason: 'the system default');
       expect(LiveDetector.resolveDeviceId('27', [phone]), 0, reason: 'a pick that is gone: back to the phone mic');
       expect(LiveDetector.resolveDeviceId('27', [phone, lark]), 21);

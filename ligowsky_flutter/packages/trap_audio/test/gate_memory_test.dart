@@ -95,29 +95,29 @@ void main() {
 
   group('GateMemory', () {
     test('learns a level once the round has three of it', () {
-      expect(GateMemory.learned(before: null, mic: 'DJI', callLevels: [101, null, 104], shotLevels: [118]), isNull);
-      final m = GateMemory.learned(before: null, mic: 'DJI', callLevels: [101, 104, 99], shotLevels: [118, 117]);
-      expect(m, const GateMemory(mic: 'DJI', callDb: 101));
-      final n = GateMemory.learned(before: m, mic: 'DJI', callLevels: [101, 104], shotLevels: [118, 117, 119]);
-      expect(n, const GateMemory(mic: 'DJI', callDb: 101, shotDb: 118), reason: 'the call level is kept');
+      expect(GateMemory.learned(before: null, mic: 'External microphone', callLevels: [101, null, 104], shotLevels: [118]), isNull);
+      final m = GateMemory.learned(before: null, mic: 'External microphone', callLevels: [101, 104, 99], shotLevels: [118, 117]);
+      expect(m, const GateMemory(mic: 'External microphone', callDb: 101));
+      final n = GateMemory.learned(before: m, mic: 'External microphone', callLevels: [101, 104], shotLevels: [118, 117, 119]);
+      expect(n, const GateMemory(mic: 'External microphone', callDb: 101, shotDb: 118), reason: 'the call level is kept');
     });
 
     test('another microphone starts again', () {
-      const dji = GateMemory(mic: 'DJI', callDb: 101, shotDb: 118);
-      expect(dji.on('DJI'), dji);
-      expect(dji.on('Phone'), isNull);
-      expect(GateMemory.learned(before: dji, mic: 'Phone', callLevels: [90], shotLevels: []), dji);
+      const extMic = GateMemory(mic: 'External microphone', callDb: 101, shotDb: 118);
+      expect(extMic.on('External microphone'), extMic);
+      expect(extMic.on('Phone'), isNull);
+      expect(GateMemory.learned(before: extMic, mic: 'Phone', callLevels: [90], shotLevels: []), extMic);
       expect(
-        GateMemory.learned(before: dji, mic: 'Phone', callLevels: [90, 91, 92], shotLevels: []),
+        GateMemory.learned(before: extMic, mic: 'Phone', callLevels: [90, 91, 92], shotLevels: []),
         const GateMemory(mic: 'Phone', callDb: 91),
       );
-      expect(GateMemory.learned(before: dji, mic: '', callLevels: [90, 91, 92], shotLevels: []), dji);
+      expect(GateMemory.learned(before: extMic, mic: '', callLevels: [90, 91, 92], shotLevels: []), extMic);
     });
 
     test('round trip, and nothing from a broken value', () {
-      const m = GateMemory(mic: 'DJI', callDb: 101.5, shotDb: 118);
+      const m = GateMemory(mic: 'External microphone', callDb: 101.5, shotDb: 118);
       expect(GateMemory.fromJson(jsonDecode(jsonEncode(m.toJson())) as Map<String, Object?>), m);
-      expect(GateMemory.fromJson(const {'mic': 'DJI'}), isNull);
+      expect(GateMemory.fromJson(const {'mic': 'External microphone'}), isNull);
       expect(GateMemory.fromJson(const {'callDb': 101}), isNull);
       expect(GateMemory.fromJson(const {'mic': 3, 'callDb': 'x'}), isNull);
     });

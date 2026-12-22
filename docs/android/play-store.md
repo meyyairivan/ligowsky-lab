@@ -28,7 +28,7 @@ uploaded to Google.
   No app change was needed for this step.
 - **Application id**: `com.arthagnanam.ligowsky`, unchanged. It is not shown to people and cannot be changed after
   the first upload.
-- **Not in the name**: "Olympic", "ISSF" and "DJI", for the same reason as on the App Store (other organisations'
+- **Not in the name**: "Olympic", "ISSF" and "external microphone", for the same reason as on the App Store (other organisations'
   trademarks).
 
 ## 2. Short description
@@ -40,7 +40,7 @@ which is too short for this field. 78 of 80 characters, owner approved 11 Dec 20
 Trap shot timer and scorecard: time every call, record 25 targets, no account.
 ```
 
-Only words from the approved App Store text; "Olympic", "ISSF" and "DJI" are left out as in the name.
+Only words from the approved App Store text; "Olympic", "ISSF" and "external microphone" are left out as in the name.
 
 ## 3. Description
 

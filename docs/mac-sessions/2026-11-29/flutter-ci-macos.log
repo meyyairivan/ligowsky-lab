@@ -802,7 +802,7 @@ A6 row 7: 150 machines (10 schemes × 15) compared with schemes.json on the Sche
 
 ==== flutter test: packages/trap_audio (gate A4 rows 1 and 2 are OPEN: no fixture in Tools/detector-fixtures, its test and the runner are left out)
 00:00 +0: loading ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_audio/test/windows_test.dart
-00:00 +0: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_audio/test/windows_test.dart: gate D0: Windows inputs a DJI receiver on USB is external and is the reference receiver
+00:00 +0: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_audio/test/windows_test.dart: gate D0: Windows inputs an External microphone on USB is external and is the reference receiver
 00:00 +1: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_audio/test/gate_test.dart: every Swift test of ShotTimerTests has a Dart twin of the same name
 00:00 +2: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_audio/test/gate_test.dart: every Swift test of ShotTimerTests has a Dart twin of the same name
 00:00 +3: ~/Desktop/ligowsky-lab/ligowsky_flutter/packages/trap_audio/test/gate_test.dart: every Swift test of ShotTimerTests has a Dart twin of the same name

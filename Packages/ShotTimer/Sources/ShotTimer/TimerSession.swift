@@ -106,7 +106,7 @@ public final class TimerSession: ShotTimerControlling {
             return
         }
         if isRunning { stop() }                       // closes an open recording and cancels a pending restart
-        if inputs.isEmpty { refreshInputs() }         // System default needs the list to find the DJI receiver
+        if inputs.isEmpty { refreshInputs() }         // System default needs the list to find the External microphone
         do {
             try detector.start(preferredInput: ReferenceReceiver.inputID(for: input, among: inputs))
             isRunning = true
@@ -145,7 +145,7 @@ public final class TimerSession: ShotTimerControlling {
     }
 
     private func beginRecording() -> String? {
-        let meta: [String: Any] = ["app": "LIGOWSKY-LAB", "session": recordName, "mic": route.label,
+        let meta: [String: Any] = ["app": "LIGOWSKY-LAB", "session": recordName, "mic": route.shownName,
                                    "timer": ["callDb": settings.callDb, "shotDb": settings.shotDb, "echoMs": settings.echoMs, "offset": settings.offset,
                                              "minCallMs": settings.minCallMs, "secondWinMs": settings.secondWinMs, "gateDb": settings.gateDb.map { $0 as Any } ?? NSNull(),
                                              "gateMode": settings.gateMode.rawValue, "gateMargin": settings.gateMargin]]

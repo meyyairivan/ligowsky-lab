@@ -1,7 +1,7 @@
 # LIGOWSKY LAB for iPhone and iPad
 
 A native SwiftUI app for Olympic Trap athletes: a call‑to‑shot timer that listens through the microphone or a
-**DJI Mic Mini 2** receiver, a 25‑target round recorder, break distance, analysis and exports.
+**External microphone** receiver, a 25‑target round recorder, break distance, analysis and exports.
 **Local‑first: no account, no server.** The only network call is the optional weather fill. iOS 17+, iPhone and iPad.
 
 | | |
@@ -44,7 +44,7 @@ import a backup**. Rounds you already have are never replaced.
 
 ## If the audio check line says NO AUDIO
 
-1. Read the **Audio in** line on the Timer tab: it names the **DJI Mic Mini 2 receiver** when that is the input.
+1. Read the **Audio in** line on the Timer tab: it names the **External microphone** when that is the input.
 2. **NO AUDIO**: unplug and replug the receiver, switch the transmitter off and on, then Stop and Start timer.
 3. **receiving** but no calls are heard: the transmitter is muted or not paired (check the receiver's screen).
 4. Still stuck: **Settings → About → Send diagnostics** and mail the file.
@@ -60,7 +60,7 @@ import a backup**. Rounds you already have are never replaced.
 - The echo of a shot no longer counts as a 2nd shot.
 - Call onset is traced back to the background level. The fixed timing offset fell from about 5 ms to under 1 ms.
 
-**Ver 7.0.4 range flow and DJI fix.**
+**Ver 7.0.4 range flow and external microphone fix.**
 - Timing follows the target on screen: call and shots, then direction and result, then the timer arms for the next target and resets to 0.000. Shots fired while you enter a result are ignored.
 - Skip = no time for this target. Re-time T# = time the selected target again.
 - External receivers: a fresh audio engine after any hardware change, a watchdog that restarts audio if nothing arrives for 1.5 s (up to 3 times), the louder of 2 channels is used, and System default picks a plugged-in receiver over the phone mic.

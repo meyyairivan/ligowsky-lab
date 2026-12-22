@@ -67,7 +67,7 @@ final class RoundSessionTests: XCTestCase {
     func testNoTargetAndUndo() throws {
         var s = RoundSession(round: ready()); try s.start()
         try s.record(direction: .left)
-        s.recordTiming(at: 0, firstShot: 0.7, secondShot: nil, callLevel: 90, mic: "DJI")
+        s.recordTiming(at: 0, firstShot: 0.7, secondShot: nil, callLevel: 90, mic: "External microphone")
         s.skipTiming(at: 0)
         s.noTarget()
         XCTAssertNil(s.round.directions[0]); XCTAssertNil(s.round.firstShot[0]); XCTAssertEqual(s.round.noTarget[0], 1); XCTAssertFalse(s.skipped.contains(0))

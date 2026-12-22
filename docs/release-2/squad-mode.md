@@ -22,7 +22,7 @@ to **each athlete's own account**.
 2. Range, field, scheme, type and weather: entered once, shared by every round in the squad.
 3. Add 1–6 athletes **in shooting order** (drag to reorder). Each gets a start station from the order, as ISSF squads
    do; the coach can change it.
-4. **Timing per athlete**: DJI receiver (one athlete, the one wearing the transmitter), phone mic (less accurate at a
+4. **Timing per athlete**: External microphone (one athlete, the one wearing the transmitter), phone mic (less accurate at a
    distance), or none.
 
 ## Recording
@@ -79,5 +79,5 @@ On a real range with a squad of 6:
 - 6 complete rounds recorded on one phone, station rotation correct for every shooter;
 - each linked athlete sees their round on their own phone after sync, with correct score and "Recorded by";
 - undo across shooters, NO TARGET and kill‑and‑resume work mid‑squad;
-- the DJI athlete's call‑to‑shot times within 7 ms of reference; others' timing as chosen;
+- the external microphone athlete's call‑to‑shot times within 7 ms of reference; others' timing as chosen;
 - document v2 JSON and CSV of each round byte‑identical in shape to a single round (golden tests green).

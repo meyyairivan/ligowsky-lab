@@ -39,7 +39,7 @@ Future<(AppModel, ScriptedTimer, NoScreenAwake, NoHaptics)> emptyApp({List<Round
   final timer = ScriptedTimer()
     ..inputs = const [
       AudioInput(id: '3', label: 'Phone microphone', isExternal: false, kind: 'built-in mic'),
-      AudioInput(id: '9', label: 'DJI MIC MINI', isExternal: true, kind: 'USB device'),
+      AudioInput(id: '9', label: 'External microphone', isExternal: true, kind: 'USB device'),
     ];
   final screen = NoScreenAwake();
   final haptics = NoHaptics();
@@ -91,7 +91,7 @@ void feedTimer(ScriptedTimer timer) {
     ..voiceDb = 104
     ..peakDb = 131
     ..diagnostics = (AudioDiagnostics()
-      ..label = 'DJI MIC MINI'
+      ..label = 'External microphone'
       ..portType = 'USB device'
       ..rate = 48000
       ..hardwareRate = 48000
@@ -599,7 +599,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('System default (external microphone)'), findsWidgets);
       expect(find.text('External microphone'), findsOneWidget);
-      expect(find.textContaining('DJI'), findsNothing, reason: "no maker's name on the screen");
+      expect(find.textContaining('Technology'), findsNothing, reason: "no maker's name on the screen");
       await tester.tap(find.text('Phone microphone').last);
       await tester.pumpAndSettle();
       expect(app.settings.preferredInputID, '3');

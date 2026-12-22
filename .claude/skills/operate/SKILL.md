@@ -33,7 +33,7 @@ fixed targets and turning findings into small, ordinary engineering tasks.
 1. `/mac-build` on the new Xcode; fix what breaks (usually deprecations).
 2. The regression set and the UI test are part of stage 1 (`sim-test-ShotTimer`, `ui-test`). Both must pass before
    the beta is called compatible.
-3. `/mac-device` rows 1 to 5 on a phone running the beta, with the DJI receiver: the audio route behaviour is what
+3. `/mac-device` rows 1 to 5 on a phone running the beta, with the External microphone: the audio route behaviour is what
    iOS betas change most often.
 
 ## Quarterly

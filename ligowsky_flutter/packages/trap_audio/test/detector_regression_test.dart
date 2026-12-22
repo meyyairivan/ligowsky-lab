@@ -64,13 +64,13 @@ void main() {
     test('testPrintTimesForAndroidComparison', () {
       final swift = Regression.parseSwift([
         "Test Case '-[ShotTimerTests.DetectorRegressionTests testPrintTimesForAndroidComparison]' started.",
-        'A0 2026-10-18-dji-s3.wav 1 612.479 1034.021',
-        'A0 2026-10-18-dji-s3.wav 2 587.500 none',
-        'A4 2026-10-18-dji-s3.wav targets 2 rejects 3',
+        'A0 2026-10-18-ext-mic-s3.wav 1 612.479 1034.021',
+        'A0 2026-10-18-ext-mic-s3.wav 2 587.500 none',
+        'A4 2026-10-18-ext-mic-s3.wav targets 2 rejects 3',
         'A0-missing other.wav: run the Dart runner on the fixtures first, it writes the WAV',
       ]);
-      expect(swift.keys, ['2026-10-18-dji-s3.wav']);
-      final s = swift['2026-10-18-dji-s3.wav']!;
+      expect(swift.keys, ['2026-10-18-ext-mic-s3.wav']);
+      final s = swift['2026-10-18-ext-mic-s3.wav']!;
       expect(s.targets, [(612.479, 1034.021), (587.5, null)]);
       expect(s.targetCount, 2);
       expect(s.rejectCount, 3);

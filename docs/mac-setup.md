@@ -42,7 +42,7 @@ claude mcp add --transport stdio xcode -- xcrun mcpbridge
 |---|---|
 | Build, fix compile errors, run unit tests, boot simulator, install and launch, screenshots, logs | XcodeBuildMCP |
 | Live diagnostics as you edit, builds and tests inside the open Xcode, **render a SwiftUI Preview** to an image | Xcode MCP bridge (`xcrun mcpbridge`) |
-| Microphone, DJI receiver, timing accuracy | Real iPhone, Xcode Run; not the simulator |
+| Microphone, External microphone, timing accuracy | Real iPhone, Xcode Run; not the simulator |
 
 Xcode may ask to allow the MCP connection the first few times; accept it.
 

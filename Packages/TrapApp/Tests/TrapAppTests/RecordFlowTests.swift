@@ -10,7 +10,7 @@ final class ScriptedTimer: ShotTimerControlling {
     var isRunning = false
     var isRecording = false
     var inputs: [AudioInput] = []
-    var route = AudioRoute(id: "dji", label: "DJI MIC MINI", isExternal: true)
+    var route = AudioRoute(id: "ext-mic", label: "External microphone", isExternal: true)
     var sampleRate: Double = 48_000
     var diagnostics = AudioDiagnostics()
     var voiceDb: Double?

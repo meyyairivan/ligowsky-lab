@@ -22,7 +22,7 @@
 ## The three ways to get a Mac
 
 ### 1. A physical Mac
-Any Mac that runs the Xcode version supporting iOS 17 and the iPhone 17 Pro Max. Xcode 26 needs macOS Sequoia or newer: an Apple silicon Mac, or a 2019 or later Intel model. A Mac mini is the cheapest permanent setup. Needed anyway for Phase 4 (DJI receiver, route changes, timing on a real device) and convenient for the final App Store steps.
+Any Mac that runs the Xcode version supporting iOS 17 and the iPhone 17 Pro Max. Xcode 26 needs macOS Sequoia or newer: an Apple silicon Mac, or a 2019 or later Intel model. A Mac mini is the cheapest permanent setup. Needed anyway for Phase 4 (External microphone, route changes, timing on a real device) and convenient for the final App Store steps.
 
 Setup: `docs/mac-setup.md` (Xcode, `xcode-select`, Node, Claude Code, enable *Allow external agents to use Xcode tools*).
 
@@ -49,4 +49,4 @@ The cloud session could not reach `download.swift.org` (network policy denied th
 1. Connect GitHub now; let CI compile everything on Apple's hosted runners on every push.
 2. Use GitHub Actions as the daily build loop; fix what the logs show.
 3. Optionally allow `download.swift.org` so the cloud session can test TrapCore itself.
-4. Get access to a physical Mac for Phase 4 device verification (DJI receiver, 1 hour timing, battery) and for the final App Store submission.
+4. Get access to a physical Mac for Phase 4 device verification (External microphone, 1 hour timing, battery) and for the final App Store submission.

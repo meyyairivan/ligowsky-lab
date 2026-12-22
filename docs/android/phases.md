@@ -25,7 +25,7 @@ phases if it needs a fact from them. It does not re-read the background pages.
 |---|---|
 | 1 | **Route:** all app code in Dart. The detector is one Dart file running in a background isolate. Capture is C: miniaudio plus a small ring buffer with a lost-sample counter, no detection logic. Fallback, decided only at the A0 gate: the detector moves into C++ too. |
 | 2 | **Kotlin plugin, three jobs only:** write and read AAC `.m4a`; send the start beep to the built-in speaker; report raw-input support and the input device list. |
-| 3 | **Scope of the timing promise:** tested phones with the USB-C DJI Mic Mini 2. Other phones work, with the line "This phone is not tested for timing" on the audio check line. |
+| 3 | **Scope of the timing promise:** tested phones with the USB-C External microphone. Other phones work, with the line "This phone is not tested for timing" on the audio check line. |
 | 4 | **The Swift app is not touched.** `AudioDetector.swift` is the reference the Dart detector is compared against (CLAUDE.md rule 1). |
 | 5 | **Same formats:** document v2 JSON, the CSV column layout, backup JSON, `.m4a` mono 128 kbit/s. An iPhone backup restores on Android and back. |
 | 6 | **Same rules as iOS:** no server, no analytics, no network at launch, weather is the only call; timer stops in background; no required sign-in and an optional profile on the device (ADR-021, 26 Nov 2026, in place of ADR-018; phase P1); Olympic Trap facts fixed; range flow as in 7.0.7. |
@@ -65,12 +65,12 @@ Package layout (mirrors the Swift packages):
 
 | Item | Needed by | Without it |
 |---|---|---|
-| USB-C DJI Mic Mini 2 receiver and one Android phone | A0 | A0 cannot close |
+| USB-C External microphone and one Android phone | A0 | A0 cannot close |
 | Regression recordings (9 range videos, the 18 Oct mic test) → `Tools/detector-fixtures/` (today it holds only the script and README) | A0 (2–3), A4 (all) | A4 cannot close; no timing claim on any platform |
 | A Mac session to run the Swift detector over the same recordings (reference times) | A4 | A4 cannot close |
 | List of 4–6 phones to test | A8 | timing promise covers only the A0 phone |
 | An iPhone for the side-by-side range round and a backup file | A3, A5 | those rows stay open |
-| The Windows PC with a free USB port for the DJI receiver, and speakers | D0 | D0 cannot close |
+| The Windows PC with a free USB port for the External microphone, and speakers | D0 | D0 cannot close |
 | A second Windows PC without developer tools | D2 | the clean-install row stays open |
 | A code-signing certificate, or the owner's written acceptance of an unsigned installer | D2 | D2 cannot close |
 
@@ -80,19 +80,19 @@ A1, A2, A3 (except the iPhone backup row) and A6 need no hardware and can run wh
 
 | Phase | Name | Needs | Gate in one line |
 |:---:|---|---|---|
-| A0 | Decision and audio proof | phone, DJI, 2–3 recordings | Dart detector + C capture gives the Swift times, raw input confirmed, 1 h with zero lost samples → go |
+| A0 | Decision and audio proof | phone, external microphone, 2–3 recordings | Dart detector + C capture gives the Swift times, raw input confirmed, 1 h with zero lost samples → go |
 | A1 | Foundation and design system | PC | CI green; debug APK runs; gallery in light and dark |
 | A2 | Round logic (`trap_core`) | PC | all six fixture files pass under `dart test`; no Flutter import |
 | A3 | Storage (`trap_data`) | PC, iPhone backup | repository tests green; iPhone backup restores identically; 2,000-round list first page < 50 ms |
-| A4 | Timer engine (`trap_audio`) | phone, DJI, all recordings, Mac | every fixture equals Swift; plug/unplug, call, watchdog and `.m4a` proven on the phone |
-| A5 | App shell, Home, Record, Timer | phone, DJI, range, iPhone | range-flow tests green; one real 25-target round equal to the iPhone; kill-and-resume |
+| A4 | Timer engine (`trap_audio`) | phone, external microphone, all recordings, Mac | every fixture equals Swift; plug/unplug, call, watchdog and `.m4a` proven on the phone |
+| A5 | App shell, Home, Record, Timer | phone, external microphone, range, iPhone | range-flow tests green; one real 25-target round equal to the iPhone; kill-and-resume |
 | A6 | Rounds, Analysis, Schemes, Finals, exports | PC, phone | CSV byte-identical to Swift; PDF text selectable; lists paged |
 | A7 | Sign-in, Settings, platform | phone | account, backup, weather, power and notification policies observed on the phone |
 | A8 | Device certification and release build | phone list | 18-row checklist 100 % on every listed phone; signed release APK installed |
 | A9 | Google Play (only when the owner decides) | Play account, 12 testers | closed test done; production approved |
-| D0 | Desktop decision and audio proof (after A8) | Windows PC, DJI, all recordings | WASAPI capture gives the Android times to the sample, raw input confirmed, 1 h with zero lost samples → go |
-| D1 | The app on desktop | Windows PC, DJI | every screen and feature works with mouse, keyboard and a large window; backups move both ways |
-| D2 | Desktop certification and installer | Windows PC, DJI, a second PC | signed installer works on a clean PC; fixtures within 7 ms on the release build |
+| D0 | Desktop decision and audio proof (after A8) | Windows PC, external microphone, all recordings | WASAPI capture gives the Android times to the sample, raw input confirmed, 1 h with zero lost samples → go |
+| D1 | The app on desktop | Windows PC, external microphone | every screen and feature works with mouse, keyboard and a large window; backups move both ways |
+| D2 | Desktop certification and installer | Windows PC, external microphone, a second PC | signed installer works on a clean PC; fixtures within 7 ms on the release build |
 
 Mac work (the Swift comparisons, the macOS desktop build) is last and is listed in `docs/android/mac-notes.md`.
 
@@ -118,12 +118,12 @@ Mac work (the Swift comparisons, the macOS desktop build) is last and is listed 
 | # | Row | Proof |
 |---|---|---|
 | 1 | ADR-019 written, README line fixed, CLAUDE.md Android section added | file diff |
-| 2 | miniaudio grants the unprocessed preset and opens the DJI by device id (or the Kotlin lines that do it are written) | screen photo + log |
-| 3 | DJI over USB-C delivers 48 kHz with no resampling; channel used is stated | log |
+| 2 | miniaudio grants the unprocessed preset and opens the external microphone by device id (or the Kotlin lines that do it are written) | screen photo + log |
+| 3 | external microphone over USB-C delivers 48 kHz with no resampling; channel used is stated | log |
 | 4 | Dart detector on 2–3 recordings (file input): every call-to-shot time within 1 ms of the Swift detector and within 7 ms of the expected time | runner output beside Swift output |
-| 5 | Same recordings played at the phone and captured live with the DJI: times within 7 ms of expected | table |
+| 5 | Same recordings played at the phone and captured live with the external microphone: times within 7 ms of expected | table |
 | 6 | One hour of capture with the screen on: lost samples = 0, isolate never more than 100 ms behind | log |
-| 7 | Start beep comes from the phone speaker with the DJI plugged in | owner's check |
+| 7 | Start beep comes from the phone speaker with the external microphone plugged in | owner's check |
 | 8 | minSdk and miniaudio version fixed and recorded | gate record |
 | 9 | **Go / no-go written by the owner.** If rows 4–6 fail on the Dart detector, the record says "detector moves to C++" and A4 is re-scoped before it starts | signed line |
 
@@ -238,7 +238,7 @@ gate record.
 2. C capture: miniaudio, 48 kHz, unprocessed, ring buffer, overrun counter, device selection, clean stop.
 3. `TimerSession` in Dart with the same events: started, inputs, route, restarted, error, first, target, reject, level,
    diag, saved. Audio configuration set once at start and never re-applied while timing.
-4. `ReferenceReceiver` (DJI recognised by device name; System default prefers it; an explicit pick always wins),
+4. `ReferenceReceiver` (external microphone recognised by device name; System default prefers it; an explicit pick always wins),
    `AudioDiagnostics.line` naming device, mode and tested/not-tested.
 5. Watchdog (0.5 s stall, three restarts), audio-focus loss (phone call), plug and unplug recovery.
 6. Kotlin plugin: `.m4a` encoder fed from the same channel the detector hears; `.m4a` decoder; beep to the built-in
@@ -253,7 +253,7 @@ gate record.
 | 1 | Regression runner: **every** fixture, every call-to-shot time within 1 ms of Swift and within 7 ms of expected; same count of targets and rejects | runner table |
 | 2 | Runner is in CI and fails the build on any difference | run log |
 | 3 | Ported `ShotTimerTests` all pass | output |
-| 4 | Live on the phone with the DJI: fixtures played back, times within 7 ms of expected | table |
+| 4 | Live on the phone with the external microphone: fixtures played back, times within 7 ms of expected | table |
 | 5 | Unplug the receiver while timing → state line, falls back to the phone mic; plug in → recovers; no crash, no restart of timing settings mid-target | device log |
 | 6 | Incoming call while timing → timer stops cleanly, resumes on demand | device log |
 | 7 | Forced stall → watchdog restarts within 1 s, at most three times, then an error state | test + device log |
@@ -379,7 +379,7 @@ release signing (keystore kept outside the repo), R8 rules, versioning, `Scripts
 
 | # | Row | Proof |
 |---|---|---|
-| 1 | Checklist: 18 of 18 rows pass on **each** listed phone with the DJI | one filled checklist per phone |
+| 1 | Checklist: 18 of 18 rows pass on **each** listed phone with the external microphone | one filled checklist per phone |
 | 2 | Regression fixtures played live on each listed phone: all times within 7 ms | one table per phone |
 | 3 | A phone off the list shows the "not tested for timing" line and still works | screenshot |
 | 4 | Signed release APK/AAB builds from a clean checkout with one command | output |
@@ -419,7 +419,7 @@ The fixed decisions and the rules for every phase above apply unchanged, with th
 |---|---|
 | 1 Route | Same Dart detector, same isolate, same C ring buffer. miniaudio opens **WASAPI** instead of AAudio. No detection logic in C. |
 | 2 Kotlin plugin, three jobs | Kotlin does not exist on Windows. The same three jobs get a Windows implementation behind the same Dart interface: AAC `.m4a` write and read (Media Foundation), the start beep on the PC's speakers (a miniaudio playback device chosen by id), raw-input support and the input device list (miniaudio enumeration). |
-| 3 Timing promise | The owner's PC with the DJI Mic Mini 2 receiver on USB. Other PCs work, with "This computer is not tested for timing" on the audio check line. |
+| 3 Timing promise | The owner's PC with the External microphone on USB. Other PCs work, with "This computer is not tested for timing" on the audio check line. |
 | 6 Same rules | No server, no analytics, no network at launch, weather the only call, sign-in on the device only. "Timer stops in background" needs a desktop meaning; it is decided in D0 (row 7). |
 | 9 Platform code | Windows-only code stays in `trap_audio`, `trap_platform` and the Windows plugin folder, as Android-only code does. |
 
@@ -447,13 +447,13 @@ C file and its Dart interface, `TimerSession.swift` (session setup only).
 | # | Row | Proof |
 |---|---|---|
 | 1 | ADR-020 written; minimum Windows version and installer format fixed and recorded | file diff |
-| 2 | miniaudio opens the DJI receiver by device id over WASAPI | screenshot + log |
+| 2 | miniaudio opens the External microphone by device id over WASAPI | screenshot + log |
 | 3 | The stream is 48 kHz with no resampling by miniaudio or by Windows (device format read back; shared-mode mix format stated), channel used is stated | log |
 | 4 | Windows audio enhancements are off for the capture stream (raw mode), or the record states that this PC's driver offers no raw mode and what was done instead | log |
 | 5 | Every regression fixture through the desktop build: same times as the Android build to the sample, and within 7 ms of expected | runner output beside the A4 output |
-| 6 | The fixtures played at the PC and captured live with the DJI: times within 7 ms of expected | table |
+| 6 | The fixtures played at the PC and captured live with the external microphone: times within 7 ms of expected | table |
 | 7 | One hour of capture: lost samples = 0, isolate never more than 100 ms behind, with the window minimised and with another program in front for part of it; the rule for "timer stops in background" on desktop is written (proposal: it keeps timing while the window is merely behind another, and stops on lock, sleep and close) | log + the written rule |
-| 8 | Start beep comes from the PC's speakers with the DJI plugged in | owner's check |
+| 8 | Start beep comes from the PC's speakers with the external microphone plugged in | owner's check |
 | 9 | **Go / no-go written by the owner** | signed line |
 
 **Not in this phase:** screens, storage, installer.
@@ -488,7 +488,7 @@ window.
 |---|---|---|
 | 1 | Every package's tests pass on Windows (`flutter test` in each); golden fixtures still read in place | output |
 | 2 | The A5 range-flow integration test passes on the Windows build | output |
-| 3 | One full 25-target round timed on the PC with the DJI: recorded, saved, reopened | screen recording |
+| 3 | One full 25-target round timed on the PC with the external microphone: recorded, saved, reopened | screen recording |
 | 4 | Window from the minimum size to full screen, 100 % to 200 % text: no overflow on any screen, light and dark | screenshots |
 | 5 | The whole range flow done with the keyboard only | screen recording |
 | 6 | Android backup → Windows → back to Android: library identical; an iPhone backup restores too | log |
@@ -496,7 +496,7 @@ window.
 | 8 | Create account → sign out → sign in → delete account; the hash is in Windows protected storage, not in a plain file | check + file listing |
 | 9 | Network capture of a full session: the only host contacted is Open-Meteo, only after a weather action; app fully usable offline | capture log |
 | 10 | Nothing asked at launch; microphone and location asked at first use; with microphone access off in Windows privacy settings the Timer shows a line of text, not a dialog or a crash | video |
-| 11 | DJI unplugged and replugged while timing, PC locked, PC put to sleep: behaviour matches the D0 rule and no round data is lost | checklist |
+| 11 | external microphone unplugged and replugged while timing, PC locked, PC put to sleep: behaviour matches the D0 rule and no round data is lost | checklist |
 | 12 | No Windows-only code outside `trap_audio`, `trap_platform` and the Windows plugin; the Android build still passes its A8 automated rows | grep output + test output |
 
 **Not in this phase:** installer, store.
@@ -515,7 +515,7 @@ with the desktop rows, uninstall behaviour (rounds and recordings are kept unles
 | # | Row | Proof |
 |---|---|---|
 | 1 | Release build passes the D1 integration test and a manual 25-target round | output + note |
-| 2 | Regression fixtures played live at the owner's PC with the DJI, release build: all times within 7 ms | table |
+| 2 | Regression fixtures played live at the owner's PC with the external microphone, release build: all times within 7 ms | table |
 | 3 | Installer builds from a clean checkout with one command; installs, starts, updates over an older version keeping the library, and uninstalls | output + checklist |
 | 4 | Installed on a second PC that has never had Flutter or Visual Studio: starts and times a round (no missing DLL) | owner's check |
 | 5 | A PC that is not the tested one shows "This computer is not tested for timing" and still works | screenshot |

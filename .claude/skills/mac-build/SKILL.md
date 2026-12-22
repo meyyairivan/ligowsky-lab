@@ -129,7 +129,7 @@ docs. Push only if the user says so; CI on `main` is the second opinion. Show th
 - Edit `AudioDetector.swift` detection logic, regenerate fixtures, or change document v2 / CSV layouts to get green.
 - Delete a failing test. Skip with `XCTSkip` and a reason, or fix.
 - Report "passes" from a log you did not read. The summary table comes from `summary.md`, not from memory.
-- Claim device behaviour (microphone, DJI receiver, timing) from the simulator. Those are `/mac-device`.
+- Claim device behaviour (microphone, External microphone, timing) from the simulator. Those are `/mac-device`.
 - Run `Scripts/archive.sh` or anything that signs or uploads. That is `/mac-release`, with the user's say-so.
 
 ## Agents

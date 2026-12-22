@@ -10,7 +10,7 @@
 | Detector regression | the timer gives the same call and shot times on real range recordings | `Tools/detector-fixtures/*.json` + audio, fed through `FileAnalyzer` (the live detector from a file); `DetectorRegressionTests` skips until fixtures exist, its synthetic call-and-shot test always runs | `Tools/detector-fixtures/` (recordings pending, `/detector-fixtures`), `ShotTimerTests` |
 | UI | the range flow on screen: direction, result, NO TARGET, Undo, the timer readout | XCUITest `LIGOWSKYUITests` against `DemoTimer` in `-demo -uitest` mode, identifiers `screen.element.name` | app UI test target; CI step "UI test" |
 | Performance | budgets in `docs/performance.md` | `measure {}` with `XCTClockMetric`, `XCTMemoryMetric` | `TrapCoreTests` |
-| Manual, on the range | DJI receiver, route changes, latency, sunlight readability | checklist in `docs/app-store.md` | TestFlight |
+| Manual, on the range | External microphone, route changes, latency, sunlight readability | checklist in `docs/app-store.md` | TestFlight |
 
 ## Rules
 

@@ -40,7 +40,7 @@ device with StoreKit 2, and no server of yours is needed.
 | Encryption export | ✅ HTTPS only → "exempt" answer | `docs/app-store.md` |
 | Accessibility work | 🟡 Dynamic Type AX3 checked, VoiceOver and keyboard still open | `docs/progress.md` |
 
-Still open before any submission (from `docs/progress.md`): device timing with the DJI receiver, a full round on a
+Still open before any submission (from `docs/progress.md`): device timing with the External microphone, a full round on a
 range, backup → reinstall → restore on device, performance gates, VoiceOver, TestFlight, screenshots, the 1024 icon in
 the B&W system, a public privacy policy and support URL (the GitHub repository link in `docs/app-store.md` only works
 if the repository is public — use a small website instead).
@@ -175,7 +175,7 @@ platform and accessibility law. ⚖ throughout.
 | Item | Issue | Action |
 |---|---|---|
 | **Open‑Meteo** | The free API is **for non‑commercial use**; commercial use needs an API subscription. Data is CC BY 4.0 (attribution required). | Before charging money: buy Open‑Meteo's commercial plan (fixed monthly price, sized by calls), **or** switch to **Apple WeatherKit** (500,000 calls/month included in the Developer Program membership, attribution "Apple Weather" required, no extra privacy disclosure for Apple). WeatherKit fits "no third parties" best. Either way, show the attribution in the app. |
-| **DJI Mic Mini 2** | Naming DJI in the listing is factual compatibility; do not use DJI logos or imply endorsement. | Write "works with external receivers such as the DJI Mic Mini 2". |
+| **External microphone** | Naming external microphone in the listing is factual compatibility; do not use external microphone logos or imply endorsement. | Write "works with external receivers such as the External microphone". |
 | **ISSF / "Olympic"** | "Olympic" is a protected term in many countries (IOC; in the US the Ted Stevens Act). "Olympic Trap" as the discipline's descriptive name is widely used, but app name and branding must not suggest IOC/ISSF affiliation. | Keep the subtitle descriptive; no Olympic rings; consider "Trap shooting" in the subtitle and keep "Olympic Trap" in the description and keywords. |
 | **Name LIGOWSKY** | Check a trademark search in India (IP India), EUIPO and USPTO, class 9 (software) and 41 (sports). | ⚖ search before the listing goes live. |
 
@@ -203,7 +203,7 @@ platform and accessibility law. ⚖ throughout.
 
 | | Free | LIGOWSKY Pro (monthly / yearly / lifetime) |
 |---|---|---|
-| Shot timer with DJI receiver, 25‑target round, station rule | ✅ | ✅ |
+| Shot timer with External microphone, 25‑target round, station rule | ✅ | ✅ |
 | Rounds list and single‑round scorecard (PNG) | last 20 rounds | unlimited |
 | Analysis report, trends, trap/station tables, Analysis PDF | summary tiles | full |
 | CSV and JSON backup | ✅ (never lock a shooter's own data) | ✅ |
@@ -243,7 +243,7 @@ access stays); the backup export is always free (it is also the best answer to "
 | 3 | Commercial use of Open‑Meteo free tier | Certain if unchanged | WeatherKit or paid plan |
 | 4 | Missing EULA/privacy links on paywall or metadata | Medium | Checklist in step 3 |
 | 5 | Home address published in the EU | Certain on an individual account | Organization account |
-| 6 | Timing claims not verified on device | Medium | DJI device checks before marketing "milliseconds" |
+| 6 | Timing claims not verified on device | Medium | external microphone device checks before marketing "milliseconds" |
 | 7 | Shooter loses phone and data (local‑first) | Medium | Backup reminders, iCloud sync |
 | 8 | "Olympic" / name conflicts | Low–medium | Descriptive use, trademark search |
 

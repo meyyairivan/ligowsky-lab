@@ -236,7 +236,7 @@ final class SeededRandom {
   }
 }
 
-/// A timer for demo mode: lists a DJI receiver and the phone mic, never starts the microphone.
+/// A timer for demo mode: lists an External microphone and the phone mic, never starts the microphone.
 /// When [scripted] it is the timer of the integration test: Start reports a started route, and every arm is
 /// answered 0.4 s later with a first shot at 612 ms and a target at 612 / 1034 ms, so the Record flow can be driven
 /// end to end without audio.

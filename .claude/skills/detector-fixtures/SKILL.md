@@ -12,7 +12,7 @@ Runner: `DetectorRegressionTests` in `Packages/ShotTimer`, through `FileAnalyzer
 ## Inputs from the owner
 
 Nine range videos and the 18 October microphone test. Ask for them as files (AirDrop, Files, a shared folder), not
-as messages; note for each which receiver was used (DJI Mic Mini 2 or the phone) and how many targets it holds.
+as messages; note for each which receiver was used (External microphone or the phone) and how many targets it holds.
 
 ## Steps per recording
 
@@ -20,7 +20,7 @@ as messages; note for each which receiver was used (DJI Mic Mini 2 or the phone)
    ```bash
    bash Tools/detector-fixtures/make-fixture.sh <video or audio> <name> "<receiver>" [start] [duration]
    ```
-   Names: `YYYY-MM-DD-<receiver>-<what>`, e.g. `2026-10-18-dji-mictest`. Trim to the targets with start and duration;
+   Names: `YYYY-MM-DD-<receiver>-<what>`, e.g. `2026-10-18-ext-mic-mictest`. Trim to the targets with start and duration;
    keep each `.m4a` under 10 MB.
 2. Expected times. Open the `.m4a` in an editor with a sample cursor (Audacity). For every target: call onset is where
    the voice first rises above the background; shots are the sharp broadband spikes. `firstMs = shot1 - call`,

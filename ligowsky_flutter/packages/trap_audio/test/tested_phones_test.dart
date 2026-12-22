@@ -19,7 +19,7 @@ void main() {
       expect(TestedPhoneList.source, contains('docs/android/gates/A8'));
     });
 
-    test('every listed phone has its signed checklist: 18 of 18 with the DJI, the regression table, a signed line', () {
+    test('every listed phone has its signed checklist: 18 of 18 with the receiver, the regression table, a signed line', () {
       final seen = <String>{};
       for (final p in TestedPhoneList.phones) {
         expect(seen.add(p.model), isTrue, reason: '${p.model} is listed twice');
@@ -31,7 +31,7 @@ void main() {
         final text = file.readAsStringSync();
         expect(text, contains(p.model));
         expect(text, contains('18 of 18'));
-        expect(text, contains('DJI Mic Mini 2'));
+        expect(text, contains('External microphone'));
         expect(text, contains('Regression fixtures'));
         expect(text, contains("Owner's sign-off: ${p.signed}"));
         expect(DateTime.parse(p.signed).isAfter(DateTime.parse(TestedPhoneList.reviewed)), isFalse);
@@ -48,9 +48,9 @@ void main() {
 
   group('gate A8 row 3 (on this PC): a phone off the list', () {
     testWidgets('shows "This phone is not tested for timing" and still times every target', (tester) async {
-      final detector = FakeDetector()..defaultRoute = dji.id;
+      final detector = FakeDetector()..defaultRoute = extMic.id;
       final platform = FakePlatform()
-        ..inputs = [phone, dji]
+        ..inputs = [phone, extMic]
         ..model = 'Unlisted Phone X1';
       final recorder = FakeRecorder()..detector = detector;
       final events = <TimerEvent>[];
@@ -62,7 +62,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 500));
       }
       expect(session.isRunning, isTrue);
-      expect(session.route.label, 'DJI MIC MINI', reason: 'the reference receiver is used on any phone');
+      expect(session.route.label, 'External microphone', reason: 'the reference receiver is used on any phone');
       expect(session.diagnostics.line, endsWith('This phone is not tested for timing'));
       expect(session.diagnostics.tested, isFalse);
       expect(events.whereType<TimerError>(), isEmpty, reason: 'not tested is a line, never an error');
@@ -80,7 +80,7 @@ void main() {
       expect(session.isRunning, isFalse);
     });
 
-    test('a listed model needs the DJI receiver; an unlisted model is never tested', () {
+    test('a listed model needs the External microphone; an unlisted model is never tested', () {
       expect(TestedPhones.isTested(model: 'Unlisted Phone X1', isReferenceReceiver: true), isFalse);
       expect(TestedPhones.isTested(model: 'Unlisted Phone X1', isReferenceReceiver: false), isFalse);
       for (final p in TestedPhoneList.phones) {

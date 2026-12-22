@@ -154,7 +154,7 @@ void main() {
     expect(stored.firstShot, List.filled(Round.targetCount, 0.612));
     expect(stored.secondShot, List.filled(Round.targetCount, 1.034));
     expect(stored.callLevel, List.filled(Round.targetCount, 91.0));
-    expect(stored.timerMic, List.filled(Round.targetCount, 'DJI MIC MINI'));
+    expect(stored.timerMic, List.filled(Round.targetCount, 'External microphone'));
     for (var s = 0; s < Round.stationCount; s++) {
       final counts = stored.stationCounts(s);
       expect([counts.right, counts.straight, counts.left], [2, 1, 2], reason: 'station ${s + 1}');

@@ -19,7 +19,7 @@ final class ScriptedTimer implements ShotTimerControlling {
   List<AudioInput> inputs = [];
 
   @override
-  AudioRoute route = const AudioRoute(id: 'dji', label: 'DJI MIC MINI', isExternal: true);
+  AudioRoute route = const AudioRoute(id: 'ext-mic', label: 'External microphone', isExternal: true);
 
   @override
   double sampleRate = 48000;

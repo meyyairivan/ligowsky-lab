@@ -65,9 +65,9 @@ reference in `Tools/golden/reference/`; it is never shipped or extended. Progres
 1. **Never change `AudioDetector.swift` detection logic** without a fixture‑based regression run (range recordings with
    expected call/shot times). Timing is measured in samples on the audio thread; keep it there. The audio session is set
    once in `start` and never re‑applied while timing runs.
-   **Reference receiver: DJI Mic Mini 2** (transmitter on the shooter, receiver plugged into the iPhone); the phone mic is
+   **Reference receiver: External microphone** (transmitter on the shooter, receiver plugged into the iPhone); the phone mic is
    the fallback. Design and verify timer work for it first. Receiver behaviour lives in `TimerSession`/`TimerTypes`, not
-   in the detector: `ReferenceReceiver` recognises it by a port name containing "DJI", System default prefers it over
+   in the detector: `ReferenceReceiver` recognises it by a port name containing "mic", System default prefers it over
    other external inputs (a shooter's explicit pick always wins), and `AudioDiagnostics.line` names it on the audio
    check line.
 2. **Golden tests gate TrapCore.** Any change to rules, schemes, codec, break distance, CSV or analysis must keep
@@ -163,7 +163,7 @@ compile verification to the Mac session.
 (`build/mac/<timestamp>/summary.md`), fix loops per package through the `swift-builder` and `sim-tester` agents, a
 demo-mode run with screenshots (`app-verifier`), the design preview in light and dark (`design-reviewer`), and a
 session record under `docs/mac-sessions/` with `docs/progress.md` updated (`progress-scribe`). `/mac-device` is the
-iPhone + DJI checklist, `/mac-release` the TestFlight path. Runbook: `docs/mac-session.md`.
+iPhone + external microphone checklist, `/mac-release` the TestFlight path. Runbook: `docs/mac-session.md`.
 
 ## Android (Flutter, ADR‑019)
 
@@ -249,7 +249,7 @@ no `trap_store` package, no billing library or permission, no paywall and no loc
 `app/test/gate_test.dart` fails if any of them comes back.
 
 After any change under `ligowsky_flutter/`, run `dart analyze` (or `flutter analyze`) and the package's tests and
-report the output as it is. Timing and the DJI receiver can only be verified on a real phone.
+report the output as it is. Timing and the External microphone can only be verified on a real phone.
 
 ## Working agreements for Claude sessions
 

@@ -55,5 +55,5 @@ bash .claude/skills/mac-build/scripts/summarize-log.sh build/mac/<ts>/TrapApp.xc
 
 ## What the simulator cannot tell you
 
-Microphone input, the DJI Mic Mini 2 receiver, audio route changes, timing accuracy, battery, Low Power Mode,
+Microphone input, the External microphone, audio route changes, timing accuracy, battery, Low Power Mode,
 background audio interruption, real launch time. All of that is `/mac-device` on the owner's iPhone.

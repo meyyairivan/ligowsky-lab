@@ -155,7 +155,7 @@ class FakePlatform implements AudioPlatform {
 
 const phone = AudioInput(id: '3', label: 'Phone microphone', isExternal: false, kind: 'built-in mic');
 const lark = AudioInput(id: '21', label: 'LARK M2', isExternal: true, kind: 'USB device');
-const dji = AudioInput(id: '27', label: 'DJI MIC MINI', isExternal: true, kind: 'USB device');
+const extMic = AudioInput(id: '27', label: 'External microphone', isExternal: true, kind: 'USB device');
 
 /// A source that cannot open, as a phone without a microphone input.
 class FailingSpec extends SourceSpec {

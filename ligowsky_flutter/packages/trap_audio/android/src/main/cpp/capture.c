@@ -305,9 +305,9 @@ static ma_result ensure_ctx(void) {
     return r;
 }
 
-static int contains_dji(const char *s) {
+static int contains_mic(const char *s) {
     for (; *s; s++) {
-        if ((s[0] == 'D' || s[0] == 'd') && (s[1] == 'J' || s[1] == 'j') && (s[2] == 'I' || s[2] == 'i')) return 1;
+        if ((s[0] == 'M' || s[0] == 'm') && (s[1] == 'I' || s[1] == 'i') && (s[2] == 'C' || s[2] == 'c')) return 1;
     }
     return 0;
 }
@@ -467,7 +467,7 @@ static int32_t win_stat(int which) {
 }
 
 /* The start beep: the iOS beep (0.30 s, 1 kHz square, 2 ms ramps, 0.9 of full scale) on the PC's speakers. The
- * output is the Windows default unless that is the DJI receiver's own output (its headphone socket), then the first
+ * output is the Windows default unless that is the External microphone's own output (its headphone socket), then the first
  * output that is not. The device stays open from the first beep to cn_stop, so a beep starts within one period. */
 #define BEEP_MAX (48000 * 2)              /* 0.30 s up to 320 kHz */
 static ma_device g_beep;
@@ -512,8 +512,8 @@ static ma_result beep_open(void) {
         g_out_n = fill(g_out, g_out_n, outs, nOut);
     }
     const dev_entry *pick = NULL;
-    for (int i = 0; i < g_out_n; i++) if (g_out[i].is_default && !contains_dji(g_out[i].name)) pick = &g_out[i];
-    for (int i = 0; pick == NULL && i < g_out_n; i++) if (!contains_dji(g_out[i].name)) pick = &g_out[i];
+    for (int i = 0; i < g_out_n; i++) if (g_out[i].is_default && !contains_mic(g_out[i].name)) pick = &g_out[i];
+    for (int i = 0; pick == NULL && i < g_out_n; i++) if (!contains_mic(g_out[i].name)) pick = &g_out[i];
     if (pick == NULL && g_out_n > 0) pick = &g_out[0];
     static ma_device_id id;
     ma_device_config c = ma_device_config_init(ma_device_type_playback);
