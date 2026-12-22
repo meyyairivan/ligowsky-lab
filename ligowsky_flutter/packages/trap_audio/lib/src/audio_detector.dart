@@ -58,7 +58,7 @@ class DetectorConfig {
     this.offset = 120,
     this.minCallMs = 80,
     this.secondWinMs = 1000,
-    this.minRtMs = 150,
+    this.minRtMs = 149,
     this.maxRtMs = 2000,
     this.gateDb,
     this.clickRatio = 0.2,

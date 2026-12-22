@@ -15,7 +15,7 @@ void main() {
       expect(c.callDb, 80);
       expect(c.shotDb, 110);
       expect(c.gateDb, 70);
-      expect(c.minRtMs, 150);
+      expect(c.minRtMs, 149);
       expect(RejectReason.fromWire(Reject.loudVoice.wire), RejectReason.loudVoice);
       expect(AudioInput.systemDefault.id, '');
     });

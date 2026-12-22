@@ -96,7 +96,7 @@ void main() {
       final c = DetectorConfig();
       expect(
         [c.callDb, c.shotDb, c.echoMs, c.offset, c.minCallMs, c.secondWinMs, c.minRtMs, c.maxRtMs, c.clickRatio],
-        [85, 112, 120, 120, 80, 1000, 150, 2000, 0.2],
+        [85, 112, 120, 120, 80, 1000, 149, 2000, 0.2],
       );
       expect(c.gateDb, isNull);
       // and the numbers inside AudioDetector.swift's process(), read out of both sources

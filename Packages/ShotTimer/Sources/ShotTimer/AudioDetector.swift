@@ -26,7 +26,7 @@ final class AudioDetector {
         var offset: Double = 120        // dB SPL at digital full scale (calibration)
         var minCallMs: Double = 80
         var secondWinMs: Double = 1000
-        var minRtMs: Double = 150
+        var minRtMs: Double = 149
         var maxRtMs: Double = 2000
         var gateDb: Double? = nil
         var clickRatio: Double = 0.2

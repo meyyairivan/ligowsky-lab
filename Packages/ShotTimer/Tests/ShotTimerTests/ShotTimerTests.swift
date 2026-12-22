@@ -45,7 +45,7 @@ final class ShotTimerTests: XCTestCase {
     func testSettingsMapToDetectorConfig() {
         var s = TimerSettings(); s.callDb = 80; s.shotDb = 110; s.gateDb = 70
         let c = s.detectorConfig
-        XCTAssertEqual(c.callDb, 80); XCTAssertEqual(c.shotDb, 110); XCTAssertEqual(c.gateDb, 70); XCTAssertEqual(c.minRtMs, 150)
+        XCTAssertEqual(c.callDb, 80); XCTAssertEqual(c.shotDb, 110); XCTAssertEqual(c.gateDb, 70); XCTAssertEqual(c.minRtMs, 149)
         XCTAssertEqual(RejectReason(rawValue: AudioDetector.Reject.loudVoice.rawValue), .loudVoice)
         XCTAssertEqual(AudioInput.systemDefault.id, "")
     }
