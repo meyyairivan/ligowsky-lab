@@ -45,7 +45,7 @@ import a backup**. Rounds you already have are never replaced.
 ## If the audio check line says NO AUDIO
 
 1. Read the **Audio in** line on the Timer tab: it names the **External microphone** when that is the input.
-2. **NO AUDIO**: unplug and replug the receiver, switch the transmitter off and on, then Stop and Start timer.
+2. **NO AUDIO**: unplug and replug the receiver, switch the transmitter off and on, then stop the timer and start it again (from version 1.0.1: Settings → Microphone, Stop microphone, then Check microphone).
 3. **receiving** but no calls are heard: the transmitter is muted or not paired (check the receiver's screen).
 4. Still stuck: **Settings → About → Send diagnostics** and mail the file.
 
