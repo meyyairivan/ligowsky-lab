@@ -8,7 +8,7 @@
 // Rules (unchanged from the Swift source):
 //  1. Each shot is anchored to the LAST valid call before it (look-back).
 //  2. A valid call is voice-band energy (about 150 to 1,500 Hz) lasting >= minCallMs.
-//  3. A shot with no valid call 0.15 to 2.0 s before it is ignored.
+//  3. A shot with no valid call 0.149 to 2.0 s before it is ignored.
 //  4. Optional call gate: calls quieter than gateDb are ignored.
 //  5. A 2nd shot only counts inside secondWinMs after the 1st.
 //  6. A shot is confirmed over its first 5 ms: RMS at least a quarter of the shot threshold AND at least 5 % of its

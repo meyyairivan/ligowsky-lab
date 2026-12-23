@@ -875,7 +875,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
       </tbody></table></div>
       <h3>How false triggers are rejected</h3>
       <p><b>Gun closing.</b> The timer starts from the last valid call before a shot. A valid call is voice-band sound (150 to 1,500 Hz) lasting at least the min call length. A closing click fails both tests.</p>
-      <p><b>Next shooter.</b> A shot with no valid call 0.15 to 2.0 s before it is ignored. The call gate learns your athlete's call level from the first 3 targets and rejects quieter calls.</p>
+      <p><b>Next shooter.</b> A shot with no valid call 0.149 to 2.0 s before it is ignored. The call gate learns your athlete's call level from the first 3 targets and rejects quieter calls.</p>
       <p><b>Gun opening after one shot.</b> Only sounds inside the 2nd shot window count as a 2nd shot.</p>
       <p><b>Loud voice.</b> A shot carries strong sound above 3 kHz (20 to 60% of its energy). A voice carries under 1%, so even a very loud call never counts as a shot.</p>
       <p><b>Echo of your own shot.</b> Within 0.6 s of a shot, a new shot must come at least 0.2 s later and jump 14 dB over the sound just before it. The fading echo of the 1st shot does not, so it never shows up as a false 2nd shot.</p>
@@ -2626,7 +2626,7 @@ details.st-more[open] > summary { margin-bottom: 10px; }
       H: Math.round(sr * 0.3), hist: new Float32Array(Math.round(sr * 0.3)), hi: 0, floorV: -1,
       peakB: 0, peakV: 0,
       cfg: { callDb: 85, shotDb: 112, echoMs: 120, offset: 120, minCallMs: 80, secondWinMs: 1000,
-             minRtMs: 150, maxRtMs: 2000, gateDb: null, clickRatio: 0.2 },
+             minRtMs: 149, maxRtMs: 2000, gateDb: null, clickRatio: 0.2 },
     };
     const lin = db => Math.min(Math.pow(10, (db - D.cfg.offset) / 20), 0.995);
     const toDb = l => l > 0 ? 20 * Math.log10(l) + D.cfg.offset : -Infinity;

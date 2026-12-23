@@ -173,7 +173,7 @@ struct AnalysisScreen: View {
         let b = app.settings.breakDistance
         guard b.enabled else { return nil }
         return "Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time with the break-distance model: timing offset \(Int(b.timingOffsetMs)) ms, clay \(Int(b.claySpeed)) m/s, "
-            + "shot \(Int(b.shotSpeed)) m/s, size \(b.shotSize.rawValue). Change them in Timer, Break distance."
+            + "shot \(Int(b.shotSpeed)) m/s, size \(b.shotSize.rawValue)."
     }
 
     /// The profile name (ADR-021); "" with no profile.

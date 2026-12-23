@@ -116,8 +116,7 @@ abstract final class AnalysisFilters {
     if (!b.enabled) return null;
     return 'Shot times are call to shot, less your timing offset. Break distances are estimates from the shot time '
         'with the break-distance model: timing offset ${b.timingOffsetMs.truncate()} '
-        'ms, clay ${b.claySpeed.truncate()} m/s, shot ${b.shotSpeed.truncate()} m/s, size ${b.shotSize.rawValue}. '
-        'Change them in Timer, Break distance.';
+        'ms, clay ${b.claySpeed.truncate()} m/s, shot ${b.shotSpeed.truncate()} m/s, size ${b.shotSize.rawValue}.';
   }
 
   /// For one round, the line the 7.1 report prints under the name.

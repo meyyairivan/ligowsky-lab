@@ -70,7 +70,7 @@ Encapsulation that matters:
 | Where | Structure / algorithm | Why |
 |---|---|---|
 | `AudioDetector` | ring buffers (10 ms RMS windows), running sums, biquad filters, 0.3 s history ring, lock‑protected state, zero allocation in the audio callback | real‑time: the audio thread must never block or allocate |
-| `AudioDetector` | look‑back candidate list (calls within 0.15–2.0 s before a shot), 5 ms confirmation window, echo tail rule | timing from samples, not timers, so device latency cancels |
+| `AudioDetector` | look‑back candidate list (calls within 0.149–2.0 s before a shot), 5 ms confirmation window, echo tail rule | timing from samples, not timers, so device latency cancels |
 | `Round` | fixed 25‑slot arrays indexed by target | O(1) access, the document shape, no sparse maps |
 | `RoundRules` | station counts per direction, quota arithmetic | O(25) per query, no caching needed |
 | `SessionID` | deterministic base + collision suffix | human‑readable ids, no UUIDs on the scorecard |

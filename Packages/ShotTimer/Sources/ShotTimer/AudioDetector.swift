@@ -8,7 +8,7 @@ import AVFoundation
 ///     click or any sound before the real call never starts the timer.
 ///  2. A valid call is voice-band energy (about 150 to 1,500 Hz) lasting >= minCallMs.
 ///     Metallic clicks are short and mostly high-pitched, so they fail.
-///  3. A shot with no valid call 0.15 to 2.0 s before it (the next shooter) is ignored.
+///  3. A shot with no valid call 0.149 to 2.0 s before it (the next shooter) is ignored.
 ///  4. Optional call gate: calls quieter than the athlete's median call minus a margin are ignored.
 ///  5. A 2nd shot only counts inside secondWinMs after the 1st (gun opening falls outside it).
 ///  6. A shot is confirmed over its first 5 ms: RMS at least a quarter of the shot threshold AND at least 5% of

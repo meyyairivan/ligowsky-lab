@@ -21,6 +21,9 @@ On 18 Dec 2026 the pictures of screens that have since changed were deleted: the
 (15, 16), four Settings pictures (23) and the whole `PDF Reports/Scorecards` folder. The commands below make them
 again from the current app.
 
+On 23 Dec 2026 the pictures that showed the name of a microphone brand were deleted: Timer (13) in every
+folder, and all Record pictures (08-12) in `Web App`.
+
 To make them again:
 
 ```sh

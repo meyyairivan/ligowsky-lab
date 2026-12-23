@@ -17,5 +17,11 @@ Deleted on 18 Dec 2026, because the screens have since changed: the round scorec
 pictures in `ios-screens` and `android-screens`, and the folder `android-reports/round-scorecards`. The tests named
 above make them again from the current app.
 
+Deleted on 23 Dec 2026, because they showed the name of a microphone brand: the Timer pictures, and in the wide layout
+all Record pictures too. The counts in the table are from before both deletions.
+
+Made again on 23 Dec 2026 from the current app: the round scorecard (`00 Round scorecard`) in `ios-reports` and
+`android-reports`, PDF and pictures.
+
 Not here: the iPad screens (the iPad tour was not finished). The Sign in, Create account and Profile screens in
 `android-screens` are reached from Settings → Account.
