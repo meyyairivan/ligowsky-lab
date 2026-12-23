@@ -6,17 +6,17 @@ The release key and the release build are in `docs/android/release.md`; the clos
 are phase A9 in `docs/android/phases.md` and are not part of this document.
 
 All eight steps were approved on 11 Dec 2026; the description (step 3) and the screenshots (step 6) changed on
-23 Dec 2026 for version 1.0.1 (4) and need the owner's approval again. Nothing here has been entered in the Play Console, and nothing has been
+23 Dec 2026 for version 1.0.1 (4) and were approved again by the owner the same day. Nothing here has been entered in the Play Console, and nothing has been
 uploaded to Google.
 
 | Step | Guide row | State |
 |---|---|---|
 | 1 | App name | approved 11 Dec 2026 |
 | 2 | Short description (80 characters) | approved 11 Dec 2026 |
-| 3 | Description (4,000 characters); no keyword field | replaced 23 Dec 2026 with the approved App Store text; approval for Google Play open |
+| 3 | Description (4,000 characters); no keyword field | replaced with the App Store text of 1.0.1; approved 23 Dec 2026 |
 | 4 | Icon, 512 × 512 PNG | approved 11 Dec 2026 |
 | 5 | Feature graphic, 1024 × 500 | approved 11 Dec 2026 |
-| 6 | Screenshots: phone, 7-inch tablet, 10-inch tablet | taken again 23 Dec 2026 for 1.0.1; approval open |
+| 6 | Screenshots: phone, 7-inch tablet, 10-inch tablet | taken again for 1.0.1; approved 23 Dec 2026 |
 | 7 | Data safety form and IARC age rating | approved 11 Dec 2026 |
 | 8 | Video (a YouTube link, optional) | no video for the first release (owner, 11 Dec 2026) |
 
@@ -46,8 +46,8 @@ Only words from the approved App Store text; "Olympic", "ISSF" and "external mic
 ## 3. Description
 
 The App Store description, unchanged (1723 of 4,000 characters, plain text; paste the block as it is). Replaced on
-23 Dec 2026 with the text the owner approved for the App Store that day (1.0.1), so both stores say the same; **the
-owner's approval for Google Play is open.** If the text in `docs/app-store.md` changes, change it here too.
+23 Dec 2026 with the text the owner approved for the App Store that day (1.0.1), so both stores say the same.
+**Approved for Google Play by the owner, 23 Dec 2026.** If the text in `docs/app-store.md` changes, change it here too.
 
 ```text
 LIGOWSKY LAB is a precision shot timer, scorecard and performance analysis tool designed for Trap shooters.
@@ -105,7 +105,7 @@ LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 ### Release notes
 
 Google Play: at most 500 characters for each language. Version 1.0.1, the same sentences as Settings → About → What's
-new (499 characters), written 23 Dec 2026, **approval open**:
+new (499 characters), **approved by the owner, 23 Dec 2026**:
 
 ```text
 • Timing is now all on Record: tap 12 Seconds, call and shoot. The separate Timer page is gone.
@@ -117,9 +117,8 @@ new (499 characters), written 23 Dec 2026, **approval open**:
 • The app no longer saves audio.
 ```
 
-These sentences are for people who already have an older version. If 1.0.1 is the first version on Google Play, its
-readers never had the Timer page, so a short text such as "First release on Google Play." fits better (owner to
-decide).
+If 1.0.1 is the first version on Google Play, its readers never had the Timer page. The owner saw this remark and the
+shorter text "First release on Google Play.", and approved the seven sentences.
 
 ## 4. Icon
 
@@ -163,7 +162,7 @@ set is 1080 × 1920: the everyday emulator `ligowsky_pixel` is 1080 × 2400 and 
 - **Screenshots for 1.0.1** (23 Dec 2026): all 18 taken again, because the Timer screen is gone. Picture 01 is Record
   with a timed target; the sample names are "Shooter" and "Trap Gun" (`DemoMode`, with `store: true`). The script
   printed "ok" for all 18, and each one was looked at. They are in the Desktop folder `LIGOWSKY LAB Android 1.0.1`.
-  **The owner's approval is open.** The approvals below are the history of the 1.0.0 pictures, which must not be used.
+  **Approved by the owner, 23 Dec 2026.** The approvals below are the history of the 1.0.0 pictures, which must not be used.
 - **The six screens**, the same and in the same order as on the App Store, light theme, demo data: 01 Record with a
   call-to-shot time (the file keeps the name `01-timer`), 02 Record during a round, 03 a finished round ("Round complete"),
   04 Analysis by direction and station, 05 the scorecard, 06 Home.

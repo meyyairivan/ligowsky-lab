@@ -18,8 +18,8 @@ The app itself has the same changes as iPhone 1.0.1: timing on Record, no Timer 
 | Release build | **Open.** The owner wants to build later. A trial passed on 23 December 2026 with a throwaway key, before the change to 1.0.1. |
 | Version number | 1.0.1, build 4. Confirmed by the owner on 23 December 2026. |
 | What's new inside the app | Done. The same seven sentences as on iPhone. |
-| Google Play texts | Ready in `docs/android/play-store.md`: the description approved for the App Store, and the release notes. **The owner's approval for Google Play is open.** |
-| 18 store pictures | Taken again on 23 December 2026 and checked. They are in the hand-over folder. **The owner's approval is open.** The older ones in `build/store/play` must not be used. |
+| Google Play texts | Ready in `docs/android/play-store.md`: the description approved for the App Store, and the release notes with the seven sentences. **Approved by the owner on 23 December 2026.** |
+| 18 store pictures | Taken again on 23 December 2026 and checked. They are in the hand-over folder. **Approved by the owner on 23 December 2026.** The older ones in `build/store/play` must not be used. |
 | Hand-over folder | Made: `LIGOWSKY LAB Android 1.0.1` on the Desktop |
 | Icon and wide banner | Approved on 11 December 2026 |
 | Signing key | **Open.** None is set up on this Mac. |
@@ -28,11 +28,10 @@ The app itself has the same changes as iPhone 1.0.1: timing on Record, no Timer 
 
 **What the owner decides or does next, in this order**
 
-1. Read the texts and look at the 18 new pictures, then approve them (step 8).
-2. Decide about the release notes. If 1.0.1 is the first version on Google Play, its readers never had the Timer page. A short text such as "First release on Google Play." fits better.
-3. Open the Google Play developer account (part A1). Start early: it can take weeks.
-4. Make the signing key and two backups of it (part A2).
-5. Test on a real Android phone with the external microphone (step 9).
+1. Open the Google Play developer account (part A1). Start early: it can take weeks.
+2. Make the signing key and two backups of it (part A2).
+3. Say when to make the release build (step 7).
+4. Test that build on a real Android phone with the external microphone (step 9).
 
 **Tests on Android, 23 December 2026**
 
@@ -475,7 +474,7 @@ Skip this step with an Organization account.
 | 3 | What's new text on Android | 23 Dec 2026 (1.0.1) | Yes |
 | 5 | Change the sample names for the pictures | 23 Dec 2026 | Yes |
 | 7 | Correct the two lines in the release script | 23 Dec 2026 | Yes |
-| 8 | Texts and pictures | | |
+| 8 | Texts and pictures | 23 Dec 2026 (1.0.1) | Yes |
 | 10 | Commit, on this Mac only | 23 Dec 2026 (1.0.1) | Yes |
 | 10 | Release from this branch, or merge into `main` first | | |
 | 11 | Send the build to Google, internal testing | | |
