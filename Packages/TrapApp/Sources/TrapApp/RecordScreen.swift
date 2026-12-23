@@ -132,7 +132,7 @@ private struct SetupForm: View {
                 .font(BWFont.secondary.weight(.semibold))
                 .disabled(app.weather.state == .fetching)
             }
-            weatherLine
+            WeatherLine(state: app.weather.state(for: r.id))
             Text(OpenMeteoClient.attribution).font(BWFont.note).foregroundStyle(BW.textMuted)
             HStack(spacing: BWMetrics.s3) {
                 LabeledField("Sky") {
@@ -162,17 +162,22 @@ private struct SetupForm: View {
         .bwCard()
     }
 
-    @ViewBuilder private var weatherLine: some View {
-        switch app.weather.state {
+    private func binding(_ key: WritableKeyPath<Round, String>) -> Binding<String> {
+        Binding(get: { model.round[keyPath: key] }, set: { v in model.updateSetup { $0[keyPath: key] = v } })
+    }
+}
+
+/// What the weather fill did, under the conditions of a round or a final.
+@MainActor
+struct WeatherLine: View {
+    let state: WeatherModel.State
+    var body: some View {
+        switch state {
         case .idle: EmptyView()
         case .fetching: Text("Getting the weather…").font(BWFont.note).foregroundStyle(BW.textMuted)
         case .filled(let t): Text(t).font(BWFont.note).foregroundStyle(BW.textSecondary)
         case .failed(let t): Text(t).font(BWFont.note).foregroundStyle(BW.danger.foreground)
         }
-    }
-
-    private func binding(_ key: WritableKeyPath<Round, String>) -> Binding<String> {
-        Binding(get: { model.round[keyPath: key] }, set: { v in model.updateSetup { $0[keyPath: key] = v } })
     }
 }
 

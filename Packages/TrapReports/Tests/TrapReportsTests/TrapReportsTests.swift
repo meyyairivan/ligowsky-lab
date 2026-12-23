@@ -163,6 +163,25 @@ final class TrapReportsTests: XCTestCase {
         XCTAssertThrowsError(try exporter.data(for: FinalsRound(id: "e", createdAt: "", date: "2026-11-13", startTime: "")))
     }
 
+    /// The final's scorecard carries the same conditions line as a round's (owner, 23 Dec 2026).
+    @MainActor
+    func testFinalsScorecardShowsTheWeather() throws {
+        BWFont.registerFonts()
+        var f = FinalsRound(id: "f", createdAt: "2026-12-23T10:00:00.000Z", date: "2026-12-23", startTime: "10:00")
+        f.place = "Capri Range"; f.started = true
+        for k in 0..<10 { f.record(hit: k != 4) }
+        func text(_ f: FinalsRound) throws -> String {
+            try XCTUnwrap(PDFDocument(data: FinalsPDFExporter(appVersion: "1.0.1").data(for: f))?.page(at: 0)?.string)
+        }
+        XCTAssertFalse(try text(f).contains("humidity"), "no line without conditions")
+        f.sky = "part"; f.wind = "light"; f.temperature = 24; f.humidity = 55
+        let filled = try text(f)
+        XCTAssertTrue(filled.contains("Part cloud, 24°C, 55% humidity, light wind"), filled)
+        if let dir = ProcessInfo.processInfo.environment["REPORT_PREVIEW_DIR"] {
+            try FinalsPDFExporter(appVersion: "1.0.1").data(for: f).write(to: URL(fileURLWithPath: dir).appendingPathComponent("finals-weather.pdf"))
+        }
+    }
+
     @MainActor
     func testScorecardRenders() throws {
         let png = try ScorecardImageExporter(breakModel: BreakDistanceModel(), appVersion: "1.0.0").data(for: round())

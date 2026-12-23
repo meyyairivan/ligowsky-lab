@@ -3,6 +3,7 @@ import TrapCore
 import TrapDesign
 import TrapPlatform
 import TrapReports
+import TrapWeather
 
 /// Record screen in Finals mode: range data, then up to 30 targets of one shot each. Direction and station follow
 /// from the rules (FinalsRound), so the shooter taps only Hit or Lost; at targets 10, 15, 20 and 25 the shooter says
@@ -115,7 +116,16 @@ private struct FinalsSetupForm: View {
                     .disabled(f.shot > 0)
                 }
             }
-            BWSectionLabel("Conditions (optional)")
+            BWSectionLabel("Conditions (optional)") {
+                Button { app.weather.manualFill(app.finals, network: app.network) } label: {
+                    Label("Weather", systemImage: "location")
+                }
+                .font(BWFont.secondary.weight(.semibold))
+                .disabled(app.weather.state == .fetching)
+                .accessibilityIdentifier("finals.weather")
+            }
+            WeatherLine(state: app.weather.state(for: f.id))
+            Text(OpenMeteoClient.attribution).font(BWFont.note).foregroundStyle(BW.textMuted)
             HStack(spacing: BWMetrics.s3) {
                 LabeledField("Sky") {
                     FieldPicker("Sky", selection: text(\.sky), options: [("", "–")] + Sky.allCases.map { ($0.rawValue, $0.name) })
@@ -359,6 +369,8 @@ struct ShareFinalButton: View {
 /// Rounds → Finals: saved finals, newest first. Kept apart from the rounds list and its queries.
 @MainActor
 struct FinalsListSection: View {
+    /// Opens the final with this id over the page (`RoundsScreen`).
+    let open: (String) -> Void
     @Environment(AppModel.self) private var app
     var body: some View {
         let list = app.finals.list()
@@ -377,7 +389,7 @@ struct FinalsListSection: View {
                     .font(BWFont.secondary).foregroundStyle(BW.textSecondary)
             }
             ForEach(list) { f in
-                NavigationLink { FinalDetail(id: f.id).bottomNavClearance() } label: {
+                Button { open(f.id) } label: {
                     HStack(spacing: BWMetrics.s3) {
                         VStack(spacing: 0) {
                             Text("\(f.hits)").font(BWFont.valueLarge).foregroundStyle(BW.ink)
@@ -390,8 +402,13 @@ struct FinalsListSection: View {
                             Text(["Finals", f.finish?.position ?? "In progress", "Scheme \(f.scheme)"].joined(separator: " · "))
                                 .font(BWFont.secondary).foregroundStyle(BW.textSecondary)
                         }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(BWFont.note.weight(.semibold)).foregroundStyle(BW.textMuted)
+                            .accessibilityHidden(true)
                     }
+                    .contentShape(Rectangle())
                 }
+                .buttonStyle(.plain)
                 .swipeActions { Button("Delete", role: .destructive) { app.finals.delete(id: f.id) } }
             }
         } header: {
@@ -400,10 +417,12 @@ struct FinalsListSection: View {
     }
 }
 
-/// One saved final: result, strip, targets, share, and open it on the Record tab.
+/// One saved final: result, share, open it on the Record tab, the scorecard drawn live, strip and targets.
 @MainActor
 struct FinalDetail: View {
     @Environment(AppModel.self) private var app
+    @AppStorage(AppState.sectionKey) private var section = AppSection.record.rawValue
+    @State private var width: CGFloat = 0
     let id: String
     var body: some View {
         let _ = app.finals.version
@@ -412,8 +431,18 @@ struct FinalDetail: View {
                 FinalsHeader(final: f)
                 // actions first, so the tab bar never covers them on this pushed page
                 HStack(spacing: BWMetrics.s3) {
-                    Button("Open on the Record tab") { app.finals.open(f) }.buttonStyle(.bwPrimary)
+                    Button("Open on the Record tab") { app.finals.open(f); section = AppSection.record.rawValue }
+                        .buttonStyle(.bwPrimary)
                     if f.shot > 0 { ShareFinalButton(final: f) }
+                }
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+                if f.shot > 0 {
+                    ExportedPage(id: f.id, size: FinalsScorecardView.pageSize, width: width) {
+                        FinalsScorecardView(final: f, appVersion: AppInfo.version)
+                    }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Scorecard, \(f.hits) of \(f.shot)")
+                    .accessibilityIdentifier("finals.scorecard")
                 }
                 VStack(alignment: .leading, spacing: BWMetrics.s2) {
                     BWSectionLabel(f.finish?.position ?? "In progress")

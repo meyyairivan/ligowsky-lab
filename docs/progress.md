@@ -4,7 +4,7 @@ One line per deliverable, updated with every commit that changes one. Plan and e
 Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the gate's device, range or Mac check still to do ·
 🔨 in progress · ⏳ waiting on the owner (recordings, iPhone, range, Mac, Apple account) · ⬜ not started.
 
-*Last updated: 7 December 2026*
+*Last updated: 23 December 2026*
 
 > **7 December 2026.** The break-distance timing offset defaults to 149 ms in both apps (ADR‑025, on the delay-time branch); break distances come out about 3 m shorter. TrapCore `swift test` and the Flutter tests pass.
 > Shot times are now shown less the timing offset, call‑to‑shot minus the offset, on the Timer, Record, scorecard and
@@ -150,3 +150,4 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 | 2026‑12‑01 | `2b077d2` | Premium and StoreKit removed; the app is free (ADR‑024) |
 | 2026‑12‑01 | `bee5d63` | LIGOWSKY Lab logo in both apps and every report header |
 | 2026‑12‑01 | — | iOS version 1.0.0 (1) (decision V2, mac-notes item 29); development build for the owner's iPhone |
+| 2026‑12‑23 | — | iOS 1.0.1: Finals like Training and Competition: weather on the scorecard, Weather button, scorecard on the final's page; its button goes to Record, and on iPad the page closes with the place. Package tests green, iPhone and iPad simulators |

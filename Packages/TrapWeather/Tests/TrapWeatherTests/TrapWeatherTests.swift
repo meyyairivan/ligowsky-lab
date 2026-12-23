@@ -38,6 +38,15 @@ final class TrapWeatherTests: XCTestCase {
         XCTAssertFalse(WeatherFill.apply(WeatherSample(), to: &r, manual: true), "nothing to fill")
     }
 
+    func testFillsAFinalLikeARound() {
+        var f = FinalsRound(id: "f", createdAt: "", date: "2026-12-23", startTime: "09:00")
+        f.temperature = 30
+        let c = WeatherSample(temperatureC: 23.6, humidityPct: 54.5, precipitationMm: 0, weatherCode: 3, cloudCoverPct: 80, windKmh: 12)
+        XCTAssertTrue(WeatherFill.apply(c, to: &f, manual: true))
+        XCTAssertEqual(f.temperature, 24); XCTAssertEqual(f.humidity, 55)
+        XCTAssertEqual(f.sky, "overcast"); XCTAssertEqual(f.wind, "light")
+    }
+
     func testAutoFillPolicy() {
         let empty = Round(id: "r", createdAt: "", date: "2026-10-22", startTime: "09:00")
         XCTAssertTrue(WeatherFill.shouldAutoFill(round: empty, enabled: true, started: false, alreadyTried: false, networkAllowsAutomatic: true))

@@ -67,16 +67,19 @@ struct RoundsScreen: View {
     @AppStorage(AppState.sectionKey) private var section = AppSection.rounds.rawValue
     /// The round pushed over the list; nil while the page is split.
     @State private var pushed: String?
+    /// The final pushed over the page, split or not: a final has no place beside the list.
+    @State private var pushedFinal: FinalID?
     /// The page's width as the shell measures it (`\.pageWidth`). Kept in state and also reported by the pushed
     /// round: the list under a pushed round is neither laid out nor updated when the device turns.
     @State private var width: CGFloat = 0
 
     private var isSplit: Bool { AdaptiveSplit<EmptyView, EmptyView>.splits(width: width, breakpoint: breakpoint) }
 
-    /// `pushed`, but on iPad nothing once the place is no longer Rounds (the sidebar, "Open in Record"): left
-    /// pushed, the round's page stayed on top of the next place. An iPhone keeps each place's pushed screens.
-    private var pushedHere: Binding<String?> {
-        Binding(get: { breakpoint.isSplit && section != AppSection.rounds.rawValue ? nil : pushed }, set: { pushed = $0 })
+    /// A pushed round or final, but on iPad nothing once the place is no longer Rounds (the sidebar, "Open in
+    /// Record"): left pushed, its page stayed on top of the next place. An iPhone keeps each place's pushed screens.
+    private func here<ID>(_ pushed: Binding<ID?>) -> Binding<ID?> {
+        Binding(get: { breakpoint.isSplit && section != AppSection.rounds.rawValue ? nil : pushed.wrappedValue },
+                set: { pushed.wrappedValue = $0 })
     }
 
     private func open(_ id: String) {
@@ -95,7 +98,7 @@ struct RoundsScreen: View {
         Group {
             if let model {
                 AdaptiveSplit {
-                    RoundsList(model: model, selected: selected, open: open)
+                    RoundsList(model: model, selected: selected, open: open) { pushedFinal = FinalID(id: $0) }
                 } detail: {
                     if let id = selected { RoundDetail(id: id, rounds: model) } else {
                         Text("Pick a round").font(BWFont.secondary).foregroundStyle(BW.textMuted)
@@ -108,11 +111,12 @@ struct RoundsScreen: View {
         }
         .navigationTitle("Rounds")
         .modifier(PageWidthReport(report: widthChanged))
-        .navigationDestination(item: pushedHere) { id in
+        .navigationDestination(item: here($pushed)) { id in
             if let model {
                 RoundDetail(id: id, rounds: model).bottomNavClearance().modifier(PageWidthReport(report: widthChanged))
             }
         }
+        .navigationDestination(item: here($pushedFinal)) { FinalDetail(id: $0.id).bottomNavClearance() }
         // Back from a pushed round closes it; a round that moved beside the list (the page split) stays open
         .onChange(of: pushed) { _, p in if p == nil, !isSplit { selected = nil } }
         .task(id: app.libraryVersion) {
@@ -123,6 +127,9 @@ struct RoundsScreen: View {
         .onChange(of: app.record.round) { _, _ in model?.reload() }
     }
 }
+
+/// A pushed final. A type of its own, so the stack tells it from a pushed round.
+private struct FinalID: Hashable { let id: String }
 
 /// Reports the shell's page width from wherever it is attached, at once and on every change.
 private struct PageWidthReport: ViewModifier {
@@ -138,6 +145,7 @@ private struct RoundsList: View {
     @Bindable var model: RoundsModel
     let selected: String?
     let open: (String) -> Void
+    let openFinal: (String) -> Void
     @Environment(\.splitActive) private var splitActive
     @Environment(AppModel.self) private var app
 
@@ -155,7 +163,7 @@ private struct RoundsList: View {
             }
             .listRowBackground(Color.clear)
             if model.type == FinalsRound.type {
-                FinalsListSection()
+                FinalsListSection(open: openFinal)
             } else {
             Section {
                 if model.rows.isEmpty {
@@ -298,7 +306,6 @@ struct RoundDetail: View {
     @State private var round: Round?
     /// When the page was opened: the "Made" line of the shot record.
     @State private var opened = Date()
-    @Environment(\.breakpoint) private var breakpoint
     @State private var width: CGFloat = 0
     @Environment(\.splitActive) private var splitActive
 
@@ -307,13 +314,6 @@ struct RoundDetail: View {
     private var title: String {
         if splitActive { return "Rounds" }
         return round.map { $0.displayTitle.isEmpty ? "Round" : $0.displayTitle } ?? "Round"
-    }
-
-    /// The scorecard's scale on the page: 0.6 on a phone, as wide as the page on a tablet (up to 1.4, where the
-    /// A4 page is still sharp and most of it shows without scrolling).
-    private var scale: CGFloat {
-        guard breakpoint.isSplit, width > 0 else { return 0.6 }
-        return min(1.4, max(0.6, width / ScorecardView.pageSize.width))
     }
 
     var body: some View {
@@ -325,12 +325,12 @@ struct RoundDetail: View {
                     ShareRoundButton(round: r)
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
-                sheet(ScorecardView.pageSize, zoomable: true) {
+                ExportedPage(id: id, size: ScorecardView.pageSize, width: width) {
                     ScorecardView(round: r, breakModel: BreakDistanceModel(settings: app.settings.breakDistance), appVersion: AppInfo.version)
                 }
                 .accessibilityLabel("Scorecard, \(r.score) of \(r.recorded)")
                 if TwelveSeconds.hasTimes(r) {
-                    sheet(TwelveSecondsRoundPage.pageSize, zoomable: true) {
+                    ExportedPage(id: id, size: TwelveSecondsRoundPage.pageSize, width: width) {
                         TwelveSecondsRoundPage(round: r, appVersion: AppInfo.version, made: opened)
                     }
                     .accessibilityElement(children: .ignore)
@@ -343,18 +343,36 @@ struct RoundDetail: View {
         }
         .task(id: id) { round = try? app.repository.fetch(id: id) }
     }
+}
 
-    /// A page as it is exported, at the page's scale: white paper in light and dark, with the raised shadow.
-    /// A zoomable page is enlarged with two fingers inside its own frame.
-    private func sheet<Page: View>(_ size: CGSize, zoomable: Bool = false, @ViewBuilder page: () -> Page) -> some View {
+/// A page as it is exported, on the page of a round or a final: white paper in light and dark, with the raised
+/// shadow, enlarged with two fingers inside its own frame.
+@MainActor
+struct ExportedPage<Page: View>: View {
+    /// The round or final shown; another one starts unzoomed.
+    let id: String
+    let size: CGSize
+    /// The width there is for it; 0 until it is measured.
+    let width: CGFloat
+    @ViewBuilder let page: () -> Page
+    @Environment(\.breakpoint) private var breakpoint
+
+    /// 0.6 on a phone, as wide as there is room on a tablet (up to 1.4, where the A4 page is still sharp and most of
+    /// it shows without scrolling).
+    private var scale: CGFloat {
+        guard breakpoint.isSplit, width > 0 else { return 0.6 }
+        return min(1.4, max(0.6, width / size.width))
+    }
+
+    var body: some View {
         let frame = CGSize(width: size.width * scale, height: size.height * scale)
-        let paper = page()
-            .frame(width: size.width, height: size.height)
-            .scaleEffect(scale, anchor: .topLeading)
-            .frame(width: frame.width, height: frame.height, alignment: .topLeading)
-        return Group {
-            if zoomable { PinchZoom(size: frame) { paper }.id(id) } else { paper }
+        PinchZoom(size: frame) {
+            page()
+                .frame(width: size.width, height: size.height)
+                .scaleEffect(scale, anchor: .topLeading)
+                .frame(width: frame.width, height: frame.height, alignment: .topLeading)
         }
+        .id(id)
         .environment(\.colorScheme, .light)
         .bwShadow(.raised)
     }

@@ -36,7 +36,7 @@ public struct WeatherSample: Equatable, Sendable {
 /// automatic fills empty fields only. Returns true when anything changed.
 public enum WeatherFill {
     @discardableResult
-    public static func apply(_ c: WeatherSample, to r: inout Round, manual: Bool) -> Bool {
+    public static func apply<Conditions: WeatherConditions>(_ c: WeatherSample, to r: inout Conditions, manual: Bool) -> Bool {
         var changed = false
         if let t = c.temperatureC, manual || r.temperature == nil { r.temperature = jsRound(t); changed = true }
         if let h = c.humidityPct, manual || r.humidity == nil { r.humidity = jsRound(h); changed = true }

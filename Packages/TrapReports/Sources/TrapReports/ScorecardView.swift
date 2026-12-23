@@ -293,7 +293,7 @@ public struct ScorecardView: View {
     }
 
     /// "Sun, 24°C, 55% humidity, light wind" (the report's condition line).
-    public static func conditions(_ r: Round) -> String {
+    public static func conditions(_ r: some WeatherConditions) -> String {
         var bits: [String] = []
         if let sky = Sky(rawValue: r.sky) { bits.append(sky.name) }
         if let t = r.temperature { bits.append("\(Int(t))°C") }

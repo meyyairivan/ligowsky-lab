@@ -79,3 +79,48 @@ final class RoundsLayoutUITests: XCTestCase {
     private func turn(_ o: UIDeviceOrientation) { XCUIDevice.shared.orientation = o; wait(3) }
     private func wait(_ s: Double) { Thread.sleep(forTimeInterval: s) }
 }
+
+/// A saved final's page, on iPhone and iPad: its button goes to Record, and on iPad the page never stays on top of
+/// another place, as a round's page does not.
+final class FinalPageUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        app = XCUIApplication()
+        app.launchArguments = ["-demo"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Rounds"].firstMatch.waitForExistence(timeout: 20))
+        openGoldFinal()
+    }
+
+    func testOpenOnTheRecordTabGoesToRecord() {
+        openOnRecord.tap()
+        XCTAssertTrue(app.buttons["New final"].firstMatch.waitForExistence(timeout: 5), "Record shows the final")
+        XCTAssertTrue(app.buttons["New final"].firstMatch.isHittable, "nothing is on top of Record")
+    }
+
+    func testFinalLeavesWithThePlaceOnIPad() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "an iPhone keeps each place's pushed screens")
+        app.buttons["Record"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["record.newRound"].waitForExistence(timeout: 5), "Record is shown")
+        XCTAssertFalse(openOnRecord.exists, "the final's page is not left on top of Record")
+        app.buttons["Rounds"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["All types"].waitForExistence(timeout: 5), "Rounds shows its list again")
+    }
+
+    private var openOnRecord: XCUIElement { app.buttons["Open on the Record tab"].firstMatch }
+
+    private func openGoldFinal() {
+        app.buttons["Rounds"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["All types"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["All types"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Finals"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["Finals"].firstMatch.tap()
+        let gold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Gold · Scheme'")).firstMatch
+        for _ in 0..<12 where !(gold.exists && gold.isHittable) { app.swipeUp(velocity: .fast); Thread.sleep(forTimeInterval: 0.5) }
+        gold.tap()
+        XCTAssertTrue(openOnRecord.waitForExistence(timeout: 5))
+    }
+}

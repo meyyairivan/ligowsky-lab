@@ -41,6 +41,8 @@ public struct FinalsScorecardView: View {
                         Text([final.place, final.field.map { "Field \($0)" } ?? "", "Scheme \(final.scheme)", "Starting station \(final.startPosition)"]
                             .filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(BWFont.inter(fixed: 9.5)).foregroundStyle(muted)
+                        let conditions = ScorecardView.conditions(final)
+                        if !conditions.isEmpty { Text(conditions).font(BWFont.inter(fixed: 9.5)).foregroundStyle(muted) }
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {
