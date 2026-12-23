@@ -18,6 +18,11 @@ enum DemoMode {
     static var isOn: Bool { ProcessInfo.processInfo.arguments.contains("-demo") }
     /// The App Store screenshot run (`-store`).
     static var isStoreShots: Bool { isOn && ProcessInfo.processInfo.arguments.contains("-store") }
+
+    /// Sample names. The App Store pictures show no real person or maker (owner, 14 Dec 2026).
+    static var shooterName: String { isStoreShots ? "Shooter" : "Yugan" }
+    static var gunName: String { isStoreShots ? "Trap Gun" : "Perazzi MX8" }
+    static var ammoName: String { isStoreShots ? "24 g 7.5" : "RC4 Champion 24 g 7.5" }
     /// The logo's opening animation plays in the app, and in demo mode only with `-intro` (ADR-029), so screenshots
     /// and UI tests are not covered by it.
     static var playsIntro: Bool { !isOn || ProcessInfo.processInfo.arguments.contains("-intro") }
@@ -30,9 +35,9 @@ enum DemoMode {
     @MainActor
     static func makeApp() -> AppModel {
         var settings = AppSettings()
-        settings.profile.name = "Yugan"
-        settings.profile.weapon = "Perazzi MX8"
-        settings.profile.ammo = "RC4 Champion 24 g 7.5"
+        settings.profile.name = shooterName
+        settings.profile.weapon = gunName
+        settings.profile.ammo = ammoName
         if ProcessInfo.processInfo.arguments.contains("-autoArm") { settings.timing.arming = .auto }
         let rounds = sampleRounds()
         let defaults = UserDefaults(suiteName: "demo") ?? .standard
@@ -66,7 +71,7 @@ enum DemoMode {
         return plans.enumerated().map { k, p in
             var f = FinalsRound.new(now: now.addingTimeInterval(Double(k - plans.count) * 86_400))
             f.id = "demo-final-\(k)"; f.place = DemoMode.ranges[k % 3]; f.field = 1; f.scheme = k % 2 == 0 ? 2 : 7; f.startPosition = p.start
-            f.shooter = "Yugan"; f.sessionId = SessionID.base(date: f.date, startTime: f.startTime, shooter: f.shooter)
+            f.shooter = shooterName; f.sessionId = SessionID.base(date: f.date, startTime: f.startTime, shooter: f.shooter)
             f.started = true
             while f.shot < p.through {
                 f.record(hit: !p.lost.contains(f.shot))
@@ -81,7 +86,7 @@ enum DemoMode {
     static func sampleFinal(now: Date = Date()) -> FinalsRound {
         var f = FinalsRound.new(now: now.addingTimeInterval(-86_400))
         f.id = "demo-final"; f.place = "Kongunadu (KRC)"; f.field = 1; f.scheme = 2; f.startPosition = 7
-        f.shooter = "Yugan"; f.sessionId = SessionID.base(date: f.date, startTime: f.startTime, shooter: f.shooter)
+        f.shooter = shooterName; f.sessionId = SessionID.base(date: f.date, startTime: f.startTime, shooter: f.shooter)
         f.started = true
         for k in 0..<20 {
             f.record(hit: ![3, 12, 17].contains(k))
@@ -103,7 +108,7 @@ enum DemoMode {
             var r = Round.new(now: k == 14 ? now : day)
             r.id = "demo\(k)"
             r.startTime = k == 14 ? "09:30" : ["08:30", "09:00", "10:15", "16:40"][k % 4]
-            r.shooter = "Yugan"
+            r.shooter = shooterName
             r.sessionId = SessionID.base(date: r.date, startTime: r.startTime, shooter: r.shooter)
             r.place = DemoMode.ranges[k % 3]
             r.field = 1 + k % 4
@@ -114,7 +119,7 @@ enum DemoMode {
             r.wind = Wind.allCases[k % 3].rawValue
             r.temperature = Double(24 + k % 9)
             r.humidity = Double(35 + (k * 7) % 30)
-            r.weapon = "Perazzi MX8"; r.ammo = "RC4 Champion 24 g 7.5"
+            r.weapon = gunName; r.ammo = ammoName
             // each station gets R, R, S, L, L in a shuffled order
             for s in 0..<Round.stationCount {
                 let slots = (0..<Round.targetCount).filter { r.stationIndex(at: $0) == s }

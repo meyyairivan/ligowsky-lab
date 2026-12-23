@@ -28,10 +28,19 @@ public enum WhatsNewLaunch: Equatable, Sendable {
 
 /// The built-in "What's new" text and the rule for showing it once after a version change.
 public enum WhatsNew {
-    /// Every version with its changes, newest first. Both apps' first store version is 1.0.0 (MARKETING_VERSION
+    /// Every version with its changes, newest first. 1.0.1 is iOS only so far. Both apps' first store version is 1.0.0 (MARKETING_VERSION
     /// here, decision V2 in docs/release-2/README.md, owner 1 Dec 2026). The sentences are Android's,
     /// with "this device" where Android says "this phone" (the app runs on iPad too).
     public static let entries: [WhatsNewEntry] = [
+        WhatsNewEntry("1.0.1", [
+            "Timing is now all on Record: tap 12 Seconds, call and shoot. The separate Timer page is gone.",
+            "The microphone in the 12 Seconds button is green with an external microphone and red without one.",
+            "Check your microphone in Settings, Microphone.",
+            "Settings is shorter: the timer needs no tuning, and the timing offset is fixed at 149 ms.",
+            "Use two fingers to enlarge the scorecard and the score strip.",
+            "A new round starts with the scheme and type of your last round.",
+            "The app no longer saves audio, and the choke field is removed."
+        ]),
         WhatsNewEntry("1.0.0", [
             "Shot timer: the time from your call to your shot, heard through the microphone or an external microphone.",
             "Record a round of 25 targets, with the direction and the result of each.",

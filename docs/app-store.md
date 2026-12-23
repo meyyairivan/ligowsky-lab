@@ -11,7 +11,7 @@ What is in the code, what is in App Store Connect, and the order to do it in.
 | Privacy manifest (no tracking, one collected type: coarse location for the weather, not linked; required‑reason APIs) | `LIGOWSKY/PrivacyInfo.xcprivacy` | done |
 | App icon 1024 | `Assets.xcassets/AppIcon` | done: the colour LIGOWSKY LAB icon, final for submission (owner, 11 Dec 2026); the earlier plan to redo it in the B&W system is dropped |
 | Launch screen | generated (`UILaunchScreen_Generation`) | done |
-| Versioning | `MARKETING_VERSION` (shooter‑visible, e.g. 1.0.0), `CURRENT_PROJECT_VERSION` (build, increases every upload) | **1.0.0 (1)** in the project (checked in the built app, 11 Dec 2026), the same number as Android (decision V2 in `docs/release-2/README.md`, owner 1 Dec 2026); the first App Store upload uses it. Local builds of the native app before that were 8.0.0 (1); 7.0.7 (8) was the last hybrid build, under the old bundle id |
+| Versioning | `MARKETING_VERSION` (shooter‑visible, e.g. 1.0.0), `CURRENT_PROJECT_VERSION` (build, increases every upload) | **1.0.1 (2)** in the project since 23 Dec 2026, prepared as the first update, not uploaded. Before it: 1.0.0 (1) (checked in the built app, 11 Dec 2026), the same number as Android (decision V2 in `docs/release-2/README.md`, owner 1 Dec 2026); the first App Store upload uses it. Local builds of the native app before that were 8.0.0 (1); 7.0.7 (8) was the last hybrid build, under the old bundle id |
 | Archive and upload | `Scripts/archive.sh`, `ExportOptions.plist` | done |
 | Export compliance | `ITSAppUsesNonExemptEncryption = NO` in the app target (only HTTPS to a public API, PBKDF2 password hashing and the Keychain, all exempt), so App Store Connect stops asking on each upload | done (10 Dec 2026) |
 
@@ -53,7 +53,7 @@ HOW TO TEST THE TIMER WITHOUT A RANGE:
 1. Open Record. Type any range name, pick Field 1 and tap "Start round".
 2. Tap "12 Seconds" and allow the microphone.
 3. Within 12 seconds say "pull" loudly, then clap twice within one second.
-4. The timer shows the times from the call to each clap, and Record asks for the target's direction and result.
+4. The target card on Record shows the times from the call to each clap and asks for the direction and result.
 5. Tap a direction and a result, then tap "12 Seconds" for the next target.
 
 VIDEO: (link) shows the app timing real shots at a range.
@@ -92,48 +92,70 @@ part of the Developer Program). The review notes say so.
 
   > Time every call to the millisecond, record your 25 targets station by station, and see where you lose targets. No account needed. Your rounds stay on your phone.
 
-- **Description** (1173 of 4,000 characters, plain text; paste the block as it is). From the Store Content
-  Guide 3.6 and 3.7, owner approved 11 Dec 2026, with three lines corrected to match the app: the microphone line (timing needs an external wireless
-  microphone, named without a maker since 19 Dec 2026; the phone's own microphone is not enough at the range,
-  owner 11 Dec 2026), "No account needed"
-  (the account is optional, ADR‑032) and the one-tap line (12 Seconds is the default, ADR‑030). The last three
-  paragraphs are required credits and disclaimers; keep them. Check every line against the app again before
-  each update (guideline 2.3).
+- **Description** (1723 of 4,000 characters, plain text; paste the block as it is). The owner's wording of 14 Dec 2026,
+  corrected for 1.0.1 on 23 Dec 2026 (waits for the owner's approval): "Export shooting data" is now "Export your
+  rounds", "re-time" is out (the button is gone), "default timing" is now "automatic arming", and the NO TARGET line
+  says the clay does not come. The last three paragraphs are required credits and disclaimers; keep them. Check
+  every line against the app again before each update (guideline 2.3).
 
 ```text
-LIGOWSKY LAB is the shot timer and scorecard made for trap shooters.
+LIGOWSKY LAB is a precision shot timer, scorecard and performance analysis tool designed for Trap shooters.
 
-TIME EVERY TARGET
-• Measures the time from your call to your first and second shot, in milliseconds
-• Listens through an external wireless microphone worn by the shooter (sold separately)
-• One tap gets ready for the next target; automatic arming if you prefer
+TIME EVERY SHOT
+• Measure the time from your call to your first and second shots, with millisecond-level timing.
+• Capture the call and the shots through an external wireless microphone worn by the shooter (sold separately).
+• Get ready for the next target with one tap, or choose automatic arming.
 
-RECORD YOUR ROUND
-• 25 targets, station by station, in the correct order
-• Direction and result for every target: hit with the first or second barrel, or lost
-• NO TARGET when the clay does not come; undo when you need to
+RECORD EVERY ROUND
+• Record all 25 targets in station-by-station order.
+• Track the direction and result of every target.
+• Record hits with the first barrel, hits with the second barrel, or lost targets.
+• Mark NO TARGET when the clay does not come.
+• Undo entries when necessary.
 
-SEE WHERE YOU LOSE TARGETS
-• Analysis by station, direction and trap
-• Estimated break distance from your shot times
-• Weather saved with each round
+ANALYSE YOUR PERFORMANCE
+• Review performance by station, target direction and target angle.
+• Examine hit and miss patterns across your rounds.
+• View estimated clay break distance based on recorded shot timing.
+• Save weather information with each round.
 
-SHARE WITH YOUR COACH
-• Scorecard as an image or PDF, data as CSV
-• Full backup and restore
+SHARE YOUR RESULTS
+• Export scorecards as images or PDF files.
+• Export your rounds in CSV format.
+• Create full backups and restore your training records.
 
 PRIVATE BY DESIGN
-• No account needed, no ads
-• Works offline at the range
-• Your rounds stay on your phone unless you share them
+• No account or registration required.
+• No advertisements.
+• Core timing and scoring features work offline.
+• Your records remain on your device unless you choose to share or export them.
 
-Works with external wireless microphones. LIGOWSKY LAB is not affiliated with the International Olympic Committee or any shooting federation.
+BUILT FOR THE SHOOTING RANGE
+LIGOWSKY LAB brings shot timing, structured scorekeeping and performance insights together in one dedicated Trap companion.
+
+Works with external wireless microphones such as a Wireless Lavalier Mic Kit (Transmitter + Receiver). LIGOWSKY LAB is not affiliated with any shooting federation.
 
 Weather data by Open-Meteo.com.
 
 LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 ```
 
+- **What's New in This Version**, 1.0.1 (the same sentences as Settings → About → What's new; waits for the owner's
+  approval):
+
+```text
+• Timing is now all on Record: tap 12 Seconds, call and shoot. The separate Timer page is gone.
+• The microphone in the 12 Seconds button is green with an external microphone and red without one.
+• Check your microphone in Settings, Microphone.
+• Settings is shorter: the timer needs no tuning, and the timing offset is fixed at 149 ms.
+• Use two fingers to enlarge the scorecard and the score strip.
+• A new round starts with the scheme and type of your last round.
+• The app no longer saves audio, and the choke field is removed.
+```
+
+- **Screenshots for 1.0.1** (23 Dec 2026): all 12 taken again, because the Timer screen is gone. Picture 01 is Record
+  with a timed target; the sample names are "Shooter", "Trap Gun" and no maker's name (`DemoMode`, with `-store`).
+  They wait for the owner's approval. The next paragraph is the history of the 1.0.0 pictures.
 - **Screenshots** (Store Content Guide 3.4): six for each device, light mode, demo data, made by
   `Scripts/store-screenshots.sh` (the UI test `StoreScreenshotsUITests`, launch arguments `-demo -store`). iPhone
   6.9-inch 1320 × 2868 and iPad 13-inch 2064 × 2752; the script checks every size. Order: 01 Timer with a
@@ -169,7 +191,7 @@ Owner approved 11 Dec 2026 (Store Content Guide 3.9, 3.10, 3.12, 3.14, 3.16). Ty
 | Countries | All except mainland China (a Chinese government licence is needed there) |
 | Europe | The 27 EU countries open once Apple has verified the EU contact details |
 | Release | Manual: after approval the app goes live only on the owner's go-ahead |
-| Version | 1.0.0, build 1 (as in the project); no "What's New" text for the first version, required from the first update |
+| Version | 1.0.1, build 2 (as in the project), with the "What's New" text above. 1.0.0 (1) was the first version |
 | Sign-in required | No |
 
 - **Age rating, the weapons question.** The app shows no violence, no pictures of guns, no chat, no web browsing,
