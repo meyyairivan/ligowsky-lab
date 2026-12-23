@@ -375,7 +375,7 @@ void main() {
       final file = await tester.runAsync(() => makeSupportBundle(app));
       final text = file!.readAsStringSync();
       expect(text, contains('LIGOWSKY LAB support bundle'));
-      expect(text, contains('App: LIGOWSKY LAB 1.0.0 (?)'));
+      expect(text, contains('App: LIGOWSKY LAB ${AppInfo.version} (?)'));
       expect(text, contains('Device: ? ?, Android ? (API 0)'), reason: 'no phone in this test; on a phone: row 11');
       expect(text, contains('Audio: '));
       expect(text, contains('Storage: store Zero KB, recordings 0 files Zero KB, free ?'));

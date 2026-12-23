@@ -16,10 +16,10 @@ export 'package:trap_platform/defaults.dart' show FileKeyValueStore, KeyValueSto
 /// `test/gate_test.dart` keeps it equal to the version in `pubspec.yaml`.
 abstract final class AppInfo {
   /// The marketing version.
-  static const version = '1.0.0';
+  static const version = '1.0.1';
 
   /// The build number (Android `versionCode`; the `+1` of `pubspec.yaml`, kept equal by `test/gate_test.dart`).
-  static const build = '3';
+  static const build = '4';
 }
 
 /// What the shooter enters once about themselves and their gun.

@@ -1,7 +1,7 @@
 name: ligowsky
 description: "LIGOWSKY for Android: screens, models, TimingFlow, navigation (mirrors TrapApp). The shell, Home, Record and Timer since A5."
 publish_to: none
-version: 1.0.0+3
+version: 1.0.1+4
 resolution: workspace
 
 environment:

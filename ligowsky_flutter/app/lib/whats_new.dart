@@ -20,6 +20,15 @@ final class WhatsNewEntry {
 abstract final class WhatsNew {
   /// Every version with its changes, newest first.
   static const entries = <WhatsNewEntry>[
+    WhatsNewEntry('1.0.1', [
+      'Timing is now all on Record: tap 12 Seconds, call and shoot. The separate Timer page is gone.',
+      'The microphone in the 12 Seconds button is green with an external microphone and red without one.',
+      'Check your microphone in Settings, Microphone.',
+      'Settings is shorter: the timer needs no tuning, and the timing offset is fixed at 149 ms.',
+      'Use two fingers to enlarge the scorecard and the score strip.',
+      'A new round starts with the scheme and type of your last round.',
+      'The app no longer saves audio.',
+    ]),
     WhatsNewEntry('1.0.0', [
       'Shot timer: the time from your call to your shot, heard through the microphone or an external microphone.',
       'Record a round of 25 targets, with the direction and the result of each.',
