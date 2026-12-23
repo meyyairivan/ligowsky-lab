@@ -6,9 +6,10 @@
 Contact: ligowskylab@meyyairivan.com.
 
 **LIGOWSKY LAB keeps your data on your device.** There is no server of ours, no analytics and no advertising. One
-thing leaves the device: when you ask for the range weather, your position, rounded to about 1 km, is sent once
-to Open‑Meteo (open-meteo.com, Switzerland), a free weather service. As with any internet request, Open‑Meteo also
-sees your IP address. We never receive either (see Location below).
+thing leaves the device: when you tap Weather, or when automatic weather fill is on (it is on at first) and a new
+round is opened, your position, rounded to about 1 km, is sent once to Open‑Meteo (open-meteo.com, Switzerland), a
+free weather service. As with any internet request, Open‑Meteo also sees your IP address. We never receive either
+(see Location below).
 
 - **Free, nothing sold.** The app is free. It has no purchases, no subscription and no advertising, and it contains
   no App Store or Google Play billing code.
