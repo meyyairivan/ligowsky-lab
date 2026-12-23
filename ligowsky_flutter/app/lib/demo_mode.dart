@@ -21,12 +21,18 @@ import 'coach_links.dart';
 /// iOS turns it on with the launch argument `-demo`. An Android app has no launch arguments, so here it is its own
 /// entry point, `lib/demo_main.dart`, and the shipped entry point does not contain it.
 abstract final class DemoMode {
+  /// Sample names. The store pictures show no real person or maker (owner, 14 Dec 2026).
+  static String _shooterName(bool store) => store ? 'Shooter' : 'Yugan';
+  static String _gunName(bool store) => store ? 'Trap Gun' : 'Perazzi MX8';
+  static String _ammoName(bool store) => store ? '24 g 7.5' : 'RC4 Champion 24 g 7.5';
+
   /// The demo app: 14 full rounds, one in progress on the Record screen, and six finals, with the profile name
   /// "Yugan". The kept sign-in model is signed in as [account], for the Profile page and the coach request.
   /// With [scripted] the timer answers every arm with a target (the `-uitest` argument on iOS). Shared files are kept
   /// by [sharing] and no sheet opens; a pick of [picker] returns nothing unless a test scripts it. No network, no
   /// location, no notifications. With [store] (and [scripted]) it is the run of the Google Play screenshots
-  /// (`tool/store_screenshots.sh`; iOS: `-store`): the timer shows no demo note and reads a voice and a peak level.
+  /// (`tool/store_screenshots.sh`; iOS: `-store`): the timer shows no demo note and reads a voice and a peak level,
+  /// and the sample names are neutral.
   static Future<AppModel> makeApp({
     bool scripted = false,
     bool store = false,
@@ -39,13 +45,13 @@ abstract final class DemoMode {
     bool coachRequest = false,
   }) async {
     final settings = AppSettings()
-      ..profile.name = 'Yugan'
-      ..profile.weapon = 'Perazzi MX8'
-      ..profile.ammo = 'RC4 Champion 24 g 7.5';
-    final rounds = sampleRounds(now: now);
+      ..profile.name = _shooterName(store)
+      ..profile.weapon = _gunName(store)
+      ..profile.ammo = _ammoName(store);
+    final rounds = sampleRounds(now: now, store: store);
     return AppModel.open(
       repository: InMemoryRoundRepository(rounds),
-      finalsStore: InMemoryFinalsStore(sampleFinals(now: now)),
+      finalsStore: InMemoryFinalsStore(sampleFinals(now: now, store: store)),
       timer: DemoTimer(scripted: scripted, store: store),
       defaults: MemoryKeyValueStore({AppState.currentRoundKey: rounds.last.id}),
       screen: NoScreenAwake(),
@@ -85,7 +91,7 @@ abstract final class DemoMode {
   static const ranges = ['Kongunadu (KRC)', 'Dr. Karni Singh (DKSR)', 'Moti Bagh (MBGC)'];
 
   /// One final for each way a final ends: 7th–8th, 5th–6th, 4th, Bronze, Silver, Gold (one a day, newest Gold).
-  static List<FinalsRound> sampleFinals({DateTime? now}) {
+  static List<FinalsRound> sampleFinals({DateTime? now, bool store = false}) {
     final t = now ?? DateTime.now();
     const plans = <({int through, Set<int> lost, bool? gold, int start})>[
       (through: 10, lost: {1, 6, 8}, gold: null, start: 8),
@@ -104,7 +110,7 @@ abstract final class DemoMode {
             ..field = 1
             ..scheme = k.isEven ? 2 : 7
             ..startPosition = p.start
-            ..shooter = 'Yugan';
+            ..shooter = _shooterName(store);
           f
             ..sessionId = SessionID.base(date: f.date, startTime: f.startTime, shooter: f.shooter)
             ..started = true;
@@ -143,7 +149,7 @@ abstract final class DemoMode {
   }
 
   /// 14 full rounds over the last weeks and one round in progress (12 of 25 targets), all obeying the station rule.
-  static List<Round> sampleRounds({DateTime? now}) {
+  static List<Round> sampleRounds({DateTime? now, bool store = false}) {
     final t = now ?? DateTime.now();
     final rng = SeededRandom(20261022);
     // "12 Seconds" times (ADR-031) from a generator of their own, so every other number of the demo rounds is
@@ -155,7 +161,7 @@ abstract final class DemoMode {
       final r = Round.create(now: k == 14 ? t : day)
         ..id = 'demo$k'
         ..startTime = k == 14 ? '09:30' : const ['08:30', '09:00', '10:15', '16:40'][k % 4]
-        ..shooter = 'Yugan';
+        ..shooter = _shooterName(store);
       r
         ..sessionId = SessionID.base(date: r.date, startTime: r.startTime, shooter: r.shooter)
         ..place = ranges[k % 3]
@@ -168,8 +174,8 @@ abstract final class DemoMode {
         ..wind = Wind.values[k % 3].rawValue
         ..temperature = (24 + k % 9).toDouble()
         ..humidity = (35 + (k * 7) % 30).toDouble()
-        ..weapon = 'Perazzi MX8'
-        ..ammo = 'RC4 Champion 24 g 7.5';
+        ..weapon = _gunName(store)
+        ..ammo = _ammoName(store);
       // each station gets R, R, S, L, L in a shuffled order
       for (var s = 0; s < Round.stationCount; s++) {
         final slots = [

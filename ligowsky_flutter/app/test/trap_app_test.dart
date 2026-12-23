@@ -46,6 +46,20 @@ void main() {
     );
   });
 
+  // The Google Play pictures name no real person and no maker; the numbers are those of the normal sample data.
+  test('the store pictures use neutral sample names', () async {
+    final app = await DemoMode.makeApp(store: true, reports: testReports());
+    expect(app.settings.profile.name, 'Shooter');
+    expect(app.settings.profile.weapon, 'Trap Gun');
+    expect(app.settings.profile.ammo, '24 g 7.5');
+    final rounds = DemoMode.sampleRounds(store: true), finals = DemoMode.sampleFinals(store: true);
+    for (final r in rounds) {
+      expect((r.shooter, r.weapon, r.ammo), ('Shooter', 'Trap Gun', '24 g 7.5'), reason: r.id);
+    }
+    expect({for (final f in finals) f.shooter}, {'Shooter'});
+    expect([for (final r in rounds) r.score], [for (final r in DemoMode.sampleRounds()) r.score]);
+  });
+
   test('testDemoAppOpensTheRoundInProgress', () async {
     final app = await DemoMode.makeApp(reports: testReports());
     expect(app.record.round.id, 'demo14');

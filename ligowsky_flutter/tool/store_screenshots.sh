@@ -22,6 +22,7 @@ demo() { "$ADB" -s "$SERIAL" shell am broadcast -a com.android.systemui.demo "$@
 # A plain status bar: 9:41, full battery, full Wi-Fi, no notifications.
 statusbar() {
   "$ADB" -s "$SERIAL" shell settings put global sysui_demo_allowed 1 </dev/null
+  demo -e command exit    # start clean: entered twice, the bar shows two Wi-Fi signs
   demo -e command enter
   demo -e command clock -e hhmm 0941
   demo -e command notifications -e visible false

@@ -86,6 +86,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(app.record.readout?.first, isNotNull, reason: 'the timer showed no time');
+    // on a short phone the line with the times is under the bottom nav: bring it into the picture
+    final times = control('record.times');
+    await pumpUntil(tester, times);
+    if (tester.getBottomLeft(times).dy > tester.view.physicalSize.height / tester.view.devicePixelRatio * 0.8) {
+      await Scrollable.ensureVisible(tester.element(times), alignment: 0.75);
+    }
     await shot(tester, '01-timer');
   });
 
