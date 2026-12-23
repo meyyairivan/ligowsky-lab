@@ -95,11 +95,28 @@ void main() {
 
   group('GateMemory', () {
     test('learns a level once the round has three of it', () {
-      expect(GateMemory.learned(before: null, mic: 'External microphone', callLevels: [101, null, 104], shotLevels: [118]), isNull);
-      final m = GateMemory.learned(before: null, mic: 'External microphone', callLevels: [101, 104, 99], shotLevels: [118, 117]);
+      expect(
+        GateMemory.learned(before: null, mic: 'External microphone', callLevels: [101, null, 104], shotLevels: [118]),
+        isNull,
+      );
+      final m = GateMemory.learned(
+        before: null,
+        mic: 'External microphone',
+        callLevels: [101, 104, 99],
+        shotLevels: [118, 117],
+      );
       expect(m, const GateMemory(mic: 'External microphone', callDb: 101));
-      final n = GateMemory.learned(before: m, mic: 'External microphone', callLevels: [101, 104], shotLevels: [118, 117, 119]);
-      expect(n, const GateMemory(mic: 'External microphone', callDb: 101, shotDb: 118), reason: 'the call level is kept');
+      final n = GateMemory.learned(
+        before: m,
+        mic: 'External microphone',
+        callLevels: [101, 104],
+        shotLevels: [118, 117, 119],
+      );
+      expect(
+        n,
+        const GateMemory(mic: 'External microphone', callDb: 101, shotDb: 118),
+        reason: 'the call level is kept',
+      );
     });
 
     test('another microphone starts again', () {

@@ -106,7 +106,10 @@ void main() {
         const AudioInput(id: '1', label: 'Wireless GO II RX', isExternal: true, maker: 'RODE').displayName,
         'External microphone',
       );
-      expect(const AudioRoute(id: '9', label: 'External microphone', isExternal: true).displayName, 'External microphone');
+      expect(
+        const AudioRoute(id: '9', label: 'External microphone', isExternal: true).displayName,
+        'External microphone',
+      );
       expect(const AudioRoute(id: '1', label: 'Phone microphone', isExternal: false).displayName, 'Phone microphone');
     });
 

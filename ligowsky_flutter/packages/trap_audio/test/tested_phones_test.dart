@@ -19,24 +19,27 @@ void main() {
       expect(TestedPhoneList.source, contains('docs/android/gates/A8'));
     });
 
-    test('every listed phone has its signed checklist: 18 of 18 with the receiver, the regression table, a signed line', () {
-      final seen = <String>{};
-      for (final p in TestedPhoneList.phones) {
-        expect(seen.add(p.model), isTrue, reason: '${p.model} is listed twice');
-        expect(p.model.trim(), p.model);
-        expect(p.model, contains(' '), reason: 'MANUFACTURER MODEL, as the plugin reports it');
-        expect(p.checklist, startsWith('docs/android/gates/A8/phones/'));
-        final file = File('$repo${p.checklist}');
-        expect(file.existsSync(), isTrue, reason: '${p.checklist} is missing: never list a phone without it');
-        final text = file.readAsStringSync();
-        expect(text, contains(p.model));
-        expect(text, contains('18 of 18'));
-        expect(text, contains('External microphone'));
-        expect(text, contains('Regression fixtures'));
-        expect(text, contains("Owner's sign-off: ${p.signed}"));
-        expect(DateTime.parse(p.signed).isAfter(DateTime.parse(TestedPhoneList.reviewed)), isFalse);
-      }
-    });
+    test(
+      'every listed phone has its signed checklist: 18 of 18 with the receiver, the regression table, a signed line',
+      () {
+        final seen = <String>{};
+        for (final p in TestedPhoneList.phones) {
+          expect(seen.add(p.model), isTrue, reason: '${p.model} is listed twice');
+          expect(p.model.trim(), p.model);
+          expect(p.model, contains(' '), reason: 'MANUFACTURER MODEL, as the plugin reports it');
+          expect(p.checklist, startsWith('docs/android/gates/A8/phones/'));
+          final file = File('$repo${p.checklist}');
+          expect(file.existsSync(), isTrue, reason: '${p.checklist} is missing: never list a phone without it');
+          final text = file.readAsStringSync();
+          expect(text, contains(p.model));
+          expect(text, contains('18 of 18'));
+          expect(text, contains('External microphone'));
+          expect(text, contains('Regression fixtures'));
+          expect(text, contains("Owner's sign-off: ${p.signed}"));
+          expect(DateTime.parse(p.signed).isAfter(DateTime.parse(TestedPhoneList.reviewed)), isFalse);
+        }
+      },
+    );
 
     test('today no phone is certified, so the list is empty', () {
       // Gate A8 rows 1 and 2 are open (docs/android/gates/A8.md). When the first phone is signed, this test is the
