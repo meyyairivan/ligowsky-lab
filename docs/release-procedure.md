@@ -8,7 +8,7 @@ Updated later the same day, after Finals got the weather and the scorecard.
 
 ## Where update 1.0.1 stands now
 
-**Version 1.0.1, build 2. Ready on this Mac. Nothing has been sent to Apple.** The app code is commit `933d458`; the two commits after it change only Android.
+**Version 1.0.1, build 2. Ready on this Mac. Nothing has been sent to Apple.** The app code is commit `933d458`. After it, only the location permission text changed, in commit `5fca0f0`; the owner approved that text the same day.
 
 **New since the first preparation:** Finals now has a Weather button, the scorecard on its page, and the weather on that scorecard. "Open on the Record tab" goes to Record, and on iPad a final's page closes when you go to another place.
 
@@ -18,8 +18,8 @@ Updated later the same day, after Finals got the weather and the scorecard.
 | 2. Version and build | 1.0.1 and 2, confirmed by the owner on 23 December 2026 |
 | 3 and 4. What's New and store texts | Written. They do not mention the Finals change: the owner decided on 23 December 2026 to leave it out. **Approved by the owner on 23 December 2026.** The range video link is still missing in the reviewer notes. |
 | 5. Pictures | Done. All 12 were taken again after the Finals change and show the same screens as the hand-over folder. **Approved by the owner on 23 December 2026.** |
-| 6. Tests | Passed on the code that is committed. See the table below. |
-| 7. Trial release build | Passed again after the Finals change. It shows 1.0.1 and 2. |
+| 6. Tests | Passed on commit `933d458`. See the table below. They were not run again after the new location text, which changes no code. |
+| 7. Trial release build | Passed again after the new location text. It shows 1.0.1, 2 and the new text. |
 | 8. Hand-over folder | Made: `LIGOWSKY LAB Update 1.0.1` on the Desktop. Its document still lists the commit as open. |
 | 9. Real iPhone | **Open.** Not done with this version. |
 | 10. Commit | Done on 23 December 2026, on this Mac only |
