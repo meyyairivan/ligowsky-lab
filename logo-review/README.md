@@ -78,4 +78,4 @@ Change in: `ligowsky_flutter/app/assets/brand/ligowsky-logo*.png` and
 
 ## 7-web-pages
 
-`index-html.png`, `LIGOWSKY-html.png`: the project site's header (top left). File: `logo-ligowsky-light.png` in the project root.
+`LIGOWSKY-html.png`: the project site's header (top left). File: `logo-ligowsky-light.png` in the project root.
