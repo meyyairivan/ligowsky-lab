@@ -83,8 +83,8 @@ Flutter 3.50.0, the Android SDK build-tools (`aapt2`, `apksigner`) and Android S
    (`INTERNET`, `RECORD_AUDIO`, `ACCESS_NETWORK_STATE`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFICATIONS`
    and the `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (no `USE_BIOMETRIC` since ADR-033)
    Android adds), any other permission fails, and so does any service or foreground service (no billing since
-   ADR-024, 1 Dec 2026). **This check was changed in P3 and again by ADR-024 and has not been run since: no release
-   key yet**; the AAB's manifest holds no other permission; prints the SHA-256 of each file.
+   ADR-024, 1 Dec 2026). **This check was changed in P3, by ADR-024 and on 23 Dec 2026 (it looked for the old
+   package name in the AAB) and the script has not been run since: no release key yet**; the AAB's manifest holds no other permission; prints the SHA-256 of each file.
 
 The result is in `ligowsky_flutter/build/release/<name>+<build>/`: `ligowsky-<v>.apk`, `ligowsky-<v>.aab`,
 `SHA256SUMS.txt`, `r8-mapping.txt` (to read a Java/Kotlin stack trace) and `debug-symbols/` (to read a Dart stack

@@ -5,17 +5,18 @@ Play"). The App Store side is `docs/app-store.md`; texts approved there are reus
 The release key and the release build are in `docs/android/release.md`; the closed test and the production release
 are phase A9 in `docs/android/phases.md` and are not part of this document.
 
-All eight steps are approved (11 Dec 2026). Nothing here has been entered in the Play Console, and nothing has been
+All eight steps were approved on 11 Dec 2026; the description (step 3) and the screenshots (step 6) changed on
+23 Dec 2026 for version 1.0.1 (4) and need the owner's approval again. Nothing here has been entered in the Play Console, and nothing has been
 uploaded to Google.
 
 | Step | Guide row | State |
 |---|---|---|
 | 1 | App name | approved 11 Dec 2026 |
 | 2 | Short description (80 characters) | approved 11 Dec 2026 |
-| 3 | Description (4,000 characters); no keyword field | approved 11 Dec 2026 |
+| 3 | Description (4,000 characters); no keyword field | replaced 23 Dec 2026 with the approved App Store text; approval for Google Play open |
 | 4 | Icon, 512 × 512 PNG | approved 11 Dec 2026 |
 | 5 | Feature graphic, 1024 × 500 | approved 11 Dec 2026 |
-| 6 | Screenshots: phone, 7-inch tablet, 10-inch tablet | approved 11 Dec 2026 |
+| 6 | Screenshots: phone, 7-inch tablet, 10-inch tablet | taken again 23 Dec 2026 for 1.0.1; approval open |
 | 7 | Data safety form and IARC age rating | approved 11 Dec 2026 |
 | 8 | Video (a YouTube link, optional) | no video for the first release (owner, 11 Dec 2026) |
 
@@ -44,45 +45,54 @@ Only words from the approved App Store text; "Olympic", "ISSF" and "external mic
 
 ## 3. Description
 
-The App Store description, unchanged (1238 of 4,000 characters, plain text; paste the block as it is). Owner
-approved 11 Dec 2026. If the text in `docs/app-store.md` changes, change it here too, so both stores say the same.
+The App Store description, unchanged (1723 of 4,000 characters, plain text; paste the block as it is). Replaced on
+23 Dec 2026 with the text the owner approved for the App Store that day (1.0.1), so both stores say the same; **the
+owner's approval for Google Play is open.** If the text in `docs/app-store.md` changes, change it here too.
 
 ```text
-LIGOWSKY LAB is the shot timer and scorecard made for trap shooters.
+LIGOWSKY LAB is a precision shot timer, scorecard and performance analysis tool designed for Trap shooters.
 
-TIME EVERY TARGET
-• Measures the time from your call to your first and second shot, in milliseconds
-• Listens through an external wireless microphone worn by the shooter (sold separately)
-• One tap gets ready for the next target; automatic arming if you prefer
+TIME EVERY SHOT
+• Measure the time from your call to your first and second shots, with millisecond-level timing.
+• Capture the call and the shots through an external wireless microphone worn by the shooter (sold separately).
+• Get ready for the next target with one tap, or choose automatic arming.
 
-RECORD YOUR ROUND
-• 25 targets, station by station, in the correct order
-• Direction and result for every target: hit with the first or second barrel, or lost
-• NO TARGET when the clay does not come; undo when you need to
+RECORD EVERY ROUND
+• Record all 25 targets in station-by-station order.
+• Track the direction and result of every target.
+• Record hits with the first barrel, hits with the second barrel, or lost targets.
+• Mark NO TARGET when the clay does not come.
+• Undo entries when necessary.
 
-SEE WHERE YOU LOSE TARGETS
-• Analysis by station, direction and trap
-• Estimated break distance from your shot times
-• Weather saved with each round
+ANALYSE YOUR PERFORMANCE
+• Review performance by station, target direction and target angle.
+• Examine hit and miss patterns across your rounds.
+• View estimated clay break distance based on recorded shot timing.
+• Save weather information with each round.
 
-SHARE WITH YOUR COACH
-• Scorecard as an image or PDF, data as CSV
-• Full backup and restore
+SHARE YOUR RESULTS
+• Export scorecards as images or PDF files.
+• Export your rounds in CSV format.
+• Create full backups and restore your training records.
 
 PRIVATE BY DESIGN
-• No account needed, no ads
-• Works offline at the range
-• Your rounds stay on your phone unless you share them
+• No account or registration required.
+• No advertisements.
+• Core timing and scoring features work offline.
+• Your records remain on your device unless you choose to share or export them.
 
-Works with external wireless microphones. LIGOWSKY LAB is not affiliated with the International Olympic Committee or any shooting federation.
+BUILT FOR THE SHOOTING RANGE
+LIGOWSKY LAB brings shot timing, structured scorekeeping and performance insights together in one dedicated Trap companion.
+
+Works with external wireless microphones such as a Wireless Lavalier Mic Kit (Transmitter + Receiver). LIGOWSKY LAB is not affiliated with any shooting federation.
 
 Weather data by Open-Meteo.com.
 
 LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 ```
 
-- **Checked against the Android app** (by reading the screens' code, 11 Dec 2026; the app was not run for this
-  step): call to first and second shot on Timer and Record; "12 Seconds" and "Automatic" in Settings; "NO TARGET"
+- **Checked against the Android app** (by reading the screens' code, 11 Dec 2026, and again for the new text on
+  23 Dec 2026): call to first and second shot on Record; analysis by trap angle; "12 Seconds" and "Automatic" in Settings; "NO TARGET"
   and "Undo" on Record ("Time T#" was removed on 18 Dec 2026); the analysis sections by direction, station and trap;
   break distance;
   weather with the Open-Meteo credit; Share round as "Image, PDF or CSV"; "Back up all rounds" and "Restore or
@@ -91,6 +101,25 @@ LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
   keywords are not entered anywhere and are not added to the description as a list (Google's metadata rules
   reject keyword lists).
 - The last three paragraphs are required credits and disclaimers; keep them.
+
+### Release notes
+
+Google Play: at most 500 characters for each language. Version 1.0.1, the same sentences as Settings → About → What's
+new (499 characters), written 23 Dec 2026, **approval open**:
+
+```text
+• Timing is now all on Record: tap 12 Seconds, call and shoot. The separate Timer page is gone.
+• The microphone in the 12 Seconds button is green with an external microphone and red without one.
+• Check your microphone in Settings, Microphone.
+• Settings is shorter: the timer needs no tuning, and the timing offset is fixed at 149 ms.
+• Use two fingers to enlarge the scorecard and the score strip.
+• A new round starts with the scheme and type of your last round.
+• The app no longer saves audio.
+```
+
+These sentences are for people who already have an older version. If 1.0.1 is the first version on Google Play, its
+readers never had the Timer page, so a short text such as "First release on Google Play." fits better (owner to
+decide).
 
 ## 4. Icon
 
@@ -131,8 +160,12 @@ Google Play takes 2 to 8 pictures for each kind of device (phone, 7-inch tablet,
 each side 320 to 3,840 pixels, and the long side at most twice the short side. That last rule is why the phone
 set is 1080 × 1920: the everyday emulator `ligowsky_pixel` is 1080 × 2400 and its pictures would be refused.
 
-- **The six screens**, the same and in the same order as on the App Store, light theme, demo data (the shooter
-  "Yugan"): 01 Timer with a call-to-shot time, 02 Record during a round, 03 a finished round ("Round complete"),
+- **Screenshots for 1.0.1** (23 Dec 2026): all 18 taken again, because the Timer screen is gone. Picture 01 is Record
+  with a timed target; the sample names are "Shooter" and "Trap Gun" (`DemoMode`, with `store: true`). The script
+  printed "ok" for all 18, and each one was looked at. They are in the Desktop folder `LIGOWSKY LAB Android 1.0.1`.
+  **The owner's approval is open.** The approvals below are the history of the 1.0.0 pictures, which must not be used.
+- **The six screens**, the same and in the same order as on the App Store, light theme, demo data: 01 Record with a
+  call-to-shot time (the file keeps the name `01-timer`), 02 Record during a round, 03 a finished round ("Round complete"),
   04 Analysis by direction and station, 05 the scorecard, 06 Home.
 - **The three sets** (not in git):
 

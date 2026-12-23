@@ -152,3 +152,4 @@ Legend: ✅ done and verified in CI · 🟡 built and unit‑tested in CI; the g
 | 2026‑12‑01 | — | iOS version 1.0.0 (1) (decision V2, mac-notes item 29); development build for the owner's iPhone |
 | 2026‑12‑23 | — | iOS 1.0.1: Finals like Training and Competition: weather on the scorecard, Weather button, scorecard on the final's page; its button goes to Record, and on iPad the page closes with the place. Package tests green, iPhone and iPad simulators |
 | 2026‑12‑23 | — | Android (still 1.0.0+3): the same three Finals changes, with the Dart twins of the new Swift tests. All Flutter tests green, checked on the emulator with real weather, not on a phone |
+| 2026‑12‑23 | — | Android 1.0.1 (4) prepared: version, What's new, neutral names in the store pictures, two lines of the release script, store description and release notes. All Flutter tests green, no release build, nothing sent |
