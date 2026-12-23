@@ -1,4 +1,4 @@
-// Twin of Packages/TrapWeather/Tests/TrapWeatherTests/TrapWeatherTests.swift (4 tests, same names).
+// Twin of Packages/TrapWeather/Tests/TrapWeatherTests/TrapWeatherTests.swift (5 tests, same names).
 
 import 'dart:convert';
 import 'dart:typed_data';
@@ -61,6 +61,21 @@ void main() {
       'Filled from your location at 09:41: Overcast, 24°C, 55% humidity, wind 12 km/h. Change any value you like.',
     );
     expect(WeatherFill.apply(const WeatherSample(), r, manual: true), isFalse, reason: 'nothing to fill');
+  });
+
+  test('testFillsAFinalLikeARound', () {
+    final f = FinalsRound(id: 'f', createdAt: '', date: '2026-12-23', startTime: '09:00')..temperature = 30;
+    const c = WeatherSample(
+      temperatureC: 23.6,
+      humidityPct: 54.5,
+      precipitationMm: 0,
+      weatherCode: 3,
+      cloudCoverPct: 80,
+      windKmh: 12,
+    );
+    expect(WeatherFill.applyTo(c, FinalsConditions(f), manual: true), isTrue);
+    expect((f.temperature, f.humidity), (24, 55));
+    expect((f.sky, f.wind), ('overcast', 'light'));
   });
 
   test('testAutoFillPolicy', () {

@@ -197,6 +197,27 @@ void main() {
     );
   });
 
+  test('testFinalsScorecardShowsTheWeather', () {
+    final f = FinalsRound(id: 'f', createdAt: '2026-12-23T10:00:00.000Z', date: '2026-12-23', startTime: '10:00')
+      ..place = 'Capri Range'
+      ..started = true;
+    for (var k = 0; k < 10; k++) {
+      f.record(hit: k != 4);
+    }
+    String text() {
+      final reader = PdfReader(FinalsPDFExporter(appVersion: '1.0.1', assets: assets).data(f));
+      return reader.textRuns(reader.pages.first).join(' ');
+    }
+
+    expect(text(), isNot(contains('humidity')), reason: 'no line without conditions');
+    f
+      ..sky = 'part'
+      ..wind = 'light'
+      ..temperature = 24
+      ..humidity = 55;
+    expect(text(), contains('Part cloud, 24°C, 55% humidity, light wind'));
+  });
+
   testWidgets('testScorecardRenders', (tester) async {
     final model = BreakDistanceModel();
     await tester.runAsync(() async {

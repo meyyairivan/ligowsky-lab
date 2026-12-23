@@ -116,6 +116,32 @@ final class RoundConditions implements Conditions {
   set wind(String v) => round.wind = v;
 }
 
+/// [Conditions] of a [FinalsRound].
+final class FinalsConditions implements Conditions {
+  /// The conditions of [round], written into it.
+  FinalsConditions(this.round);
+
+  /// The final written to.
+  final FinalsRound round;
+
+  @override
+  double? get temperature => round.temperature;
+  @override
+  set temperature(double? v) => round.temperature = v;
+  @override
+  double? get humidity => round.humidity;
+  @override
+  set humidity(double? v) => round.humidity = v;
+  @override
+  String get sky => round.sky;
+  @override
+  set sky(String v) => round.sky = v;
+  @override
+  String get wind => round.wind;
+  @override
+  set wind(String v) => round.wind = v;
+}
+
 /// Puts a sample into a round. Manual (the shooter tapped the button) replaces every value; automatic fills empty
 /// fields only.
 abstract final class WeatherFill {

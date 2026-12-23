@@ -37,7 +37,7 @@ void main() {
     final source = File('test/trap_reports_test.dart').readAsStringSync();
     final dart = [for (final m in RegExp(r"test(?:Widgets)?\('(test\w+)'").allMatches(source)) m.group(1)!]..sort();
     expect(dart, swift);
-    expect(swift, hasLength(10));
+    expect(swift, hasLength(11));
     expect(source, isNot(contains('skip:')), reason: 'no twin is skipped');
     // ignore: avoid_print
     print('TrapReportsTests.swift ${swift.length} = trap_reports_test.dart ${dart.length}: ${swift.join(', ')}');

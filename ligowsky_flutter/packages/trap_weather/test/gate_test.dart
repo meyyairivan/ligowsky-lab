@@ -40,7 +40,7 @@ void main() {
       // ignore: avoid_print
       print('$swift ${names.length} = $dart ${twinsFound.length}: ${names.join(', ')}');
     }
-    expect(total, 10);
+    expect(total, 11);
   });
 
   test('every Swift source file of TrapWeather has its Dart file', () {

@@ -5,12 +5,15 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:trap_core/trap_core.dart';
 import 'package:trap_design/trap_design.dart';
-import 'package:trap_reports/trap_reports.dart' show FinalsAnalysisView;
+import 'package:trap_reports/trap_reports.dart' show FinalsAnalysisView, FinalsScorecard;
 
+import '../app_settings.dart';
 import '../finals_model.dart';
 import 'controls.dart';
 import 'export_views.dart';
+import 'exported_page.dart';
 import 'shared_views.dart';
+import 'weather_views.dart';
 
 /// Record screen in Finals mode: range data, then up to 30 targets of one shot each. Direction and station follow
 /// from the rules (`FinalsRound`), so the shooter taps only Hit or Lost; at targets 10, 15, 20 and 25 the shooter
@@ -255,7 +258,15 @@ class _FinalsSetupForm extends StatelessWidget {
             ),
           ),
           Layout.gap,
-          const BWSectionLabel('Conditions (optional)'),
+          BWSectionLabel(
+            'Conditions (optional)',
+            trailing: WeatherButton(
+              name: 'finals',
+              onPressed: () => app.weather.manualFillFinal(finals, network: app.network),
+            ),
+          ),
+          WeatherLine(id: f.id, name: 'finals'),
+          const WeatherCredit(name: 'finals'),
           Layout.gapSmall,
           FieldPair(
             LabeledField(
@@ -824,7 +835,8 @@ class FinalDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final finals = AppScope.of(context).finals;
+    final app = AppScope.of(context);
+    final finals = app.finals;
     final bw = BW.of(context);
     final onBack = this.onBack;
     return ListenableBuilder(
@@ -872,6 +884,14 @@ class FinalDetail extends StatelessWidget {
                 if (round.shot > 0) ShareFinalButton(round: round),
               ],
             ),
+            // the scorecard as it is exported, as on a round's page
+            if (round.shot > 0)
+              ExportedPage(
+                name: 'finals.scorecard',
+                id: round.id,
+                page: FinalsScorecard.page(f: round, appVersion: AppInfo.version, assets: app.reports),
+                semanticLabel: 'Scorecard, ${round.hits} of ${round.shot}',
+              ),
             BWCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

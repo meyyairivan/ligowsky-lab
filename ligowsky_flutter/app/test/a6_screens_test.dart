@@ -678,6 +678,7 @@ void main() {
       await tapInList(tester, 'rounds.final.$id');
       expect(find.byType(FinalDetail), findsOneWidget);
       expect(find.text('GOLD'), findsOneWidget);
+      expect(control('finals.scorecard'), findsOneWidget, reason: "the scorecard, as on a round's page");
       await tapControl(tester, 'rounds.final.open');
       await tester.pumpAndSettle();
       expect(finals.active, isTrue);

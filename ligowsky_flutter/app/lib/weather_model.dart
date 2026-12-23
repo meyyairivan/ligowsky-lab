@@ -9,6 +9,7 @@ import 'package:trap_core/trap_core.dart';
 import 'package:trap_platform/trap_platform.dart' show NetworkMonitor, TrapLog;
 import 'package:trap_weather/trap_weather.dart';
 
+import 'finals_model.dart';
 import 'record_model.dart';
 
 /// Idle, fetching, filled or failed.
@@ -63,10 +64,16 @@ class WeatherModel extends ChangeNotifier {
   final Set<String> _tried = {};
 
   WeatherState _state = const WeatherIdle();
+
+  /// The round or final [state] is about.
+  String _target = '';
   Future<void> _running = Future.value();
 
-  /// What the line under Conditions says.
+  /// What the fill is doing.
   WeatherState get state => _state;
+
+  /// What the line under the conditions of the round or final [id] says: one's message never shows on another.
+  WeatherState stateFor(String id) => id == _target ? _state : const WeatherIdle();
 
   /// The fill in progress, for tests.
   Future<void> get running => _running;
@@ -90,32 +97,59 @@ class WeatherModel extends ChangeNotifier {
       return;
     }
     _tried.add(r.id);
-    _running = _fill(record, manual: false);
+    _running = _fillRound(record, manual: false);
     unawaited(_running);
   }
 
-  /// The Weather button. Overwrites the conditions with what the service reports.
-  void manualFill(RecordModel record, {required NetworkMonitor network}) {
+  /// The Weather button on a round. Overwrites the conditions with what the service reports.
+  void manualFill(RecordModel record, {required NetworkMonitor network}) =>
+      _manual(record.round.id, network, () => _fillRound(record, manual: true));
+
+  /// The Weather button on a final, as on a round (Swift: `manualFill(_ finals:)`).
+  void manualFillFinal(FinalsModel finals, {required NetworkMonitor network}) =>
+      _manual(finals.current.id, network, () => fillFinal(finals));
+
+  void _manual(String id, NetworkMonitor network, Future<void> Function() fill) {
     if (_state is WeatherFetching) return;
     if (!network.allowsManualFetch) {
+      _target = id;
       _set(const WeatherFailed('No connection. Type the values.'));
       return;
     }
-    _running = _fill(record, manual: true);
+    _running = fill();
     unawaited(_running);
   }
 
-  Future<void> _fill(RecordModel record, {required bool manual}) async {
+  Future<void> _fillRound(RecordModel record, {required bool manual}) => _fill(
+    manual: manual,
+    current: () => record.round.id,
+    apply: (sample) => record.updateSetup((r) => WeatherFill.apply(sample, r, manual: manual)),
+  );
+
+  /// Fills the final on the Record screen (Swift: `fill(_ finals:)`).
+  Future<void> fillFinal(FinalsModel finals) => _fill(
+    manual: true,
+    current: () => finals.current.id,
+    apply: (sample) => finals.update((f) => WeatherFill.applyTo(sample, FinalsConditions(f), manual: true)),
+  );
+
+  /// [current] is asked again after the wait: a round or final left in the meantime is not filled.
+  Future<void> _fill({
+    required bool manual,
+    required String Function() current,
+    required Future<void> Function(WeatherSample sample) apply,
+  }) async {
+    final id = current();
+    _target = id;
     _set(const WeatherFetching());
-    final id = record.round.id;
     try {
       final here = await _location.fetch();
       final sample = await _service.current(latitude: here.latitude, longitude: here.longitude);
-      if (record.round.id != id) {
+      if (current() != id) {
         _set(const WeatherIdle());
         return;
       }
-      await record.updateSetup((r) => WeatherFill.apply(sample, r, manual: manual));
+      await apply(sample);
       _set(WeatherFilled(WeatherFill.summary(sample, at: DateText.hourMinute(_clock()))));
     } on Object catch (e) {
       TrapLog.network.info('weather fill failed', public: {'error': e is UserFacingError ? e.message : e.runtimeType});

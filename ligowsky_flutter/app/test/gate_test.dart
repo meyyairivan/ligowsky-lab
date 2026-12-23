@@ -35,6 +35,8 @@ const twins = <String, List<(String, List<String>?)>>{
   'WhatsNewTests.swift': [('p2_test.dart', null)],
   // ADR-034, the disclaimer (11 Dec 2026)
   'DisclaimerTests.swift': [('disclaimer_test.dart', null)],
+  // the Weather button on a final (23 Dec 2026)
+  'FinalsWeatherTests.swift': [('finals_weather_test.dart', null)],
 };
 
 /// The `func test…` names of [source], by the `final class` they stand in.

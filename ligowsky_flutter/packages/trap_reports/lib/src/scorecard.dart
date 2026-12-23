@@ -31,10 +31,14 @@ abstract final class Scorecard {
   };
 
   /// "Sun, 24°C, 55% humidity, light wind" (the report's condition line).
-  static String conditions(Round r) {
+  static String conditions(Round r) => _conditions(r.sky, r.temperature, r.humidity, r.wind);
+
+  /// [conditions] of a final.
+  static String finalConditions(FinalsRound f) => _conditions(f.sky, f.temperature, f.humidity, f.wind);
+
+  static String _conditions(String rawSky, double? t, double? h, String rawWind) {
     final bits = <String>[];
-    final sky = Sky.fromRaw(r.sky), wind = Wind.fromRaw(r.wind);
-    final t = r.temperature, h = r.humidity;
+    final sky = Sky.fromRaw(rawSky), wind = Wind.fromRaw(rawWind);
     if (sky != null) bits.add(sky.displayName);
     if (t != null) bits.add('${t.truncate()}°C');
     if (h != null) bits.add('${h.truncate()}% humidity');

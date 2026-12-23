@@ -9,12 +9,12 @@ import 'package:trap_design/trap_design.dart';
 
 import '../machine_label.dart';
 import '../record_model.dart';
-import '../weather_model.dart';
 import 'controls.dart';
 import 'export_views.dart';
 import 'finals_screen.dart';
 import 'microphone_views.dart';
 import 'shared_views.dart';
+import 'weather_views.dart';
 
 // The line after the app left the screen with the timer running; the audio plugin words its own stop the same way.
 const _backgroundStop = DisplayError(
@@ -241,16 +241,18 @@ class _SetupForm extends StatelessWidget {
             ),
           ),
           Layout.gap,
-          BWSectionLabel('Conditions (optional)', trailing: _WeatherButton(model: model)),
-          _WeatherLine(model: model),
-          Padding(
-            padding: const EdgeInsets.only(top: BWMetrics.s2),
-            child: Text(
-              WeatherModel.attribution,
-              key: const ValueKey('record.weatherCredit'),
-              style: BWFont.note.copyWith(color: BW.of(context).textMuted),
+          BWSectionLabel(
+            'Conditions (optional)',
+            trailing: WeatherButton(
+              name: 'record',
+              onPressed: () {
+                final app = AppScope.of(context);
+                app.weather.manualFill(model, network: app.network);
+              },
             ),
           ),
+          _RoundWeather(model: model),
+          const WeatherCredit(name: 'record'),
           Layout.gapSmall,
           FieldPair(
             LabeledField(
@@ -820,53 +822,16 @@ class _DoneCard extends StatelessWidget {
   }
 }
 
-/// The Weather button: fills the conditions from the phone's position (Swift: `Label("Weather", systemImage:
-/// "location")`). The first tap asks for location.
-class _WeatherButton extends StatelessWidget {
-  const _WeatherButton({required this.model});
+/// Starts the automatic fill, once per round, when the form shows a round, and shows the line of what it did.
+class _RoundWeather extends StatefulWidget {
+  const _RoundWeather({required this.model});
   final RecordModel model;
 
   @override
-  Widget build(BuildContext context) {
-    final app = AppScope.of(context);
-    final bw = BW.of(context);
-    return ListenableBuilder(
-      listenable: app.weather,
-      builder: (context, _) {
-        final fetching = app.weather.state is WeatherFetching;
-        return BWPressable(
-          key: const ValueKey('record.weather'),
-          semanticLabel: 'Weather',
-          semanticHint: fetching ? 'Getting the weather' : 'Fill the conditions from your location',
-          onPressed: fetching ? null : () => app.weather.manualFill(model, network: app.network),
-          builder: (context, pressed) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.near_me_outlined, color: fetching ? bw.textMuted : bw.tint, size: BWMetrics.s4),
-              const SizedBox(width: BWMetrics.s1),
-              Text(
-                'Weather',
-                style: BWFont.secondary.copyWith(color: fetching ? bw.textMuted : bw.tint, fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+  State<_RoundWeather> createState() => _RoundWeatherState();
 }
 
-/// "Getting the weather…", the summary, or why it failed: a line of text, never a dialog. Also where the automatic
-/// fill starts, once per round, when the form shows a round.
-class _WeatherLine extends StatefulWidget {
-  const _WeatherLine({required this.model});
-  final RecordModel model;
-
-  @override
-  State<_WeatherLine> createState() => _WeatherLineState();
-}
-
-class _WeatherLineState extends State<_WeatherLine> {
+class _RoundWeatherState extends State<_RoundWeather> {
   String? _round;
 
   void _auto() {
@@ -886,7 +851,7 @@ class _WeatherLineState extends State<_WeatherLine> {
   }
 
   @override
-  void didUpdateWidget(_WeatherLine oldWidget) {
+  void didUpdateWidget(_RoundWeather oldWidget) {
     super.didUpdateWidget(oldWidget);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _auto();
@@ -894,33 +859,7 @@ class _WeatherLineState extends State<_WeatherLine> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final app = AppScope.of(context);
-    final bw = BW.of(context);
-    return ListenableBuilder(
-      listenable: app.weather,
-      builder: (context, _) {
-        final (text, color) = switch (app.weather.state) {
-          WeatherIdle() => (null, bw.textMuted),
-          WeatherFetching() => ('Getting the weather…', bw.textMuted),
-          WeatherFilled(:final line) => (line, bw.textSecondary),
-          WeatherFailed(:final line) => (line, bw.danger.foreground),
-        };
-        if (text == null) return const SizedBox.shrink();
-        return Padding(
-          padding: const EdgeInsets.only(top: BWMetrics.s2),
-          child: Semantics(
-            liveRegion: true,
-            child: Text(
-              text,
-              key: const ValueKey('record.weatherLine'),
-              style: BWFont.note.copyWith(color: color),
-            ),
-          ),
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => WeatherLine(id: widget.model.round.id, name: 'record');
 }
 
 /// A strip that is enlarged with two fingers (1× to 4×, about the point between the fingers): it keeps its width

@@ -8,6 +8,7 @@ import 'package:trap_core/trap_core.dart';
 import 'exporter.dart';
 import 'page.dart';
 import 'pdf_render.dart';
+import 'scorecard.dart';
 
 /// A4 Finals scorecard: header band, shooter and result, details, the 30 targets in stages, footer.
 abstract final class FinalsScorecard {
@@ -131,6 +132,11 @@ abstract final class FinalsScorecard {
         Paper.muted,
         leftW,
       );
+      final conditions = Scorecard.finalConditions(f);
+      if (conditions.isNotEmpty) {
+        ly += 3;
+        ly += p.paragraph(conditions, _margin, ly, Face.regular, 9.5, Paper.muted, leftW);
+      }
       var ry = y;
       ry += p.text(
         score,
