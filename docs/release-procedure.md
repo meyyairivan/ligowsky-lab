@@ -2,13 +2,66 @@
 
 Use this for every new version. Work from top to bottom and tick each box.
 Written on 23 December 2026 from the preparation of update 1.0.1 (build 2), with Xcode 27.2.
+Updated later the same day, after Finals got the weather and the scorecard.
 
-**How far each part is proven**
+---
+
+## Where update 1.0.1 stands now
+
+**Version 1.0.1, build 2. Ready on this Mac. Nothing has been sent to Apple.** The app code is commit `933d458`; the two commits after it change only Android.
+
+**New since the first preparation:** Finals now has a Weather button, the scorecard on its page, and the weather on that scorecard. "Open on the Record tab" goes to Record, and on iPad a final's page closes when you go to another place.
+
+| Step | Status |
+|---|---|
+| 1. What will be released | Done |
+| 2. Version and build | 1.0.1 and 2, confirmed by the owner on 23 December 2026 |
+| 3 and 4. What's New and store texts | Written. They do not mention the Finals change: the owner decided on 23 December 2026 to leave it out. **Approved by the owner on 23 December 2026.** The range video link is still missing in the reviewer notes. |
+| 5. Pictures | Done. All 12 were taken again after the Finals change and show the same screens as the hand-over folder. **Approved by the owner on 23 December 2026.** |
+| 6. Tests | Passed on the code that is committed. See the table below. |
+| 7. Trial release build | Passed again after the Finals change. It shows 1.0.1 and 2. |
+| 8. Hand-over folder | Made: `LIGOWSKY LAB Update 1.0.1` on the Desktop. Its document still lists the commit as open. |
+| 9. Real iPhone | **Open.** Not done with this version. |
+| 10. Commit | Done on 23 December 2026, on this Mac only |
+| 11 to 15. Upload, review, release | **Open.** The owner wants to do this later. |
+
+**What the owner does next, in this order**
+
+1. Put the link of the range video in place of `(link)` in the reviewer notes.
+2. Test on a real iPhone with the external microphone (step 9).
+3. Decide about `main`. The project's rule is to release from `main`, but this work is on the branch `timing-offset-wording`, which was 46 commits ahead of it on 23 December 2026.
+4. Say yes to sending build 2 to Apple (step 11).
+
+**Tests for 1.0.1, 23 December 2026**
+
+| Test | Result |
+|---|---|
+| Reference check (rules, schemes, exports) | Same as the reference |
+| Rules and scoring (TrapCore) | 60 passed |
+| Storage (TrapData) | 10 passed |
+| Weather (TrapWeather) | 11 passed |
+| Reports (TrapReports) | 11 passed |
+| Platform (TrapPlatform) | 5 passed |
+| App (TrapApp) | 87 passed, 1 skipped (it only writes PDF files on request) |
+| Shot detector, release version (ShotTimer) | 16 passed, **2 skipped**: there are no range recordings in the project |
+| Record flow on the iPhone simulator | 3 passed |
+| Three full rounds on the iPhone simulator | Passed |
+| Rounds and Finals pages on the iPad simulator | 4 passed |
+| Store pictures, iPhone and iPad simulators | 5 passed on each |
+| Design system | Builds |
+| Android checks, needed because of the shared tests | Passed; the tests that need range recordings did not run |
+
+These were started one by one, not with the single command of step 6. The screen tour, which only takes pictures on request, was not run.
+
+---
+
+**How far each part of this procedure is proven**
 
 | Part | Status |
 |---|---|
 | Steps 1 to 8 (prepare, test, build, hand-over folder) | Done for 1.0.1 on 23 December 2026. Where a command here differs from the one used that day, the step says so. |
-| Steps 9 to 11 (real iPhone, commit, upload) | Written from the project's own scripts and rules. Not yet done for 1.0.1. |
+| Step 10 (commit) | Done for 1.0.1 on 23 December 2026. |
+| Steps 9 and 11 (real iPhone, upload) | Written from the project's own scripts and rules. Not yet done for 1.0.1. |
 | Steps 12 to 15 (App Store Connect) | Written from Apple's help pages, read on 23 December 2026. Apple can rename buttons, so trust the screen if it differs. |
 
 **Three rules**
@@ -179,10 +232,14 @@ bash .claude/skills/mac-build/scripts/build-all.sh
 
 It ends with **All steps passed** or a list of what failed. The results are in `build/mac/<date-time>/summary.md`. The three-round screen test alone takes about 20 minutes. For 1.0.1 the same tests were started one by one, not with this command.
 
-- [ ] Run the two iPad layout tests, which an iPhone skips. Use the name of an iPad on your Mac:
+- [ ] Run the iPad page tests, because an iPhone cannot check them. There are two groups. Use the name of an iPad on your Mac:
 
 ```bash
 SIM="iPad Pro 13-inch (M5)" bash .claude/skills/mac-build/scripts/test-package.sh ui --filter RoundsLayoutUITests
+```
+
+```bash
+SIM="iPad Pro 13-inch (M5)" bash .claude/skills/mac-build/scripts/test-package.sh ui --filter FinalPageUITests
 ```
 
 - [ ] Run the shot detector tests on the release version:
@@ -192,6 +249,12 @@ SIM="iPad Pro 13-inch (M5)" bash .claude/skills/mac-build/scripts/test-package.s
 ```
 
 It must end with **TEST SUCCEEDED**. Use the name of an iPhone simulator on your Mac. Do not use `test-package.sh ShotTimer --release` for this: on 23 December 2026 it failed to build, because it leaves out `ENABLE_TESTABILITY=YES`.
+
+- [ ] Run the Android checks too, even when the update is only for iPhone and iPad. Every new iPhone test needs an Android test with the same name, or the Android checks fail:
+
+```bash
+bash ligowsky_flutter/tool/ci.sh --no-apk
+```
 
 - [ ] Write down what was **skipped**. Skipped is not the same as passed. The range recording test is skipped until there are range recordings in the project.
 - [ ] If a test fails, stop. Correct the app, then run step 6 again.
@@ -228,7 +291,7 @@ plutil -p build/release-check/Build/Products/Release-iphoneos/LIGOWSKY.app/Info.
 - [ ] The owner reads the texts and looks at the pictures.
 - [ ] **The owner approves the texts and the pictures.**
 
-If anything changes after this, go back to the step it belongs to.
+If anything changes after this, go back to the step it belongs to. A change in the app means steps 6 and 7 again, and step 5 if a screen in the pictures changed.
 
 ## Step 9. Test on a real iPhone
 
@@ -253,7 +316,17 @@ The longer checklist is `/mac-device` in Claude Code.
 - [ ] `git status --short` now shows nothing.
 - [ ] The tests of step 6 passed on exactly this code. If any code changed after them, run them again.
 
-Pushing to GitHub is a separate step and needs its own yes. The project's rule is that releases are made from `main` (`docs/git-workflow.md`).
+Pushing to GitHub is a separate step and needs its own yes. The project's rule is that releases are made from `main` (`docs/git-workflow.md`). Check the branch you are on, and how many commits it is ahead of `main`:
+
+```bash
+git branch --show-current
+```
+
+```bash
+git rev-list --count main..HEAD
+```
+
+If the branch is not `main`, the owner decides before step 11 whether to merge it first.
 
 ## Step 11. Send the build to Apple
 
@@ -349,9 +422,10 @@ If the build shows **Missing Compliance**, answer the encryption question. The a
 
 | Step | Yes needed for | Date | Yes |
 |---|---|---|---|
-| 2 | Version and build number | | |
-| 8 | Texts and pictures | | |
-| 10 | Commit | | |
+| 2 | Version and build number | 23 Dec 2026 (1.0.1, build 2) | Yes |
+| 8 | Texts and pictures | 23 Dec 2026 (1.0.1) | Yes |
+| 10 | Commit | 23 Dec 2026 (1.0.1) | Yes |
+| 11 | Release from this branch, or merge into `main` first | | |
 | 11 | Upload to Apple | | |
 | 11 | Tag for the uploaded build | | |
 | 13 | Send for review | | |
@@ -364,7 +438,7 @@ If the build shows **Missing Compliance**, answer the encryption question. The a
 | Version | Build | Prepared | Uploaded | Released | Note |
 |---|---|---|---|---|---|
 | 1.0.0 | 1 | | | | First version. Fill in the dates from App Store Connect. |
-| 1.0.1 | 2 | 23 Dec 2026 | | | First update |
+| 1.0.1 | 2 | 23 Dec 2026 | | | First update. Finals weather and scorecard added the same day. |
 
 ## Ask Claude to do the preparation
 

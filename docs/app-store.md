@@ -93,7 +93,7 @@ part of the Developer Program). The review notes say so.
   > Time every call to the millisecond, record your 25 targets station by station, and see where you lose targets. No account needed. Your rounds stay on your phone.
 
 - **Description** (1723 of 4,000 characters, plain text; paste the block as it is). The owner's wording of 14 Dec 2026,
-  corrected for 1.0.1 on 23 Dec 2026 (waits for the owner's approval): "Export shooting data" is now "Export your
+  corrected for 1.0.1 on 23 Dec 2026 (approved by the owner the same day): "Export shooting data" is now "Export your
   rounds", "re-time" is out (the button is gone), "default timing" is now "automatic arming", and the NO TARGET line
   says the clay does not come. The last three paragraphs are required credits and disclaimers; keep them. Check
   every line against the app again before each update (guideline 2.3).
@@ -140,8 +140,8 @@ Weather data by Open-Meteo.com.
 LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 ```
 
-- **What's New in This Version**, 1.0.1 (the same sentences as Settings → About → What's new; waits for the owner's
-  approval):
+- **What's New in This Version**, 1.0.1 (the same sentences as Settings → About → What's new; approved by the
+  owner, 23 Dec 2026):
 
 ```text
 • Timing is now all on Record: tap 12 Seconds, call and shoot. The separate Timer page is gone.
@@ -155,7 +155,7 @@ LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 
 - **Screenshots for 1.0.1** (23 Dec 2026): all 12 taken again, because the Timer screen is gone. Picture 01 is Record
   with a timed target; the sample names are "Shooter", "Trap Gun" and no maker's name (`DemoMode`, with `-store`).
-  They wait for the owner's approval. The next paragraph is the history of the 1.0.0 pictures.
+  Approved by the owner on 23 Dec 2026. The next paragraph is the history of the 1.0.0 pictures.
 - **Screenshots** (Store Content Guide 3.4): six for each device, light mode, demo data, made by
   `Scripts/store-screenshots.sh` (the UI test `StoreScreenshotsUITests`, launch arguments `-demo -store`). iPhone
   6.9-inch 1320 × 2868 and iPad 13-inch 2064 × 2752; the script checks every size. Order: 01 Timer with a
