@@ -274,7 +274,7 @@ Write-Host "APK: $($permissions.Count) permissions, exactly the agreed list; ser
 # A name there is not always a uses-permission: android.permission.DUMP is the guard on androidx's
 # ProfileInstallReceiver (android:permission, only the shell may call it). So the rule for the AAB is: it requests
 # every agreed permission and names no permission that the checked APK manifest does not name.
-$apkNames = @([regex]::Matches(($tree -join "`n"), '(android\.permission\.[A-Z_]+|com\.android\.vending\.BILLING|com\.yugan\.ligowsky\.[A-Z_]+_PERMISSION)') |
+$apkNames = @([regex]::Matches(($tree -join "`n"), '(android\.permission\.[A-Z_]+|com\.android\.vending\.BILLING|com\.arthagnanam\.ligowsky\.[A-Z_]+_PERMISSION)') |
   ForEach-Object { $_.Value }) | Sort-Object -Unique
 Write-Host "APK manifest names (uses-permission and component guards): $($apkNames -join ', ')"
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -285,7 +285,7 @@ try {
   $s = $entry.Open(); $s.CopyTo($ms); $s.Dispose()
   $text = [Text.Encoding]::UTF8.GetString($ms.ToArray())
 } finally { $zip.Dispose() }
-$aabPermissions = @([regex]::Matches($text, '(android\.permission\.[A-Z_]+|com\.android\.vending\.BILLING|com\.yugan\.ligowsky\.[A-Z_]+_PERMISSION)') |
+$aabPermissions = @([regex]::Matches($text, '(android\.permission\.[A-Z_]+|com\.android\.vending\.BILLING|com\.arthagnanam\.ligowsky\.[A-Z_]+_PERMISSION)') |
   ForEach-Object { $_.Value }) | Sort-Object -Unique
 $aabExtra = @($aabPermissions | Where-Object { $_ -notin $apkNames })
 $aabMissing = @($agreedPermissions | Where-Object { $_ -notin $aabPermissions })
