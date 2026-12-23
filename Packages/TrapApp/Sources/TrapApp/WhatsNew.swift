@@ -39,7 +39,7 @@ public enum WhatsNew {
             "Settings is shorter: the timer needs no tuning, and the timing offset is fixed at 149 ms.",
             "Use two fingers to enlarge the scorecard and the score strip.",
             "A new round starts with the scheme and type of your last round.",
-            "The app no longer saves audio, and the choke field is removed."
+            "The app no longer saves audio."
         ]),
         WhatsNewEntry("1.0.0", [
             "Shot timer: the time from your call to your shot, heard through the microphone or an external microphone.",

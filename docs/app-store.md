@@ -150,7 +150,7 @@ LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 • Settings is shorter: the timer needs no tuning, and the timing offset is fixed at 149 ms.
 • Use two fingers to enlarge the scorecard and the score strip.
 • A new round starts with the scheme and type of your last round.
-• The app no longer saves audio, and the choke field is removed.
+• The app no longer saves audio.
 ```
 
 - **Screenshots for 1.0.1** (23 Dec 2026): all 12 taken again, because the Timer screen is gone. Picture 01 is Record
