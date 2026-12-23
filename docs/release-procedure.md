@@ -115,16 +115,24 @@ All texts are in `docs/app-store.md`. Change them there first, then copy them to
 - Release Delay, Release Time, Reaction Time
 - Recommended Choke, or any link between distance and choke
 - Controls, Commands or Triggers Trap Machine
-- Beretta, Shooting Data, Doctor Shooting
-- DJI, 150 ms
+- Shooting Data, Doctor Shooting
+- The two brand names and the old timing number on the owner's private list. They are not written here, so that the project stays at zero.
 
 - [ ] Search the app code and the store document:
 
 ```bash
-grep -rniE 'repeated shot|release (delay|time)|reaction time|recommended choke|beretta|shooting data|doctor shooting|dji|150 ms' Packages/*/Sources LIGOWSKY docs/app-store.md
+grep -rniE 'repeated shot|release (delay|time)|reaction time|recommended choke|shooting data|doctor shooting' Packages/*/Sources LIGOWSKY docs/app-store.md
 ```
 
-Read each line it finds. A code comment, or a note that says a word was removed, is not shown to users. A text on a screen or in the store is a problem.
+Then search the whole project once for each word on the private list. Put the word in place of `WORD`. It must find nothing:
+
+```bash
+git grep -niw 'WORD'
+```
+
+This reads text only. Look at new pictures and PDFs yourself.
+
+Read each line the first search finds. A code comment, or a note that says a word was removed, is not shown to users. A text on a screen or in the store is a problem.
 
 ## Step 5. Take the store pictures
 
