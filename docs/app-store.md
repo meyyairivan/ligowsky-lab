@@ -172,7 +172,9 @@ LIGOWSKY LAB is a product of Artha Gnanam Catalysts LLP.
 - **Support URL and privacy policy URL**: two pages on the owner's public website, www.meyyairivan.com (Store
   Content Guide 3.11: a public page that opens without signing in; a private GitHub page is not accepted). The text
   is `docs/support.md` and `docs/privacy.md`; the copies and the remarks for the website were handed over on
-  11 Dec 2026. **Links awaited from the owner**; enter them when they arrive and open each in a private browser
+  11 Dec 2026. **Links in use on the App Store page** (read there on 23 Dec 2026):
+  privacy https://www.meyyairivan.com/ligowsky-privacy.html, support https://www.meyyairivan.com/support.html,
+  website https://ligowskylab.com. Before each update, open each in a private browser
   window first.
 - **Disclaimer**: `docs/disclaimer.md`, the same words as Settings → About → Disclaimer (ADR‑034). It names no
   artificial intelligence, exercise suggestions or recommendations: the app's analysis is arithmetic done on the device.

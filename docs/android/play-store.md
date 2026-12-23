@@ -221,7 +221,7 @@ from the facts in the "Why" column.
 | Does your app collect or share any of the required user data types? | Yes | Only the approximate location, for the weather |
 | Is all of the user data collected by your app encrypted in transit? | Yes | The one request goes to `https://api.open-meteo.com` |
 | Account creation | Username and password | The optional account of Settings → Account (ADR-032). It exists only on the device, but a reviewer sees a "Create account" screen (owner, 11 Dec 2026) |
-| Delete account URL | The privacy policy link | Its "Deleting" paragraph gives the steps: Settings → Account → Delete account, or Settings → Erase all data. Link awaited from the owner |
+| Delete account URL | The privacy policy link | Its "Deleting" paragraph gives the steps: Settings → Account → Delete account, or Settings → Erase all data. Proposed link: https://www.meyyairivan.com/ligowsky-privacy.html, the one the App Store page uses; the owner confirms it for Google Play |
 | Data type | Location → Approximate location | Rounded to two decimals (about 1 km) before it leaves the phone |
 | Collected? | Yes | Sent once per round to Open-Meteo |
 | Shared? | Yes | Open-Meteo is another company and there is no contract with it, so it is declared as shared, the safer answer (owner, 11 Dec 2026) |
@@ -267,7 +267,7 @@ details. Read the question as Google words it on the day and answer it honestly;
 | News app, health app, financial features, government app | No to each |
 | App category | Sports |
 | Contact email | ligowskylab@meyyairivan.com |
-| Privacy policy | The page on www.meyyairivan.com; link awaited from the owner |
+| Privacy policy | Proposed: https://www.meyyairivan.com/ligowsky-privacy.html, the one the App Store page uses; the owner confirms it for Google Play |
 | Price | Free; no in-app purchases (ADR-024) |
 
 ## 8. Video
@@ -280,8 +280,9 @@ reviewer test video for Apple (`docs/app-store.md`, review notes) is a private t
 
 ## Open before the listing can be filled in
 
-- The privacy policy link and the support link from www.meyyairivan.com (privacy policy field and the Delete
-  account URL in section 7).
+- The owner's confirmation of the two links the App Store page already uses: privacy policy
+  https://www.meyyairivan.com/ligowsky-privacy.html (also the Delete account URL in section 7) and support
+  https://www.meyyairivan.com/support.html.
 - A Play Console developer account, and the owner's go-ahead for every upload.
 - The closed test and the production release: phase A9 in `docs/android/phases.md` (12 testers for 14 days on a new
   personal account), not started.
