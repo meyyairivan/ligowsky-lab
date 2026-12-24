@@ -53,7 +53,7 @@ jobs:
   ios:
     name: iOS build and simulator tests
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 120         # the three-round UI test alone can take an hour on this runner
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/Xcode.app
