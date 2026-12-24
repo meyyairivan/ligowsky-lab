@@ -240,6 +240,8 @@ void main() {
       expect(timer.settings.callDb, 90);
       app.update((s) => s.timer.callDb = 90);
       expect(notified, 1);
+      // writes run one after the other, so once this one is done the setting is on disk too
+      await app.defaults.set('test.lastWrite', '1');
       final (again, _) = await launch();
       expect(again.settings.timer.callDb, 90);
     });
