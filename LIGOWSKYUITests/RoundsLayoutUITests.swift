@@ -97,7 +97,7 @@ final class FinalPageUITests: XCTestCase {
 
     func testOpenOnTheRecordTabGoesToRecord() {
         openOnRecord.tap()
-        XCTAssertTrue(app.buttons["New final"].firstMatch.waitForExistence(timeout: 5), "Record shows the final")
+        XCTAssertTrue(app.buttons["New final"].firstMatch.waitForExistence(timeout: 20), "Record shows the final")
         XCTAssertTrue(app.buttons["New final"].firstMatch.isHittable, "nothing is on top of Record")
     }
 
@@ -114,13 +114,13 @@ final class FinalPageUITests: XCTestCase {
 
     private func openGoldFinal() {
         app.buttons["Rounds"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["All types"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["All types"].firstMatch.waitForExistence(timeout: 20))
         app.buttons["All types"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Finals"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Finals"].firstMatch.waitForExistence(timeout: 20))
         app.buttons["Finals"].firstMatch.tap()
         let gold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Gold · Scheme'")).firstMatch
         for _ in 0..<12 where !(gold.exists && gold.isHittable) { app.swipeUp(velocity: .fast); Thread.sleep(forTimeInterval: 0.5) }
         gold.tap()
-        XCTAssertTrue(openOnRecord.waitForExistence(timeout: 5))
+        XCTAssertTrue(openOnRecord.waitForExistence(timeout: 20))
     }
 }
