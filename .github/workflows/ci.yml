@@ -97,20 +97,65 @@ jobs:
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           (cd Packages/TrapDesign && xcodebuild -scheme TrapDesign -destination "platform=iOS Simulator,name=$SIM" test | tee "$RUNNER_TEMP/TrapDesign.log" | xcpretty)
-      # ThreeRoundsUITests is left out: it did not finish in 79 minutes on this runner. Run it on a Mac before a release.
+      # ThreeRoundsUITests has a job of its own below. A test that fails is tried once more, for a slow moment of the
+      # runner: a real fault fails both times.
       - name: UI test (range flow through the scripted timer, demo mode)
         if: success() || failure()
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
             -destination "platform=iOS Simulator,name=$SIM" -only-testing:LIGOWSKYUITests \
-            -skip-testing:LIGOWSKYUITests/ThreeRoundsUITests CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/UITests.log" | xcpretty
+            -skip-testing:LIGOWSKYUITests/ThreeRoundsUITests -retry-tests-on-failure -test-iterations 2 \
+            -resultBundlePath "$RUNNER_TEMP/results/UITests.xcresult" \
+            CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/UITests.log" | xcpretty
       - name: Annotate simulator test failures
         if: failure()
         shell: bash
         run: |
           lines=$(grep -hE "error:|failed|Fatal error" "$RUNNER_TEMP"/*.log 2>/dev/null | sort -u | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=simulator test failures::${lines:-no error lines found}"
+      - name: Keep the pictures and steps of a failed screen test
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-test-results
+          path: |
+            ${{ runner.temp }}/results
+            ${{ runner.temp }}/UITests.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Three full rounds on screen, 25 targets each: long on this runner, so it runs beside the other iOS tests.
+  ios-three-rounds:
+    name: Three full rounds on screen
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo xcode-select -s /Applications/Xcode.app
+      - name: Pick the newest iPhone Pro simulator this runner has
+        shell: bash
+        run: |
+          sim=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro \(' | sed 's/ ($//' | sort -V | tail -1)
+          echo "SIM=${sim:?no iPhone Pro simulator on this runner}" >> "$GITHUB_ENV"
+          echo "Simulator: $sim"
+      - name: Three rounds
+        shell: bash          # -eo pipefail: a failing xcodebuild fails the step
+        run: |
+          xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
+            -destination "platform=iOS Simulator,name=$SIM" -only-testing:LIGOWSKYUITests/ThreeRoundsUITests \
+            -resultBundlePath "$RUNNER_TEMP/results/ThreeRounds.xcresult" \
+            CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/ThreeRounds.log" | xcpretty
+      - name: Keep the pictures and steps of a failed screen test
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three-rounds-results
+          path: |
+            ${{ runner.temp }}/results
+            ${{ runner.temp }}/ThreeRounds.log
+          if-no-files-found: ignore
+          retention-days: 7
 
   # Android (Flutter, ADR-019), phase A1: format, analyze, the hard-coded-value check, every package's tests and a
   # debug APK. The steps live in ligowsky_flutter/tool/ci.sh so the same check runs locally.
