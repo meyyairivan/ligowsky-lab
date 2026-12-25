@@ -53,7 +53,7 @@ jobs:
   ios:
     name: iOS build and simulator tests
     runs-on: macos-26-intel
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - run: sudo xcode-select -s /Applications/Xcode.app
@@ -62,6 +62,8 @@ jobs:
         run: |
           sim=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro \(' | sed 's/ ($//' | sort -V | tail -1)
           echo "SIM=${sim:?no iPhone Pro simulator on this runner}" >> "$GITHUB_ENV"
+          id=$(xcrun simctl list devices available | grep -F "$sim (" | tail -1 | grep -oE '[0-9A-F-]{36}')
+          echo "SIM_ID=${id:?no id for $sim}" >> "$GITHUB_ENV"
           echo "Simulator: $sim"
       - name: App builds (native root from the TrapApp package)
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
@@ -97,6 +99,9 @@ jobs:
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           (cd Packages/TrapDesign && xcodebuild -scheme TrapDesign -destination "platform=iOS Simulator,name=$SIM" test | tee "$RUNNER_TEMP/TrapDesign.log" | xcpretty)
+      - name: Start the simulator and open the app once
+        if: success() || failure()
+        run: Scripts/open-app-once.sh "$SIM_ID"
       # ThreeRoundsUITests has a job of its own below. A test that fails is tried once more, for a slow moment of the
       # runner: a real fault fails both times.
       - name: UI test (range flow through the scripted timer, demo mode)
@@ -104,7 +109,7 @@ jobs:
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
-            -destination "platform=iOS Simulator,name=$SIM" -only-testing:LIGOWSKYUITests \
+            -destination "platform=iOS Simulator,id=$SIM_ID" -only-testing:LIGOWSKYUITests \
             -skip-testing:LIGOWSKYUITests/ThreeRoundsUITests -retry-tests-on-failure -test-iterations 2 \
             -resultBundlePath "$RUNNER_TEMP/results/UITests.xcresult" \
             CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/UITests.log" | xcpretty
@@ -138,12 +143,16 @@ jobs:
         run: |
           sim=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro \(' | sed 's/ ($//' | sort -V | tail -1)
           echo "SIM=${sim:?no iPhone Pro simulator on this runner}" >> "$GITHUB_ENV"
+          id=$(xcrun simctl list devices available | grep -F "$sim (" | tail -1 | grep -oE '[0-9A-F-]{36}')
+          echo "SIM_ID=${id:?no id for $sim}" >> "$GITHUB_ENV"
           echo "Simulator: $sim"
+      - name: Start the simulator and open the app once
+        run: Scripts/open-app-once.sh "$SIM_ID"
       - name: Three rounds
         shell: bash          # -eo pipefail: a failing xcodebuild fails the step
         run: |
           xcodebuild -project LIGOWSKY.xcodeproj -scheme LIGOWSKY \
-            -destination "platform=iOS Simulator,name=$SIM" -only-testing:LIGOWSKYUITests/ThreeRoundsUITests \
+            -destination "platform=iOS Simulator,id=$SIM_ID" -only-testing:LIGOWSKYUITests/ThreeRoundsUITests \
             -resultBundlePath "$RUNNER_TEMP/results/ThreeRounds.xcresult" \
             CODE_SIGNING_ALLOWED=NO test | tee "$RUNNER_TEMP/ThreeRounds.log" | xcpretty
       - name: Keep the pictures and steps of the screen tests
