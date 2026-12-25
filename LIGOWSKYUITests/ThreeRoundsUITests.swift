@@ -37,7 +37,7 @@ final class ThreeRoundsUITests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         app.launchArguments = ["-demo", "-uitest", "-autoArm"]      // no `-state.section`: it would pin the place
-        app.launch()
+        app.launchUntilItAnswers()
     }
 
     func testThreeRoundsRecordAllData() {
@@ -50,7 +50,7 @@ final class ThreeRoundsUITests: XCTestCase {
         for (n, plan) in plans.enumerated() {
             let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@",
                                                        "\(score(plan)), /25", "\(plan.range) · \(plan.savedAs)")).firstMatch
-            XCTAssertTrue(row.waitForExistence(timeout: 5), "round \(n + 1) is in Rounds: \(plan.range) · \(plan.savedAs)")
+            XCTAssertTrue(row.appears(within: 5), "round \(n + 1) is in Rounds: \(plan.range) · \(plan.savedAs)")
             row.tap(); wait(1.5)
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] %@", plan.range)).firstMatch.exists,
                           "the round's page shows its range")
@@ -68,11 +68,11 @@ final class ThreeRoundsUITests: XCTestCase {
         scrollToTop()
         tap("record.newRound")
         let confirm = app.buttons.matching(NSPredicate(format: "label == 'New round' AND identifier != 'record.newRound'")).firstMatch
-        XCTAssertTrue(confirm.waitForExistence(timeout: 3), "the New round confirmation")
+        XCTAssertTrue(confirm.appears(within: 3), "the New round confirmation")
         confirm.tap(); wait(1.5)
         let allow = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Allow While Using App"]
-        if allow.waitForExistence(timeout: 2) { allow.tap(); wait(2) }
-        XCTAssertTrue(app.staticTexts[plan.opensWith].waitForExistence(timeout: 3), "round \(number) opens with \(plan.opensWith)")
+        if allow.appears(within: 2) { allow.tap(); wait(2) }
+        XCTAssertTrue(app.staticTexts[plan.opensWith].appears(within: 3), "round \(number) opens with \(plan.opensWith)")
 
         // Range data
         type(plan.range, into: app.textFields["Range name"])
@@ -97,14 +97,14 @@ final class ThreeRoundsUITests: XCTestCase {
         for i in 0..<25 {
             place = "round \(number), target \(i + 1)"
             wait(0.2)
-            XCTAssertTrue(timing.waitForExistence(timeout: 6), "round \(number), target \(i + 1) has its time")
+            XCTAssertTrue(timing.appears(within: 6), "round \(number), target \(i + 1) has its time")
             tap("record.direction.\(direction(i).lowercased())")
             tap("record.result.\(resultID(results[i]))")
         }
 
         // the round is complete with the score entered
         let g = results.filter { $0 == "G" }.count, y = results.filter { $0 == "Y" }.count, r = results.filter { $0 == "R" }.count
-        XCTAssertTrue(app.staticTexts["\(g + y) / 25"].waitForExistence(timeout: 5), "round \(number) ends \(g + y) / 25")
+        XCTAssertTrue(app.staticTexts["\(g + y) / 25"].appears(within: 5), "round \(number) ends \(g + y) / 25")
         XCTAssertTrue(app.staticTexts["\(g) first barrel · \(y) second barrel · \(r) lost"].exists)
         shot("round-\(number)-complete")
 
@@ -116,9 +116,9 @@ final class ThreeRoundsUITests: XCTestCase {
         // every target has both times: step back from target 25 to target 1
         scrollToTop()
         for i in stride(from: 24, through: 0, by: -1) {
-            XCTAssertTrue(timing.waitForExistence(timeout: 3), "round \(number), target \(i + 1) kept its time")
-            XCTAssertTrue(timing.label.contains("1st 0.463 s") && timing.label.contains("2nd 0.885 s"),
-                          "round \(number), target \(i + 1): \(timing.label)")
+            XCTAssertTrue(timing.appears(within: 3), "round \(number), target \(i + 1) kept its time")
+            let times = timing.label
+            XCTAssertTrue(times.contains("1st 0.463 s") && times.contains("2nd 0.885 s"), "round \(number), target \(i + 1): \(times)")
             if i > 0 { tap("record.previous") }
         }
         app.swipeUp(); app.swipeUp(); wait(0.6)
@@ -144,31 +144,43 @@ final class ThreeRoundsUITests: XCTestCase {
 
     private func wait(_ s: Double) { Thread.sleep(forTimeInterval: s) }
 
+    /// Swipes down until the page no longer moves (`New round` is the page's first button).
     private func scrollToTop() {
-        for _ in 0..<6 { app.swipeDown() }
+        let first = app.buttons["record.newRound"]
+        var y: CGFloat?
+        for _ in 0..<6 {
+            app.swipeDown()
+            let now = first.exists ? first.frame.minY : nil
+            if now != nil, now == y { break }
+            y = now
+        }
         wait(0.4)
     }
 
     /// Taps a button, scrolling down the screen until it can be tapped.
     private func tap(_ id: String) {
         let b = app.buttons[id]
-        XCTAssertTrue(b.waitForExistence(timeout: 5), "\(id) exists")
-        bring(b)
-        if !b.isHittable || !b.isEnabled { shot("failed-\(id)") }
-        XCTAssertTrue(b.isHittable, "\(id) is on screen (\(place))")
-        XCTAssertTrue(b.isEnabled, "\(id) is enabled (\(place))")
+        XCTAssertTrue(b.appears(within: 5), "\(id) exists")
+        let onScreen = bring(b), enabled = b.isEnabled
+        if !onScreen || !enabled { shot("failed-\(id)") }
+        XCTAssertTrue(onScreen, "\(id) is on screen (\(place))")
+        XCTAssertTrue(enabled, "\(id) is enabled (\(place))")
         b.tap()
     }
 
-    private func bring(_ e: XCUIElement) {
-        var tries = 0
-        while !e.isHittable && tries < 6 { app.swipeUp(velocity: .slow); tries += 1 }
-        if !e.isHittable { scrollToTop(); tries = 0 }
-        while !e.isHittable && tries < 10 { app.swipeUp(velocity: .slow); tries += 1 }
+    /// Scrolls until `e` can be tapped: down from here, then once more from the top. Returns whether it can.
+    @discardableResult
+    private func bring(_ e: XCUIElement) -> Bool {
+        if e.isHittable { return true }
+        for _ in 0..<6 { app.swipeUp(velocity: .slow); if e.isHittable { return true } }
+        scrollToTop()
+        if e.isHittable { return true }
+        for _ in 0..<10 { app.swipeUp(velocity: .slow); if e.isHittable { return true } }
+        return false
     }
 
     private func type(_ text: String, into field: XCUIElement) {
-        XCTAssertTrue(field.waitForExistence(timeout: 3), "a field for \(text)")
+        XCTAssertTrue(field.appears(within: 3), "a field for \(text)")
         bring(field)
         field.tap(); wait(0.8)
         for a in [app!, XCUIApplication(bundleIdentifier: "com.apple.springboard")] where a.buttons["Continue"].exists {
@@ -184,11 +196,11 @@ final class ThreeRoundsUITests: XCTestCase {
     /// Picks a value in a menu-style picker whose label starts with `label`.
     private func choose(_ label: String, _ value: String) {
         let picker = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
-        XCTAssertTrue(picker.waitForExistence(timeout: 3), "the \(label) picker")
+        XCTAssertTrue(picker.appears(within: 3), "the \(label) picker")
         bring(picker)
         picker.tap(); wait(0.8)
         let option = app.buttons[value].firstMatch
-        XCTAssertTrue(option.waitForExistence(timeout: 3), "\(label) offers \(value)")
+        XCTAssertTrue(option.appears(within: 3), "\(label) offers \(value)")
         option.tap(); wait(0.6)
     }
 
@@ -201,5 +213,30 @@ final class ThreeRoundsUITests: XCTestCase {
         let folder = URL(fileURLWithPath: dir)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent(String(format: "%02d-%@.png", shots, name)))
+    }
+}
+
+extension XCUIApplication {
+    /// Launches and waits until the app's screen can be read. Just after a simulator starts, a slow machine cannot read
+    /// it yet, and a question about a button then fails the test; `snapshot()` only throws, so it can be tried again.
+    func launchUntilItAnswers(within seconds: TimeInterval = 90) {
+        launch()
+        let end = Date(timeIntervalSinceNow: seconds)
+        while (try? snapshot()) == nil, Date() < end { Thread.sleep(forTimeInterval: 1) }
+    }
+}
+
+extension XCUIElement {
+    /// `waitForExistence` waits a second before its first look; this looks at once and waits only when it has to.
+    func appears(within seconds: TimeInterval) -> Bool { exists || waitForExistence(timeout: seconds) }
+
+    /// Waits until the element is on screen and can be tapped: a page that is still moving has buttons that cannot.
+    func isTappable(within seconds: TimeInterval) -> Bool {
+        let end = Date(timeIntervalSinceNow: seconds)
+        while !(exists && isHittable) {
+            if Date() >= end { return false }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        return true
     }
 }

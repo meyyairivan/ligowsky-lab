@@ -90,19 +90,18 @@ final class FinalPageUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-demo"]
-        app.launch()
-        XCTAssertTrue(app.buttons["Rounds"].firstMatch.waitForExistence(timeout: 20))
-        openGoldFinal()
     }
 
     func testOpenOnTheRecordTabGoesToRecord() {
+        openGoldFinal()
         openOnRecord.tap()
-        XCTAssertTrue(app.buttons["New final"].firstMatch.waitForExistence(timeout: 20), "Record shows the final")
+        XCTAssertTrue(app.buttons["New final"].firstMatch.appears(within: 20), "Record shows the final")
         XCTAssertTrue(app.buttons["New final"].firstMatch.isHittable, "nothing is on top of Record")
     }
 
     func testFinalLeavesWithThePlaceOnIPad() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad, "an iPhone keeps each place's pushed screens")
+        openGoldFinal()
         app.buttons["Record"].firstMatch.tap()
         XCTAssertTrue(app.buttons["record.newRound"].waitForExistence(timeout: 5), "Record is shown")
         XCTAssertFalse(openOnRecord.exists, "the final's page is not left on top of Record")
@@ -113,14 +112,16 @@ final class FinalPageUITests: XCTestCase {
     private var openOnRecord: XCUIElement { app.buttons["Open on the Record tab"].firstMatch }
 
     private func openGoldFinal() {
-        app.buttons["Rounds"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["All types"].firstMatch.waitForExistence(timeout: 20))
-        app.buttons["All types"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Finals"].firstMatch.waitForExistence(timeout: 20))
-        app.buttons["Finals"].firstMatch.tap()
+        app.launchUntilItAnswers()
+        for name in ["Rounds", "All types", "Finals"] {
+            let button = app.buttons[name].firstMatch
+            XCTAssertTrue(button.isTappable(within: 20), "\(name) can be tapped")
+            button.tap()
+        }
         let gold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Gold · Scheme'")).firstMatch
-        for _ in 0..<12 where !(gold.exists && gold.isHittable) { app.swipeUp(velocity: .fast); Thread.sleep(forTimeInterval: 0.5) }
+        var swipes = 0
+        while !gold.isTappable(within: 0), swipes < 12 { app.swipeUp(velocity: .fast); swipes += 1 }
         gold.tap()
-        XCTAssertTrue(openOnRecord.waitForExistence(timeout: 20))
+        XCTAssertTrue(openOnRecord.isTappable(within: 20), "the final's page is open")
     }
 }
