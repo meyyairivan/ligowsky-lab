@@ -171,13 +171,16 @@ final class ThreeRoundsUITests: XCTestCase {
     /// Scrolls until `e` can be tapped: down from here, then once more from the top. Returns whether it can.
     @discardableResult
     private func bring(_ e: XCUIElement) -> Bool {
-        if e.isHittable { return true }
-        for _ in 0..<6 { app.swipeUp(velocity: .slow); if e.isHittable { return true } }
+        if e.isClear(ofMenuAt: menuTop) { return true }
+        for _ in 0..<6 { app.swipeUp(velocity: .slow); if e.isClear(ofMenuAt: menuTop) { return true } }
         scrollToTop()
-        if e.isHittable { return true }
-        for _ in 0..<10 { app.swipeUp(velocity: .slow); if e.isHittable { return true } }
+        if e.isClear(ofMenuAt: menuTop) { return true }
+        for _ in 0..<10 { app.swipeUp(velocity: .slow); if e.isClear(ofMenuAt: menuTop) { return true } }
         return false
     }
+
+    /// Read once: the menu stays where it is.
+    private lazy var menuTop = app.bottomMenuTop
 
     private func type(_ text: String, into field: XCUIElement) {
         XCTAssertTrue(field.appears(within: 3), "a field for \(text)")
@@ -224,11 +227,25 @@ extension XCUIApplication {
         let end = Date(timeIntervalSinceNow: seconds)
         while (try? snapshot()) == nil, Date() < end { Thread.sleep(forTimeInterval: 1) }
     }
+
+    /// The top edge of the app's bottom menu on iPhone; nil on iPad, which has a sidebar.
+    var bottomMenuTop: CGFloat? {
+        let home = buttons["nav.home"].firstMatch
+        return home.exists ? home.frame.minY : nil
+    }
 }
 
 extension XCUIElement {
     /// `waitForExistence` waits a second before its first look; this looks at once and waits only when it has to.
     func appears(within seconds: TimeInterval) -> Bool { exists || waitForExistence(timeout: seconds) }
+
+    /// Whether a tap reaches the element. XCTest calls a row that lies under the bottom menu hittable, but the tap (at
+    /// the row's middle) then lands on the menu. The menu's glass reaches a little above its buttons.
+    func isClear(ofMenuAt top: CGFloat?) -> Bool {
+        guard isHittable else { return false }
+        guard let top else { return true }
+        return frame.midY < top - 8
+    }
 
     /// Waits until the element is on screen and can be tapped: a page that is still moving has buttons that cannot.
     func isTappable(within seconds: TimeInterval) -> Bool {

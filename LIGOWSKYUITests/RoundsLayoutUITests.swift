@@ -119,8 +119,14 @@ final class FinalPageUITests: XCTestCase {
             button.tap()
         }
         let gold = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Gold · Scheme'")).firstMatch
-        var swipes = 0
-        while !gold.isTappable(within: 0), swipes < 12 { app.swipeUp(velocity: .fast); swipes += 1 }
+        let menuTop = app.bottomMenuTop
+        var reached = false
+        for _ in 0..<12 {
+            reached = gold.exists && gold.isClear(ofMenuAt: menuTop)
+            if reached { break }
+            app.swipeUp(velocity: .fast)
+        }
+        XCTAssertTrue(reached, "the Gold final is on screen, clear of the bottom menu")
         gold.tap()
         XCTAssertTrue(openOnRecord.isTappable(within: 20), "the final's page is open")
     }
